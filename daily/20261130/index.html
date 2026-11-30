@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>解读君视频日报 · 20261130</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-page: #FBF8F2;
+  --bg-surface: #FFFDF9;
+  --bg-header: #F4EFE6;
+  --bg-subtle: #F0EADF;
+  --border-main: #E5DDCD;
+  --border-dark: #2B2625;
+  --text-main: #231F20;
+  --text-muted: #5C554E;
+  --text-light: #8E8478;
+  --accent-burgundy: #8B261D;
+  --accent-amber: #B45309;
+  --font-serif: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: 100vh;
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-dark);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 1024px) {
+  .wrap { grid-template-columns: 1fr; border: none; }
+}
+
+/* Sidebar */
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 24px;
+  background: #F7F3EB;
+  border-right: 1px solid var(--border-main);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .nav { position: relative; height: auto; border-right: none; border-bottom: 2px solid var(--border-dark); }
+}
+
+.brand {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--border-dark);
+}
+.brand h1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--border-dark);
+}
+.brand h1 span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  margin-top: 4px;
+}
+
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--border-dark);
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 6px;
+  margin: 16px 0 10px;
+}
+
+.toc a {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.15s;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.toc a:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-main);
+}
+.toc a.active {
+  background: #EFE8DA;
+  border-color: var(--border-main);
+  color: var(--accent-burgundy);
+  font-weight: 600;
+}
+.toc a span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nav-desc {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: 4px 6px;
+}
+
+/* Main Area */
+.main {
+  padding: 40px 48px 80px;
+  max-width: 960px;
+}
+
+@media (max-width: 768px) {
+  .main { padding: 24px 18px 40px; }
+}
+
+.gazette-header {
+  border-top: 3px double var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 20px 0;
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.gazette-header h1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--border-dark);
+}
+.gazette-header .gazette-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-card, .article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  margin-bottom: 40px;
+}
+
+.summary-head, .article-head {
+  background: var(--bg-header);
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.article-head h3, .summary-head h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.article-head h3 a, .summary-head h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.article-head h3 a:hover, .summary-head h3 a:hover {
+  color: var(--accent-burgundy);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.meta a {
+  color: var(--accent-burgundy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px 36px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #2D2726;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 20px 18px; }
+  .summary-head, .article-head { padding: 16px 18px; }
+}
+
+.content h1 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.content h2 {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  background: var(--bg-header);
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin: 32px 0 14px;
+  letter-spacing: 0.02em;
+}
+
+.content h3 {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  color: var(--text-main);
+}
+
+.content p {
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+.content strong {
+  font-weight: 700;
+  color: #1A1616;
+}
+
+.content ul, .content ol {
+  margin: 12px 0 18px 6px;
+  padding-left: 22px;
+}
+.content li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+.content ul > li::marker {
+  content: "▪ ";
+  color: var(--accent-burgundy);
+}
+.content ol > li::marker {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.content li > ul, .content li > ol {
+  margin: 8px 0 8px 6px;
+}
+.cond-label {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+}
+.content li > p {
+  margin-bottom: 6px;
+}
+.content li > p:last-child {
+  margin-bottom: 0;
+}
+
+.viewpoint {
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  background: #FFFDF8;
+}
+.vp-head {
+  background: var(--bg-header);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.vp-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+}
+.vp-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-main);
+}
+.vp-owner {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.vp-row {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.vp-row + .vp-row {
+  border-top: 1px dashed var(--border-main);
+}
+.vp-label {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.vp-val {
+  color: #2D2726;
+  text-align: justify;
+  min-width: 0;
+}
+.vp-val p {
+  margin: 0;
+  text-align: justify;
+}
+.vp-val code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+@media (max-width: 768px) {
+  .vp-row { grid-template-columns: 40px 1fr; padding: 7px 12px; }
+}
+
+.content blockquote {
+  background: #F3ECE0;
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin: 20px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: #523E3B;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+  border: 1px solid var(--border-main);
+}
+.content th {
+  background: #ECE4D6;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--border-dark);
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border-main);
+}
+.content td {
+  padding: 9px 14px;
+  border: 1px solid var(--border-main);
+}
+.content tr:nth-child(even) {
+  background: #F8F4EC;
+}
+
+.content code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+
+.day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.day-card h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.day-card h3 a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+.day-card h3 a:hover {
+  color: var(--accent-burgundy);
+}
+.day-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 8px 14px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--bg-subtle);
+}
+.btn.primary {
+  background: var(--border-dark);
+  color: #FFFFFF;
+}
+.btn.primary:hover {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <h1>解读君视频日报<span>JIEDU DAILY · 20261130</span></h1>
+      </div>
+      <div class="toc">
+        <h2>全量原文</h2>
+        <a href="#summary" class="active">每日核心总结<span>20261130</span></a>
+        <a href="#note-mhSJib3NoQ4">20261127 【洪灝重磅】 零仓位没有错 半导体泡沫还没爆完  Holding Zero Position Is Fine 【文章稿件發佈於解讀君推特X】<span>20261130 · mhSJib3NoQ4</span></a><a href="#note-SrMEKmrLim4">20261127 大摩医药月报：AI把漏斗做大了，第一波受益的却是实验室Morgan Stanley Pharma Update: AI Is Widening the Funnel<span>20261130 · SrMEKmrLim4</span></a><a href="#note-08Oi7q4TSBw">20261129 洪灏 美债收益率易涨难跌 买股票不如买债券 AGI来得比所有人想象都快<span>20261130 · 08Oi7q4TSBw</span></a><a href="#note-l89BSx85ANA">【2026-11-27】 董宝珍最新视频：分析当前科技股暴跌背后的问题，深度思考投资的大逻辑<span>20261130 · l89BSx85ANA</span></a><a href="#note-piUpYFRflc4">【2026-11-29最新】 大佬水皮对谈刘纪鹏 资金救不了股市的根 回购必须注销 改革才是稳市根本【文字稿件发布于解读君推特X】<span>20261130 · piUpYFRflc4</span></a><a href="#note-DhiIyvTStzM">【2026-11-30最新附文稿】大摩内部策略会 邢自强Laura 《国常会点名国家队 这次只是轻量版924》 【文字稿件已经发布于解读君推特】<span>20261130 · DhiIyvTStzM</span></a><a href="#note-jLVfcMwkAWA">大摩Laura王滢新思考：别把稳市新政当转折点，AI还停在算力主线<span>20261130 · jLVfcMwkAWA</span></a>
+        <h2>历史归档</h2>
+        <a href="../../index.html">← 返回历史总览</a>
+        <a href="../20261130/index.html" class="active">20261130 <span>7 篇 · 当日归档</span></a><a href="../20261126/index.html" class="">20261126 <span>3 篇 · 当日归档</span></a><a href="../20261124/index.html" class="">20261124 <span>1 篇 · 当日归档</span></a><a href="../20261123/index.html" class="">20261123 <span>2 篇 · 当日归档</span></a><a href="../20261122/index.html" class="">20261122 <span>1 篇 · 当日归档</span></a><a href="../20261121/index.html" class="">20261121 <span>1 篇 · 当日归档</span></a><a href="../20261120/index.html" class="">20261120 <span>1 篇 · 当日归档</span></a><a href="../20261118/index.html" class="">20261118 <span>0 篇 · 当日归档</span></a><a href="../20261117/index.html" class="">20261117 <span>1 篇 · 当日归档</span></a><a href="../20261116/index.html" class="">20261116 <span>5 篇 · 当日归档</span></a><a href="../20261115/index.html" class="">20261115 <span>1 篇 · 当日归档</span></a><a href="../20261113/index.html" class="">20261113 <span>1 篇 · 当日归档</span></a><a href="../20261112/index.html" class="">20261112 <span>1 篇 · 当日归档</span></a><a href="../20261111/index.html" class="">20261111 <span>1 篇 · 当日归档</span></a><a href="../20261110/index.html" class="">20261110 <span>2 篇 · 当日归档</span></a><a href="../20261109/index.html" class="">20261109 <span>2 篇 · 当日归档</span></a><a href="../20261108/index.html" class="">20261108 <span>1 篇 · 当日归档</span></a><a href="../20261107/index.html" class="">20261107 <span>1 篇 · 当日归档</span></a><a href="../20261106/index.html" class="">20261106 <span>1 篇 · 当日归档</span></a><a href="../20261105/index.html" class="">20261105 <span>2 篇 · 当日归档</span></a><a href="../20261104/index.html" class="">20261104 <span>1 篇 · 当日归档</span></a><a href="../20261103/index.html" class="">20261103 <span>2 篇 · 当日归档</span></a><a href="../20261102/index.html" class="">20261102 <span>2 篇 · 当日归档</span></a><a href="../20261101/index.html" class="">20261101 <span>1 篇 · 当日归档</span></a><a href="../20261031/index.html" class="">20261031 <span>1 篇 · 当日归档</span></a><a href="../20261030/index.html" class="">20261030 <span>2 篇 · 当日归档</span></a><a href="../20261028/index.html" class="">20261028 <span>1 篇 · 当日归档</span></a><a href="../20261027/index.html" class="">20261027 <span>1 篇 · 当日归档</span></a><a href="../20261026/index.html" class="">20261026 <span>3 篇 · 当日归档</span></a><a href="../20261024/index.html" class="">20261024 <span>1 篇 · 当日归档</span></a><a href="../20261023/index.html" class="">20261023 <span>3 篇 · 当日归档</span></a><a href="../20261022/index.html" class="">20261022 <span>2 篇 · 当日归档</span></a><a href="../20261021/index.html" class="">20261021 <span>2 篇 · 当日归档</span></a><a href="../20261020/index.html" class="">20261020 <span>1 篇 · 当日归档</span></a><a href="../20261019/index.html" class="">20261019 <span>1 篇 · 当日归档</span></a><a href="../20261018/index.html" class="">20261018 <span>2 篇 · 当日归档</span></a><a href="../20261016/index.html" class="">20261016 <span>1 篇 · 当日归档</span></a><a href="../20261015/index.html" class="">20261015 <span>1 篇 · 当日归档</span></a><a href="../20261014/index.html" class="">20261014 <span>3 篇 · 当日归档</span></a><a href="../20261013/index.html" class="">20261013 <span>2 篇 · 当日归档</span></a><a href="../20261012/index.html" class="">20261012 <span>2 篇 · 当日归档</span></a><a href="../20261011/index.html" class="">20261011 <span>3 篇 · 当日归档</span></a><a href="../20261010/index.html" class="">20261010 <span>9 篇 · 当日归档</span></a><a href="../20261006/index.html" class="">20261006 <span>2 篇 · 当日归档</span></a><a href="../20261005/index.html" class="">20261005 <span>3 篇 · 当日归档</span></a><a href="../20261004/index.html" class="">20261004 <span>1 篇 · 当日归档</span></a><a href="../20260929/index.html" class="">20260929 <span>0 篇 · 当日归档</span></a><a href="../20260928/index.html" class="">20260928 <span>1 篇 · 当日归档</span></a><a href="../20260927/index.html" class="">20260927 <span>6 篇 · 当日归档</span></a><a href="../20260922/index.html" class="">20260922 <span>1 篇 · 当日归档</span></a><a href="../20260921/index.html" class="">20260921 <span>8 篇 · 当日归档</span></a><a href="../20260914/index.html" class="">20260914 <span>6 篇 · 当日归档</span></a><a href="../20260910/index.html" class="">20260910 <span>1 篇 · 当日归档</span></a><a href="../20260908/index.html" class="">20260908 <span>2 篇 · 当日归档</span></a><a href="../20260907/index.html" class="">20260907 <span>2 篇 · 当日归档</span></a><a href="../20260906/index.html" class="">20260906 <span>1 篇 · 当日归档</span></a><a href="../20260905/index.html" class="">20260905 <span>1 篇 · 当日归档</span></a><a href="../20260904/index.html" class="">20260904 <span>2 篇 · 当日归档</span></a><a href="../20260903/index.html" class="">20260903 <span>2 篇 · 当日归档</span></a><a href="../20260902/index.html" class="">20260902 <span>3 篇 · 当日归档</span></a><a href="../20260831/index.html" class="">20260831 <span>2 篇 · 当日归档</span></a><a href="../20260829/index.html" class="">20260829 <span>1 篇 · 当日归档</span></a><a href="../20260828/index.html" class="">20260828 <span>1 篇 · 当日归档</span></a><a href="../20260825/index.html" class="">20260825 <span>1 篇 · 当日归档</span></a><a href="../20260824/index.html" class="">20260824 <span>2 篇 · 当日归档</span></a><a href="../20260823/index.html" class="">20260823 <span>1 篇 · 当日归档</span></a><a href="../20260821/index.html" class="">20260821 <span>3 篇 · 当日归档</span></a>
+      </div>
+    </nav>
+    <main class="main">
+      <div class="gazette-header">
+        <div>
+          <h1>金融经纬 · 每日纪要</h1>
+          <div class="gazette-meta">JIEDU DAILY FINANCIAL GAZETTE · VOL. 20261130</div>
+        </div>
+        <div class="gazette-meta">7 ARTICLES ARCHIVED</div>
+      </div>
+      
+<section id="summary" class="summary-card">
+  <div class="summary-head">
+    <div>
+      <h3>每日总结 · 20261130</h3>
+      <div class="meta">daily/20261130/20261130_解读君视频总结.md</div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">解读君视频摘要</h1>
+<h2 id="1-20261127-holding-zero-position-is-fine-x">1. <a href="#note-mhSJib3NoQ4">20261127 【洪灝重磅】 零仓位没有错 半导体泡沫还没爆完  Holding Zero Position Is Fine 【文章稿件發佈於解讀君推特X】</a></h2>
+<blockquote>
+<p>一句话：半导体泡沫未破完、美股大概率见顶未见底，美元走强是避险信号，零仓位不算错。</p>
+</blockquote>
+<ol>
+<li><strong>半导体泡沫的出清进程尚未结束</strong>：视频明确判断"未破、未爆完，不要有任何幻想"，因此把已经出现的大幅下跌当作抄底依据是错误的；该结论的边界是——若半导体盈利与订单在下跌中继续上修、或以横盘而非下跌完成估值消化，则"未爆完"需重新评估。</li>
+<li><strong>美股处于"大概率已见顶、但未见底"的位置</strong>：支撑这一判断的是政策的不对称性——不加息市场会大跌，加息跌得更狠，两条路径都指向下跌；边界在于美联储政策路径或通胀数据出现明确转向。</li>
+<li><strong>当前美元走强应被读作避险驱动，而非美国经济强劲驱动</strong>：韩国回吐此前涨幅、台湾跌幅惨烈，被视为风险偏好收缩（risk off）的证据；避险与美元走强互为因果，形成会自我强化的循环，这是当下交易最需要提防的变量。</li>
+<li><strong>不能因为市场跌了一截就要求美联储暂停加息</strong>：通胀 headline 仍未回到目标位，标普距高点仅六七个点、未到十个点，跌幅不足以改变政策；但存在一条反向路径——油价回落叠加经济增速放缓，会自行压低需求与利率。</li>
+<li><strong>"零仓位"在当下不算错</strong>：出手需要估值足够低、流动性拐点确认、政策配合三项条件，视频称三者均未出现；相对例外是价值股与分红股可继续持有，风格行情判断"可能还有约两个月"，但这是经验估计而非趋势判断。</li>
+</ol>
+<h2 id="2-20261127-aimorgan-stanley-pharma-update-ai-is-widening-the-funnel">2. <a href="#note-SrMEKmrLim4">20261127 大摩医药月报：AI把漏斗做大了，第一波受益的却是实验室Morgan Stanley Pharma Update: AI Is Widening the Funnel</a></h2>
+<blockquote>
+<p>一句话：AI先做大药物发现漏斗，最先兑现订单的是CRO与湿实验服务，AIDD订单仍高度依赖一级市场融资节奏。</p>
+</blockquote>
+<ul>
+<li>AI 目前改变的是药物发现"漏斗"的形状而非成功率：分子供给与 PCC（临床前候选化合物）先增加，而临床前到商业化成功率从约 6%–8% 抬升 4–5 个百分点至低双位数，需多年数据验证。</li>
+<li>瓶颈已从"设计分子"前移到"湿实验验证"，因此短期最先收费的是 CRO 与实验服务；只有当 PCC 更集中、监管更接受预测模型时，需求才会转向预测生物学平台与 AI 原生药企，团队短期倾向前一种情形。</li>
+<li>AIDD 融资周期直接决定订单节奏：2023 年临床挫折后降至约 50 亿美元，2024 年 LLM 热潮后反弹，2025 年约 75 亿美元，2026 年至 11 月已创新高；剔除 Isomorphic 两轮大额融资后约 40–50 亿美元流向中小 AI biotech，需求仍高度依赖一级市场情绪。</li>
+<li>中国环节的竞争力来自单位成本、通量与交付速度（4–5 轮筛选、7 天交付一组数据），地缘风险可用海外实验中心对冲但会抬升成本；"通量指引能否兑现"比技术叙事更值得跟踪。</li>
+<li>政策冲击要分工具定价：Prescription America 只是无法律约束力的委员会报告，独立 licensing 目前不在美国对外投资草案覆盖内，近期摩擦更可能先出现在 NewCo/合资等股权交易上，关键时点是 12 月 7 日意见截止与次年 3 月 13 日最终规则。</li>
+</ul>
+<h2 id="3-20261129-agi">3. <a href="#note-08Oi7q4TSBw">20261129 洪灏 美债收益率易涨难跌 买股票不如买债券 AGI来得比所有人想象都快</a></h2>
+<blockquote>
+<p>一句话：美债长端收益率易涨难跌，股票性价比已不如债券；AI瓶颈从算力转向电力，AGI或比所有人预期更快。</p>
+</blockquote>
+<ol>
+<li><strong>美债长端收益率长期“易涨难跌”，是油价—通胀—加息—付息压力的自我强化闭环所致，而非单纯的美元信用崩溃叙事。</strong> 链条为：战事推高油价→石油作为化肥、农业、有色冶炼的投入品把通胀扩散到更多品类→通胀不下来美联储只能加息→加息反噬已到期再融资的国债利息支出。适用边界：中东战事僵持、伊朗以不对称手段拖住美国、油价维持高位；若战事收束或油价回落，闭环第一环即断。</li>
+<li><strong>“买股票不如买债券”是相对性价比判断，不是绝对收益承诺。</strong> 债券收益率已高过分红股股息率，从风险溢价看股票相对债券已无优势、预期回报甚至更低；但这是需要5年甚至更久才能体现的价值轮动，且长端收益率仍在上行，因此不构成“现在冲进去”的理由。</li>
+<li><strong>短期方向可能与长期相反：一致性看空美债时，收益率更可能先缓和再上行，而不是一条直线飙升。</strong> 这只带来风险偏好阶段性修复与年末反弹，属滚动博弈，需自己判断何时下注、何时退出；嘉宾明确称对普通投资者帮助不大，不提供操作建议。</li>
+<li><strong>AI 6—7月是“价格脱离基本面”的经典泡沫回调，8月起转为偏乐观。</strong> 个股回撤50%—90%以上，无论是否算泡沫破灭，杠杆与筹码已被清洗出局；此后韩国股指、美国费城半导体、中国科创50均出现修复。<br><span class="cond-label">边界：</span>修复已被验证，能否延续取决于盈利与物理瓶颈，而非估值再扩张。</li>
+<li><strong>产业约束正从“算力叙事”转向“物理世界”：软件远快于硬件，AGI 可能比所有人想象更快，电力、HBM、稀有金属等瓶颈的需求周期被拉长。</strong> 原本预计两三年卖完的芯片，现在看五年都不够。此为方向判断，转写未给时间表与量化依据。</li>
+</ol>
+<h2 id="4-2026-11-27">4. <a href="#note-l89BSx85ANA">【2026-11-27】 董宝珍最新视频：分析当前科技股暴跌背后的问题，深度思考投资的大逻辑</a></h2>
+<blockquote>
+<p>一句话：董宝珍认为科技股暴跌是周期股业绩被当永续成长的估值修正，产业趋势不变不等于还能赚钱，半导体涨价周期已入尾声。</p>
+</blockquote>
+<ol>
+<li><strong>本轮科技股下跌被归因为“周期股一次性业绩被当成永续成长”的估值修正，而非单纯流动性出清。</strong> 依据是多数标的跌六到七成后PE仍30多倍、6月底周期股PE一度被拉到100倍，与“内在价值＝永续现金流折现”冲突。<br><span class="cond-label">边界：</span>限于业绩一两年增数倍、估值几十倍的硬件周期股，不否认科技产业成长。</li>
+<li><strong>“产业趋势没变所以还有第二波”被否定：产业为真与投资者赚钱是两件事。</strong> 2000年纳斯达克跌77%时科技产业仍在向上、泡沫期最乐观预期随后陆续实现，估值却未回泡沫水平；泡沫期溢价由投资者承担。<br><span class="cond-label">边界：</span>不排除短期再冲一波，但嘉宾认为概率偏低。</li>
+<li><strong>半导体涨价周期进入“时间不利”阶段。</strong> 内存季度涨幅由约50%降到10%，扩产加速，叠加摩尔定律的成本下行属性，价格回归社会平均回报率是大概率；周期股股价通常领先商品价格约一年见顶。<br><span class="cond-label">边界：</span>若AI资本开支再上台阶或先进产能受设备约束无法释放，该判断失效。</li>
+<li><strong>银行被视为“困难时买入”的规律性盈利模式，而非价值陷阱</strong>，前提是地产与城投损失由政策与时间消化、贷款能迁向新产业，主要矛盾已由资产质量转为需求不足。风险边界：报表对地产不良反映可能不充分，兑现期已超出预期。</li>
+<li><strong>未盈利、只有蓝图的公司上市，本质是把风险投资转嫁给普通投资者</strong>；基金端未做同等适当性隔离前，散户缺乏自保手段。此仅制度判断，不涉及具体公司。</li>
+</ol>
+<h2 id="5-2026-11-29-x">5. <a href="#note-piUpYFRflc4">【2026-11-29最新】 大佬水皮对谈刘纪鹏 资金救不了股市的根 回购必须注销 改革才是稳市根本【文字稿件发布于解读君推特X】</a></h2>
+<blockquote>
+<p>一句话：政策信号到位但细则待定，3455点只是底部区域而非反转，资金救市治标，回购注销等制度改革才是根本。</p>
+</blockquote>
+<ol>
+<li>视频所述的午间国常会、当晚证监会会议与当日《人民日报》文章构成组合信号，“国家队”“类平准基金”被写入正式文本（转写稿称“历史上第一次这么明确”，待核验）；水皮、刘纪鹏强调“方向到位、细节缺失”，大霄更乐观，效力最终取决于后续部门细则。</li>
+<li>大霄把3455点定义为“证明底”（低位区域），同时明确“立即反转概率较低、先看结构性反弹”——底部区域不等于趋势反转。</li>
+<li>刘纪鹏认为4258点跌向3455点的主因不是缺钱，而是制度性抽血：回购不注销、五折股权激励、大股东减持、IPO超募、独董不独立；故“资金面治标、改革面治本”，只补资金若不改制度，可能重演924“红火开局、随后回落”。</li>
+<li>可验证清单集中在四个细节：回购是否强制注销（尤其1%低息贷款与超募资金部分）、低息贷款是否只给上市公司而不给大股东、第二类限制性股票（约五折激励）是否取消、IPO前“一股独大”是否被实质约束。</li>
+<li>被乐观情绪掩盖的风险来自外部：美股加息周期、AI资本开支可能下修、美国对AI的立法约束及对英伟达（转写稿称“隔壁老黄”）的清算；若恶化，即便政策落地，反弹也偏结构性（该外部判断为转写稿原话，待核验）。</li>
+</ol>
+<h2 id="6-2026-11-30-laura-924">6. <a href="#note-DhiIyvTStzM">【2026-11-30最新附文稿】大摩内部策略会 邢自强Laura 《国常会点名国家队 这次只是轻量版924》 【文字稿件已经发布于解读君推特】</a></h2>
+<blockquote>
+<p>一句话：国常会首提中央汇金“类平准基金”定位，托底短期反弹，但仅为轻量版924，A股二季度后才有趋势。</p>
+</blockquote>
+<ol>
+<li><strong>国常会把中央汇金定位为"类平准基金"并承诺充足流动性，是"国家队"概念自2015年出现后首次进入国常会级稿件，级别高于常规表态，短期托底与反弹成立。</strong> 边界是注资方式与考核制度两块细则尚未落地，目前只是长效平准机制的第一步。</li>
+<li><strong>本次是"轻量版924"而非全面转向：只有股市工具，财政、货币、地产未同步铺开。</strong> 条件是出口仍有约12%名义增速、约2万亿预算结余可结转、民生反馈未回到2024年9月低点，故12月中央经济工作会议难有惊喜；若出口断崖下跌或地方财政剧变，则判断失效。</li>
+<li><strong>A股路径为"短期反弹—中期震荡—二季度后趋势"。</strong> 短期依据是10月以来买回超1000亿美元，相对年初至年中卖出的2500亿美元仍有约六成弹药；中期受三个季度盈利下修与1月贸易协定到期扰动；二季度后基数走低、不确定性被计价，才可能持续上行。前提是美股回撤不超20%。</li>
+<li><strong>美股已跌出价值（市场定价2027年标普500盈利负增长，大摩预测+14%），但AI资本开支造成信用分层，只取投资级、回避高收益与杠杆贷款。</strong> 前提是美联储看跌期权缺席：12月与次年3月各加息一次，幅度低于定价。</li>
+<li><strong>算力"避免一哄而上"的警示不等于国产化主线逆转，而是从拼规模转向拼应用变现与上游设备国产化。</strong> 短期部署放慢、低质芯片承压，中期取决于筛选能否真正提高投资纪律。</li>
+</ol>
+<h2 id="7-lauraai">7. <a href="#note-jLVfcMwkAWA">大摩Laura王滢新思考：别把稳市新政当转折点，AI还停在算力主线</a></h2>
+<blockquote>
+<p>一句话：三项稳市新政方向正面但非转折点，估值中等偏便宜，2027年更看好A股，AI仍停在算力主线。</p>
+</blockquote>
+<ol>
+<li><strong>11月22日三项稳市新政是"精准克制"的工具组合，方向正面但不构成行情转折点。</strong> 融资保证金从100%调回80%（今年1月才由80%上调），按约2.2万亿融资余额测算可释放近4000亿元、约560亿美元增量能力，相当于余额18%，性质是归还前期压下去的杠杆空间。<br><span class="cond-label">边界：</span>A股由多因子驱动，政策加码后往往还需一两个月才有可持续反弹。</li>
+<li><strong>估值处在"中等偏便宜"，不是绝对底部。</strong> 沪深300远期市盈率接近12倍、约40百分位，比五年均值12.4倍低6%；MSCI中国9.6倍、约24百分位，比均值10.6倍低9%，距历史地板8倍仍有距离。仅凭调整时长判断可进场，被认为评价体系不完善。</li>
+<li><strong>2027年偏好A股甚于离岸：沪深300、MSCI中国、恒生分别约13%、11%、不足10%空间。</strong> A股靠约10%盈利增速，离岸靠市盈率由9倍多修复至10.5倍。前提是"12月与明年3月各加息后停滞、2027下半年收益率走低"，路径改变则修复时点后移。</li>
+<li><strong>盈利复苏"由慢到快"，2027年二季度才是拐点观察窗。</strong> 2026年三季报已明显低于预期，三、四季度各有一次下修，2027年一季度又碰2026年一季度GDP 5%的高基数。结构上新质生产力、高端制造、AI、自动化、生物医药主导，银行提供稳定基本盘。</li>
+<li><strong>AI仍停在算力主线，价值向模型层迁移，应用层兑现尚早。</strong> A股偏上游（算力、设备材料、电力设备），港股偏下游应用，2027年上游先、下游后。<br><span class="cond-label">边界：</span>大模型价格持续下行会压制变现质量，需以AI收入占比、付费意愿、利润率趋势过滤"只有故事"的标的。</li>
+</ol></div>
+</section>
+
+      
+<article id="note-mhSJib3NoQ4" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=mhSJib3NoQ4" target="_blank" rel="noreferrer">20261127 【洪灝重磅】 零仓位没有错 半导体泡沫还没爆完  Holding Zero Position Is Fine 【文章稿件發佈於解讀君推特X】</a></h3>
+      <div class="meta">20261130 · mhSJib3NoQ4 · <a href="https://www.youtube.com/watch?v=mhSJib3NoQ4" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="20261127-holding-zero-position-is-fine-x">结构化笔记｜20261127 【洪灝重磅】 零仓位没有错 半导体泡沫还没爆完  Holding Zero Position Is Fine 【文章稿件發佈於解讀君推特X】</h1>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>半导体泡沫的出清进程尚未结束</strong>：视频明确判断"未破、未爆完，不要有任何幻想"，因此把已经出现的大幅下跌当作抄底依据是错误的；该结论的边界是——若半导体盈利与订单在下跌中继续上修、或以横盘而非下跌完成估值消化，则"未爆完"需重新评估。</li>
+<li><strong>美股处于"大概率已见顶、但未见底"的位置</strong>：支撑这一判断的是政策的不对称性——不加息市场会大跌，加息跌得更狠，两条路径都指向下跌；边界在于美联储政策路径或通胀数据出现明确转向。</li>
+<li><strong>当前美元走强应被读作避险驱动，而非美国经济强劲驱动</strong>：韩国回吐此前涨幅、台湾跌幅惨烈，被视为风险偏好收缩（risk off）的证据；避险与美元走强互为因果，形成会自我强化的循环，这是当下交易最需要提防的变量。</li>
+<li><strong>不能因为市场跌了一截就要求美联储暂停加息</strong>：通胀 headline 仍未回到目标位，标普距高点仅六七个点、未到十个点，跌幅不足以改变政策；但存在一条反向路径——油价回落叠加经济增速放缓，会自行压低需求与利率。</li>
+<li><strong>"零仓位"在当下不算错</strong>：出手需要估值足够低、流动性拐点确认、政策配合三项条件，视频称三者均未出现；相对例外是价值股与分红股可继续持有，风格行情判断"可能还有约两个月"，但这是经验估计而非趋势判断。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：半导体泡沫没有爆完，"跌了很多"不等于"跌到位"</h3>
+<ul>
+<li><strong>观点归属：</strong> 洪灝（本视频为解读君频道转述/汇编，末段为频道总结）。</li>
+<li><strong>结论：</strong> 看空半导体及高估值成长板块的短期交易机会，明确反对"泡沫已破裂、可以进场"的判断。</li>
+<li><strong>前提事实：</strong> 视频称半导体"跌到冚冚声"（跌幅惨烈）；同时标普距历史高点仅六七个点、"未到十个点"。两项均为视频陈述，具体点位与时点待核验。</li>
+<li><strong>推导逻辑：</strong> <code>泡沫需以爆破方式出清 → 板块个股剧烈下跌但大盘回撤有限（6–7%） → 系统性估值压缩尚未完成 → 半导体仍在出清途中 → 跌幅本身不构成买入理由</code></li>
+<li><strong>隐含假设：</strong> 泡沫出清必须以指数级别的显著回撤为标志；半导体是本轮泡沫的核心载体；大盘回撤幅度可以作为"出清进度"的代理指标。</li>
+<li><strong>反例 / 证伪条件：</strong> 若半导体龙头盈利、订单或资本开支指引在下跌中继续上修，则下跌属估值消化而非泡沫破裂；若板块以长时间横盘完成换手而不再创新低，"未爆完"的判断失去交易含义。</li>
+</ul>
+<h3 id="2_1">观点 2：美联储的两难——加息与不加息都利空股市</h3>
+<ul>
+<li><strong>观点归属：</strong> 洪灝。</li>
+<li><strong>结论：</strong> 对美股中性偏空，给出"已见顶、未见底"的定位；同时认为美联储应当继续收紧以维护政策信誉。</li>
+<li><strong>前提事实：</strong> 美国通胀 headline 仍未到美联储目标位；市场因大跌而呼吁暂停加息；视频判断美联储此前多次强调要控制通胀（政策表态属公开信息，具体措辞待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>通胀未达标 → 若暂停加息，既损害政策信誉，又让市场推断美联储看到了市场看不见的坏消息 → 市场跌得更狠；若继续加息，估值与流动性直接承压 → 两条路径都指向下跌 → 政策无法救市 → 美股见顶但未见底</code></li>
+<li><strong>隐含假设：</strong> 市场对"暂停加息"的信息解读效应大于利率本身的下降效应；美联储的优先级是通胀信誉而非股指；加息预期已被部分定价，但未充分定价。</li>
+<li><strong>反例 / 证伪条件：</strong> 若油价回落与经济增速放缓使通胀自行回落至目标，美联储无需在信誉与市场之间二选一，两难瓦解；若市场把暂停加息直接解读为流动性利好并强势反弹，则"两条路都是死路"失效。</li>
+</ul>
+<h3 id="3">观点 3：美元走强是避险情绪下的自我实现循环，而非美国经济强劲</h3>
+<ul>
+<li><strong>观点归属：</strong> 洪灝。</li>
+<li><strong>结论：</strong> 短期对美元偏强、对新兴市场风险资产偏空；把美元方向视为风险偏好的温度计而非增长指标。</li>
+<li><strong>前提事实：</strong> 视频列出美元走强的两种成因——美国经济好、资金流向美国并推升风险资产，或避险资金涌入美元；并称当前"很明显是后一个"，佐证是韩国回吐此前涨幅、台湾"跌到冚冚声"（新兴市场具体跌幅待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>避险情绪上升 → 资金流向美元 → 美元走强 → 新兴市场货币与资产承压、外资流出 → 风险偏好进一步下降 → 避险更强 → 美元更强的自我强化循环 → 新兴市场回吐全部涨幅</code></li>
+<li><strong>隐含假设：</strong> 当前美元走强由避险而非增长驱动（这是判断，不是可观测事实）；新兴市场对美元流动性的敏感度显著高于美股；期间没有政策干预打断循环。</li>
+<li><strong>反例 / 证伪条件：</strong> 若美元走强与美国经济数据上修、全球风险资产同涨并存，则属"增长驱动"情形，新兴市场回吐逻辑不成立；若美联储转鸽或出现联合干预，循环可被打断。</li>
+</ul>
+<h3 id="4">观点 4：价值股与分红股的行情接近尾声但尚未结束</h3>
+<ul>
+<li><strong>观点归属：</strong> 洪灝。</li>
+<li><strong>结论：</strong> 相对看多价值股、高股息与银行，看空成长与半导体；操作上偏向"持有"而非"新开仓"。</li>
+<li><strong>前提事实：</strong> 视频称今年六月即提出价值股优于成长股、当时被嘲笑；如今银行创新高；并估计价值股行情"可能还有两个月可以走"（银行创新高的时点与口径待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>利率维持高位＋风险偏好收缩 → 资金从高估值成长转向低估值、有现金流分红的板块 → 银行等价值权重创新高 → 风格切换尚未走完最后一段 → 价值股相对收益仍可延续，但已接近尾部</code></li>
+<li><strong>隐含假设：</strong> 利率高位与避险情绪在两个月内延续；风格轮动存在可估计的时间跨度（"两个月"是经验判断，非模型输出）；价值股跑赢的前提是成长股继续承压。</li>
+<li><strong>反例 / 证伪条件：</strong> 若美联储转向宽松、长端利率快速下行，成长股估值修复会直接逆转风格；若银行净息差见顶或资产质量恶化，价值股行情可能提前结束。</li>
+</ul>
+<h3 id="5">观点 5：没有仓位也不算错——出手需要三项条件同时成立</h3>
+<ul>
+<li><strong>观点归属：</strong> 洪灝。</li>
+<li><strong>结论：</strong> 中性偏防守，反对在无行情、无催化剂的环境里强行交易，也反对频道向普通投资者"教交易"。</li>
+<li><strong>前提事实：</strong> 视频列出三项出手条件——估值要足够低（"现在已经很低，但未低到一定要出手的时候"）、流动性条件需重新验证且"拐点肯定未到"、希望有政策配合但"也没有看到"；并称许多投资者不会止损、买入后容易被套；举例十月三十日曾做一波恒指期货反弹、一周约十一个点（具体交易与幅度待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>估值／流动性／政策三项条件均未满足 → 缺少非技术性的交易理由 → 技术信号分秒变化、不可作为仓位依据 → 强行交易对普通人是负期望 → 保持零仓位、等待风暴过去更优</code></li>
+<li><strong>隐含假设：</strong> 收益主要来自多项条件共振而非高频交易；普通投资者缺乏止损纪律与风险承受力差异化管理能力；空仓的等待成本低于错误入场的损失。</li>
+<li><strong>反例 / 证伪条件：</strong> 若三项条件出现共振（极端低估值＋流动性拐点＋政策转向），"零仓位"立即失效；若市场在无政策配合下自行走出趋势性行情，等待将付出显著机会成本。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义时如实写"未给出可执行指引"。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>半导体 / AI 硬件成长股</td>
+<td>明确偏空：泡沫未爆完，不抄底</td>
+<td>板块跌幅剧烈但大盘仅回撤 6–7%，出清未完成</td>
+<td>盈利与订单继续上修、板块缩量横盘不再创新低</td>
+<td>出现估值与订单双杀的加速下跌；或盈利下修扩散</td>
+<td>半导体龙头指引、库存与资本开支数据、板块估值分位</td>
+</tr>
+<tr>
+<td>美股大盘（标普）</td>
+<td>中性偏空："已见顶、未见底"</td>
+<td>加息与不加息都被解读为利空，政策无法救市</td>
+<td>通胀连续回落至目标、美联储表态转向</td>
+<td>市场把暂停加息解读为利好而急涨；或经济数据全面上修</td>
+<td>通胀 headline 与核心分项、点阵图与会议措辞</td>
+</tr>
+<tr>
+<td>美元</td>
+<td>短期偏强（避险驱动）</td>
+<td>避险资金流入形成自我强化循环</td>
+<td>避险指标（波动率、信用利差）走高、美元同步走强</td>
+<td>美元走强伴随风险资产同涨＝转为增长驱动</td>
+<td>DXY 与风险资产相关性、跨境资金流数据</td>
+</tr>
+<tr>
+<td>新兴市场（韩国、台湾）</td>
+<td>偏空：回吐全部涨幅的风险</td>
+<td>美元走强＋risk off 直接压制外资流入</td>
+<td>外资净流出放缓、本币止跌</td>
+<td>美元转弱或本地政策托底推动资金回流</td>
+<td>韩台外资买卖超、汇率与出口订单</td>
+</tr>
+<tr>
+<td>价值股 / 银行 / 高股息</td>
+<td>相对看多，但接近尾声；持有为主</td>
+<td>高利率＋避险环境下资金转向低估值与分红</td>
+<td>银行等权重继续创新高、成长价值比价下行</td>
+<td>长端利率快速下行、银行净息差见顶</td>
+<td>银行净息差与不良率、风格指数相对强弱</td>
+</tr>
+<tr>
+<td>整体仓位（现金／零仓位）</td>
+<td>中性：零仓位可接受</td>
+<td>估值、流动性、政策三条件均未满足</td>
+<td>三条件同时出现（极端估值＋流动性拐点＋政策转向）</td>
+<td>无政策配合下的趋势行情启动，等待成本上升</td>
+<td>流动性指标（资金利率、信用扩张）与政策会议信号</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+<article id="note-SrMEKmrLim4" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=SrMEKmrLim4" target="_blank" rel="noreferrer">20261127 大摩医药月报：AI把漏斗做大了，第一波受益的却是实验室Morgan Stanley Pharma Update: AI Is Widening the Funnel</a></h3>
+      <div class="meta">20261130 · SrMEKmrLim4 · <a href="https://www.youtube.com/watch?v=SrMEKmrLim4" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="20261127-aimorgan-stanley-pharma-update-ai-is-widening-the-funnel">结构化笔记｜20261127 大摩医药月报：AI把漏斗做大了，第一波受益的却是实验室Morgan Stanley Pharma Update: AI Is Widening the Funnel</h1>
+<h2 id="1">1. 核心结论</h2>
+<ul>
+<li>AI 目前改变的是药物发现"漏斗"的形状而非成功率：分子供给与 PCC（临床前候选化合物）先增加，而临床前到商业化成功率从约 6%–8% 抬升 4–5 个百分点至低双位数，需多年数据验证。</li>
+<li>瓶颈已从"设计分子"前移到"湿实验验证"，因此短期最先收费的是 CRO 与实验服务；只有当 PCC 更集中、监管更接受预测模型时，需求才会转向预测生物学平台与 AI 原生药企，团队短期倾向前一种情形。</li>
+<li>AIDD 融资周期直接决定订单节奏：2023 年临床挫折后降至约 50 亿美元，2024 年 LLM 热潮后反弹，2025 年约 75 亿美元，2026 年至 11 月已创新高；剔除 Isomorphic 两轮大额融资后约 40–50 亿美元流向中小 AI biotech，需求仍高度依赖一级市场情绪。</li>
+<li>中国环节的竞争力来自单位成本、通量与交付速度（4–5 轮筛选、7 天交付一组数据），地缘风险可用海外实验中心对冲但会抬升成本；"通量指引能否兑现"比技术叙事更值得跟踪。</li>
+<li>政策冲击要分工具定价：Prescription America 只是无法律约束力的委员会报告，独立 licensing 目前不在美国对外投资草案覆盖内，近期摩擦更可能先出现在 NewCo/合资等股权交易上，关键时点是 12 月 7 日意见截止与次年 3 月 13 日最终规则。</li>
+</ul>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1ai">观点 1：AI 把漏斗分母做大，但成功率提升仍未被验证</h3>
+<ul>
+<li><strong>观点归属：</strong> 摩根士丹利中国医疗团队，廖志全（Nessa）主讲漏斗与 PCC 逻辑，谭浩然（Lawrence）补充融资与工具层。</li>
+<li><strong>结论：</strong> 方向看多、节奏谨慎：看好实验服务等可验证环节，对成功率提升与预测平台替代持保留。</li>
+<li><strong>前提事实：</strong> 视频称临床前至商业化成功率约 6%–8%，AI 或可提升 4–5 个百分点至 low teens；目前 80%–90% 的 AI 制药项目仍针对已知靶点，人类约 5000–11000 个蛋白具可成药潜力而仅 854 个有 FDA 批准药物。（数字为视频口径，待核验）</li>
+<li><strong>推导逻辑：</strong> <code>AI 提升分子发现与优化效率 → PCC 与进入临床前的分子数量增加、漏斗分母变大 → 临床预算、试验中心与患者成为新约束，价值先流向实验服务 → 短期确定性与收入在实验环节，成功率改善需多年随访</code></li>
+<li><strong>隐含假设：</strong> 临床资源约束不会同步放松；新增 PCC 中仍有足够比例值得推进；监管不因项目增多而收紧。</li>
+<li><strong>反例 / 证伪条件：</strong> 新增 PCC 大量在 IND 前被证伪，或大药企因预算压缩管线，"分母变大"不转化为实验订单；若模型数据被允许替代部分研究，价值会快速转向平台。</li>
+</ul>
+<h3 id="2-ai">观点 2：短期赢家是实验服务，而不是 AI 平台</h3>
+<ul>
+<li><strong>观点归属：</strong> 摩根士丹利中国医疗团队（廖志全提出两种情形，团队短期取第一种）。</li>
+<li><strong>结论：</strong> 明确看好实验服务需求（相对 CRO 有利），对预测生物学平台与 AI 原生药企只给中期期权，不给近期主线判断。</li>
+<li><strong>前提事实：</strong> 每训练一轮模型需数百至数千个蛋白制造与验证，一个项目通常 4–5 轮；肝损伤预测模型已进入 I3 流程，但视频明确说不能理解为已获准替代传统研究。（数字与"I3 流程"表述待核验）</li>
+<li><strong>推导逻辑：</strong> <code>PCC 分散、监管对预测模型认可有限 → 更多项目走常规临床前测试 → 实验服务订单与产能利用率上升 → CRO 先受益，平台需先证明能帮企业做更好的取舍</code></li>
+<li><strong>隐含假设：</strong> 监管接受度是慢变量；假阳性担忧使科学家仍要求湿实验复核。</li>
+<li><strong>反例 / 证伪条件：</strong> PCC 向少数大药企集中且预算充足，或 FDA 明确允许模型数据替代特定研究，订单会绕开 CRO；若模型假阴性筛掉有效项目，平台付费意愿下降。</li>
+</ul>
+<h3 id="3-10">观点 3：金世瑞的 10 倍通量指引是第一波"卖铲子"的核心变量</h3>
+<ul>
+<li><strong>观点归属：</strong> 谭浩然（Lawrence），基于 AIDD 投资者晚宴与公司 corporate day 交流。</li>
+<li><strong>结论：</strong> 看多金世瑞（转写稿用名，疑为金斯瑞，待核验）作为实验服务受益标的，逻辑落在通量、成本与交付周期，而非药物成功率。</li>
+<li><strong>前提事实：</strong> 公司指引一年半内蛋白通量提升 10 倍，其中约 7–8 倍来自产能投入、2–3 倍来自表达量与流程优化；DNA 每碱基对单位成本称全球最低，蛋白表达成本未公开；AIDD 客户已超 150 家，上半年以 AI biotech 为主、下半年以平台客户为主，订单更大、周期更长。（均为公司口径/视频转述，待核验）</li>
+<li><strong>推导逻辑：</strong> <code>AI biotech 靠 VC/PE 融资、对成本极敏感 → 需要低成本、高通量、快交付的数据供应商 → 单客户订单随管线轮次累积 → 通量兑现即转化为收入，先于药物成功兑现</code></li>
+<li><strong>隐含假设：</strong> 客户融资持续；交付数据而非样品的模式不变；海外产能可覆盖地缘风险且客户接受溢价。</li>
+<li><strong>反例 / 证伪条件：</strong> AIDD 融资转冷（如 2023 年）、平台客户自建实验能力、美国将 DNA/蛋白交付纳入制裁使海外产能成本优势消失，都会打断该逻辑。</li>
+</ul>
+<h3 id="4">观点 4：药明生物的产能回流与生物类似药订单是被低估的信号</h3>
+<ul>
+<li><strong>观点归属：</strong> 谭浩然（Lawrence），来自新加坡 CDMO/CRO 交流。</li>
+<li><strong>结论：</strong> 对 CDMO 环节偏正面观察：地缘担忧边际下降，capex 重新回流中国，生物类似药带来增量订单。</li>
+<li><strong>前提事实：</strong> 药明生物过去两年因关税与地缘因素侧重新加坡及欧美，当前表示 capex 更多回到中国投产；FDA 优化生物类似药审批流程，未来 5 年大量生物药专利到期，中国 CDMO（含中小厂商）接到 MNC 的 first-to-file/first-to-market 订单。</li>
+<li><strong>推导逻辑：</strong> <code>中国成本优势仍在、biotech 客户地缘担忧较两年前下降 → 开发阶段项目回流中国，MNC 为抢首仿把生产放在中国 → 产能利用率与订单可见度提升 → CDMO 景气修复，属结构性而非爆发式</code></li>
+<li><strong>隐含假设：</strong> 关税与出口管制不再升级；生物类似药价格与审批节奏可预期；回流产能能被订单填满。</li>
+<li><strong>反例 / 证伪条件：</strong> 中美摩擦再起、MNC 因政策要求转向"友岸"生产、生物类似药集采式降价压缩 CDMO 毛利，则回流与订单逻辑失效。</li>
+</ul>
+<h3 id="5">观点 5：金泰科技代表"干湿闭环"的另一种模式，但不在覆盖范围</h3>
+<ul>
+<li><strong>观点归属：</strong> 黄子华（Marco），明确说明该公司不在大摩覆盖范围，仅作趋势观察。</li>
+<li><strong>结论：</strong> 中性偏观察：认可"计算—实验—数据反馈"闭环与自动化实验室基础设施的差异化，但不据此给出盈利预测或评级。</li>
+<li><strong>前提事实：</strong> 金泰科技（转写稿用名，待核验）将物理计算 AI 与机器人实验室结合，业务包括药物研发平台（自有与合作管线）及对外提供自动化实验室基础设施；流程分三层：agentic AI 拆解任务、科学 AI/物理计算评估活性与可成药性、physical AI 实验室执行并回传结果。</li>
+<li><strong>推导逻辑：</strong> <code>新靶点/新生物学缺乏可用数据、模型外推不可靠 → 必须持续真实验证并回传数据 → 闭环数据资产形成壁垒，合作管线带来首付款与里程碑 → 模式值得跟踪，兑现取决于合作订单而非效率叙事</code></li>
+<li><strong>隐含假设：</strong> 自动化实验的通量与数据质量足以训练模型；科学家愿把部分决策权交给 agentic AI。</li>
+<li><strong>反例 / 证伪条件：</strong> 市场只愿为近期确定性收入付费而合作首付款迟迟不出现；效率提升无法转化为临床成功率；自动化实验室资本开支过重导致单位经济性不佳。</li>
+</ul>
+<h3 id="6licensing">观点 6：政策风险被高估，licensing 仍是可行出海路径</h3>
+<ul>
+<li><strong>观点归属：</strong> 林博瀚（Jack），结合 11 月 23 日报告与亚太峰会美国财政部官员交流。</li>
+<li><strong>结论：</strong> 否定"出海通道被关上"，但对 NewCo/合资谨慎：独立授权仍相对可行，摩擦先落在股权与合资结构。</li>
+<li><strong>前提事实：</strong> Prescription America 为众议院中国问题特别委员会报告，含 12 项建议、无法律约束力；报告对 IIT 与临床数据的论证被指以个别案例外推；财政部对外投资草案未纳入独立 licensing，纳入生物医药的概率被判断较高；意见截止 12 月 7 日，最终规则指向次年 3 月 13 日。</li>
+<li><strong>推导逻辑：</strong> <code>报告无立法效力、12 项建议政治支持差异大 → 短期落地的是有共识的本土扶持与定向防御 → licensing 现金流不受直接限制，NewCo/JV 尽调与谈判拉长 → 出海主线不改但交易成本上升</code></li>
+<li><strong>隐含假设：</strong> 最终规则延续草案对 standalone licensing 的排除；财政部不把授权付款扩大解释为 covered investment；国会不通过新立法。</li>
+<li><strong>反例 / 证伪条件：</strong> 最终规则把 licensing 或首付款/里程碑纳入覆盖；财政部以资金流与权益义务扩大解释；国会立法纳入对外投资限制。</li>
+</ul>
+<h2 id="3">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>湿实验与实验服务（CRO；金世瑞的 DNA 合成与蛋白表达）</td>
+<td>明确：短期首选受益环节</td>
+<td>PCC 增多叠加每轮数百至数千个蛋白验证，成本与交付速度构成壁垒</td>
+<td>1.5 年 10 倍通量兑现、150+ 客户与大单落地</td>
+<td>融资转冷、PCC 集中且模型替代验证</td>
+<td>通量拆分落地、订单金额与时长、海外成本</td>
+</tr>
+<tr>
+<td>预测生物学平台 / AI 原生药企</td>
+<td>中期期权，非近期主线</td>
+<td>只有 PCC 集中且监管接受，筛选工具才有付费需求</td>
+<td>肝损伤类模型被 FDA 接受替代或减少特定研究；平台能证明"更好取舍"</td>
+<td>监管不接受；假阴性筛掉有效项目；无法证明决策增量</td>
+<td>I3 流程后续进展、模型前瞻性验证数据、收费模式</td>
+</tr>
+<tr>
+<td>药明生物等 CDMO</td>
+<td>隐含正面：产能回流 + 生物类似药订单</td>
+<td>成本优势、地缘担忧下降、专利悬崖、审批优化</td>
+<td>回流产能投放、MNC first-to-file 订单</td>
+<td>关税或管制升级、客户转向友岸、价格战</td>
+<td>回流 capex 与产能利用率、订单结构</td>
+</tr>
+<tr>
+<td>金泰科技（自动化实验室 + AI 闭环）</td>
+<td>观察，不构成覆盖观点</td>
+<td>闭环数据资产与 partnership 潜力</td>
+<td>药企合作出现首付款/里程碑、外部设备订单</td>
+<td>效率不转化为成功率、合作不落地</td>
+<td>合作条款、单位经济性、管线进度</td>
+</tr>
+<tr>
+<td>中国创新药出海：licensing vs NewCo/JV</td>
+<td>明确：licensing 相对可行；NewCo/JV 摩擦上升</td>
+<td>草案未覆盖 standalone licensing，股权与合资可能构成 covered investment</td>
+<td>12 月 7 日后草案措辞、3 月 13 日最终规则保留 licensing 排除</td>
+<td>最终规则纳入 licensing，或扩大解释资金流与权益义务</td>
+<td>最终规则文本、财政部问答、已披露 NewCo 交易条款变化</td>
+</tr>
+</tbody>
+</table>
+<p>以上为对视频观点的研究含义整理，不构成建议；标"待核验"处以原始报告与监管文本为准。</p></div>
+</article>
+
+<article id="note-08Oi7q4TSBw" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=08Oi7q4TSBw" target="_blank" rel="noreferrer">20261129 洪灏 美债收益率易涨难跌 买股票不如买债券 AGI来得比所有人想象都快</a></h3>
+      <div class="meta">20261130 · 08Oi7q4TSBw · <a href="https://www.youtube.com/watch?v=08Oi7q4TSBw" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="20261129-agi">结构化笔记｜20261129 洪灏 美债收益率易涨难跌 买股票不如买债券 AGI来得比所有人想象都快</h1>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>美债长端收益率长期“易涨难跌”，是油价—通胀—加息—付息压力的自我强化闭环所致，而非单纯的美元信用崩溃叙事。</strong> 链条为：战事推高油价→石油作为化肥、农业、有色冶炼的投入品把通胀扩散到更多品类→通胀不下来美联储只能加息→加息反噬已到期再融资的国债利息支出。适用边界：中东战事僵持、伊朗以不对称手段拖住美国、油价维持高位；若战事收束或油价回落，闭环第一环即断。</li>
+<li><strong>“买股票不如买债券”是相对性价比判断，不是绝对收益承诺。</strong> 债券收益率已高过分红股股息率，从风险溢价看股票相对债券已无优势、预期回报甚至更低；但这是需要5年甚至更久才能体现的价值轮动，且长端收益率仍在上行，因此不构成“现在冲进去”的理由。</li>
+<li><strong>短期方向可能与长期相反：一致性看空美债时，收益率更可能先缓和再上行，而不是一条直线飙升。</strong> 这只带来风险偏好阶段性修复与年末反弹，属滚动博弈，需自己判断何时下注、何时退出；嘉宾明确称对普通投资者帮助不大，不提供操作建议。</li>
+<li><strong>AI 6—7月是“价格脱离基本面”的经典泡沫回调，8月起转为偏乐观。</strong> 个股回撤50%—90%以上，无论是否算泡沫破灭，杠杆与筹码已被清洗出局；此后韩国股指、美国费城半导体、中国科创50均出现修复。边界：修复已被验证，能否延续取决于盈利与物理瓶颈，而非估值再扩张。</li>
+<li><strong>产业约束正从“算力叙事”转向“物理世界”：软件远快于硬件，AGI 可能比所有人想象更快，电力、HBM、稀有金属等瓶颈的需求周期被拉长。</strong> 原本预计两三年卖完的芯片，现在看五年都不够。此为方向判断，转写未给时间表与量化依据。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：地缘僵局—油价—通胀—加息—美债，是一个“没有解”的闭环</h3>
+<ul>
+<li><strong>观点归属：</strong> 嘉宾洪灏的个人宏观判断，非机构研究结论；以下推导为整理者对其逻辑的归纳。</li>
+<li><strong>结论：</strong> 长期明确看空美债价格（即看多长端收益率），对通胀与加息方向偏鹰。</li>
+<li><strong>前提事实：</strong> 战事已打6—7个月；关于海峡的谈判周末可能破裂、军事诉求未获满足；美国国债约40万亿，其中超过三分之一将在最近两年内到期再融资（转写此处数字含混，待核验）；再融资成本由约1个点升至四五个点（待核验）；石油是农业、化肥、有色金属冶炼的投入品。</li>
+<li><strong>推导逻辑：</strong> <code>战事僵持 → 伊朗用不对称手段拖住美国 → 油价高企并向下游扩散通胀预期 → 美联储只能加息 → 到期债务再融资成本抬升、付息与财政压力加大 → 长端收益率上行且难以回落</code>。</li>
+<li><strong>隐含假设：</strong> 战事不会在可见期内以美国快速达成目标收场；美联储以通胀为优先目标，不因增长或政治压力转向；油价向核心通胀的传导依旧显著；国债供给与期限结构不发生政策性改变。</li>
+<li><strong>反例 / 证伪条件：</strong> 出现可执行停火与海峡通航恢复、油价回到战前区间；通胀仍高但美联储转向降息；加息周期中长端收益率反而下行（期限溢价压缩），说明定价由避险需求主导。</li>
+</ul>
+<h3 id="2_1">观点 2：短期“一致预期反向”，先缓和再上行，但不易执行</h3>
+<ul>
+<li><strong>观点归属：</strong> 嘉宾洪灏；属交易节奏判断。</li>
+<li><strong>结论：</strong> 短期对美债收益率偏中性偏空（价格阶段修复），长期仍看多收益率。</li>
+<li><strong>前提事实：</strong> 市场资金一边倒下注“美债要崩溃”；收益率已进入5—6个点的“有价值”区间，1个点时“就是垃圾”；30年美债到7个点被称“毫无悬念”（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>交易与仓位极度拥挤在同一方向 → 短期缺乏新增卖盘、悲观预期已充分定价 → 收益率阶段性回落 → 风险偏好被激活、年末反弹 → 再融资与通胀压力重现 → 收益率重新上行</code>。</li>
+<li><strong>隐含假设：</strong> 短期价格由仓位与预期博弈主导、长期由基本面主导；不存在突发信用事件把“长期问题”提前引爆；政策端不会在同一时间注入新的供给冲击。</li>
+<li><strong>反例 / 证伪条件：</strong> 国债拍卖需求持续走弱、海外官方买家退出，使收益率跳过缓和阶段直接上冲；或通胀快速回落，令长端进入趋势性下行。</li>
+</ul>
+<h3 id="3">观点 3：股票相对债券的风险溢价归零，“价值轮动”是五年以上的事</h3>
+<ul>
+<li><strong>观点归属：</strong> 嘉宾洪灏；对应标题“买股票不如买债券”。</li>
+<li><strong>结论：</strong> 相对看多债券的配置价值、相对看淡股票，但明确不主张立即行动。</li>
+<li><strong>前提事实：</strong> 债券收益率已高于分红股股息率；以风险溢价衡量，股票相对债券已无优势；嘉宾自述短期价格波动与“价值”无关，价值只在长期口径下成立。</li>
+<li><strong>推导逻辑：</strong> <code>长端收益率升至5—6个点 → 债券票息对股息形成替代 → 股票风险溢价被压缩到零附近 → 权益相对吸引力下降 → 长期资金由股向债再平衡 → 该过程需5年以上体现</code>。</li>
+<li><strong>隐含假设：</strong> 债券票息可稳定获得、无实质违约；股票盈利增速难以持续超越票息；资金负债端久期足够长，能承受过程波动。</li>
+<li><strong>反例 / 证伪条件：</strong> AI 驱动的盈利上修使股票盈利收益率反超债券；通胀回落带动收益率下行，令债券资本利得与股票同涨；回购与分红提升使股东回报重新占优。</li>
+</ul>
+<h3 id="4ai-67">观点 4：AI 6—7月是泡沫式回调；一级市场更贵，反而凸显二级市场性价比</h3>
+<ul>
+<li><strong>观点归属：</strong> 嘉宾洪灏；对其团队/个人8月观点转向的自我回溯。</li>
+<li><strong>结论：</strong> 对 AI 中期偏乐观，认为6—7月已出清相当一部分过度预期。</li>
+<li><strong>前提事实：</strong> 6—7月 AI 相关价格走势远超预期、价格脱离基本面，7月出现明显回调；个股回撤50%、60%，个别80%、90%以上（嘉宾未点名）；二级市场优质 AI 公司明显回调，而一级市场估值仍在上升（待核验）；8月至今韩国股指、美国费城半导体、中国科创50出现修复行情。</li>
+<li><strong>推导逻辑：</strong> <code>AI 叙事把价格推离基本面 → 7月集中回撤、杠杆与筹码出清 → 二级估值回落而一级估值继续上行 → 一二级估值倒挂 → 二级相对便宜 → 资金回流、修复行情 → 观点转为偏乐观</code>。</li>
+<li><strong>隐含假设：</strong> 一级估值不会迅速下修；回撤主要来自仓位与技术面而非盈利下修；修复由风险偏好回归驱动、可持续。</li>
+<li><strong>反例 / 证伪条件：</strong> 一级市场融资冻结、估值下修传导至二级；AI 资本开支削减致订单与盈利不及预期；利率继续上行压制高久期资产。</li>
+</ul>
+<h3 id="5-agi">观点 5：软件快于硬件 → AGI 来得更快 → 瓶颈转向电力与材料</h3>
+<ul>
+<li><strong>观点归属：</strong> 嘉宾洪灏；属产业趋势判断。</li>
+<li><strong>结论：</strong> 看多 AI“物理世界”环节的中期需求，对硬件供给追赶速度相对谨慎。</li>
+<li><strong>前提事实：</strong> 大模型等 AI 软件进步速度远快于硬件，物理世界满足不了软件世界；称“fab five”“big six”（转写为“faable five”“B six”，名称待核验）很快可能达到 AGI；举例某类癌症可被治愈、AI 自主发现可与 CRISPR 相当的分子结构设计、解出数百年未解的数学难题（均为嘉宾转述，待核验）；判断模型可能已进入 self-sustaining、可自我改进、不再需要人类干预。</li>
+<li><strong>推导逻辑：</strong> <code>软件与模型能力加速、进入自我改进 → AGI 时点前移 → 硬件与物理供给（电力、HBM、稀有金属、原材料、安全结构）跟不上 → 芯片与资源的需求周期由两三年拉长到五年以上 → 物理瓶颈环节出现新增需求与紧缺</code>。</li>
+<li><strong>隐含假设：</strong> 模型能力延续当前斜率、不遇安全与监管硬约束；电力与材料的供给弹性低、扩产慢；紧缺能转化为可定价的订单与涨价。</li>
+<li><strong>反例 / 证伪条件：</strong> 模型进展撞上数据、算力或能耗墙而显著放缓；硬件出现超预期突破（新架构、替代材料）缓解瓶颈；AI 商业回报不足导致资本开支下修。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义时如实写“未给出可执行指引”。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国长端国债（含30年）</td>
+<td>长期收益率易涨难跌；短期收益率可能先回落再上行；5—6个点起具配置价值</td>
+<td>油价—通胀—加息—再融资闭环；短期由拥挤仓位反向</td>
+<td>拍卖需求走弱、期限溢价抬升、通胀预期上行</td>
+<td>停火与油价回落、通胀快速下行、美联储转鸽</td>
+<td>到期结构、拍卖与海外持有数据、通胀分项</td>
+</tr>
+<tr>
+<td>股票 vs 债券相对配置</td>
+<td>债券相对吸引力上升，轮动需5年以上</td>
+<td>股票相对债券的风险溢价已归零</td>
+<td>股息率与票息差距扩大、长期资金流向债券</td>
+<td>AI 盈利上修使股票盈利收益率反超</td>
+<td>股权风险溢价、盈利增速、资金流数据</td>
+</tr>
+<tr>
+<td>AI 二级市场（半导体、科创50、韩股）</td>
+<td>8月以来偏乐观，修复行情已发生</td>
+<td>一二级估值倒挂，二级相对便宜</td>
+<td>盈利与订单不降、修复向更多标的扩散</td>
+<td>一级估值下修传导至二级、资本开支削减</td>
+<td>一二级估值差、财报指引、订单数据</td>
+</tr>
+<tr>
+<td>AI 物理瓶颈：电力、HBM、稀有金属</td>
+<td>中期需求偏多（硬件慢于软件）</td>
+<td>物理供给弹性低，需求周期由2—3年拉长至5年+</td>
+<td>抢电、HBM 供需紧张、长协与涨价落地</td>
+<td>需求证伪、技术替代、能效突破</td>
+<td>电力装机与并网、HBM 产能、金属供给</td>
+</tr>
+<tr>
+<td>油价与通胀</td>
+<td>易涨难跌</td>
+<td>战事僵持、海峡谈判破裂风险未消</td>
+<td>海峡通航受阻、库存下降、期货曲线陡化</td>
+<td>停火、增产、需求走弱</td>
+<td>海峡通行情况、库存、期货期限结构</td>
+</tr>
+<tr>
+<td>中国第四季度政策与上市节奏</td>
+<td>未给出可执行指引</td>
+<td>该段与发布时间及全片主题断裂，疑似串入，已剔除</td>
+<td>—</td>
+<td>—</td>
+<td>需回查原始视频确认出处</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p>转写异常处理：开头“第四季度政策出台、上市速度减缓、第四季度翻身战”一段为年初式年度展望口吻，与本片11月底的发布时间、及全片主题均不匹配，疑似串入，已从结论剔除。相反，“美国攻打伊朗”一段在片尾“只能记住一个点”的总结中被完整复述，与嘉宾口径一致，属本期真实观点，予以保留并计入结论。</p>
+</blockquote></div>
+</article>
+
+<article id="note-l89BSx85ANA" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=l89BSx85ANA" target="_blank" rel="noreferrer">【2026-11-27】 董宝珍最新视频：分析当前科技股暴跌背后的问题，深度思考投资的大逻辑</a></h3>
+      <div class="meta">20261130 · l89BSx85ANA · <a href="https://www.youtube.com/watch?v=l89BSx85ANA" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="2026-11-27">结构化笔记｜【2026-11-27】 董宝珍最新视频：分析当前科技股暴跌背后的问题，深度思考投资的大逻辑</h1>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>本轮科技股下跌被归因为“周期股一次性业绩被当成永续成长”的估值修正，而非单纯流动性出清。</strong> 依据是多数标的跌六到七成后PE仍30多倍、6月底周期股PE一度被拉到100倍，与“内在价值＝永续现金流折现”冲突。边界：限于业绩一两年增数倍、估值几十倍的硬件周期股，不否认科技产业成长。</li>
+<li><strong>“产业趋势没变所以还有第二波”被否定：产业为真与投资者赚钱是两件事。</strong> 2000年纳斯达克跌77%时科技产业仍在向上、泡沫期最乐观预期随后陆续实现，估值却未回泡沫水平；泡沫期溢价由投资者承担。边界：不排除短期再冲一波，但嘉宾认为概率偏低。</li>
+<li><strong>半导体涨价周期进入“时间不利”阶段。</strong> 内存季度涨幅由约50%降到10%，扩产加速，叠加摩尔定律的成本下行属性，价格回归社会平均回报率是大概率；周期股股价通常领先商品价格约一年见顶。边界：若AI资本开支再上台阶或先进产能受设备约束无法释放，该判断失效。</li>
+<li><strong>银行被视为“困难时买入”的规律性盈利模式，而非价值陷阱</strong>，前提是地产与城投损失由政策与时间消化、贷款能迁向新产业，主要矛盾已由资产质量转为需求不足。风险边界：报表对地产不良反映可能不充分，兑现期已超出预期。</li>
+<li><strong>未盈利、只有蓝图的公司上市，本质是把风险投资转嫁给普通投资者</strong>；基金端未做同等适当性隔离前，散户缺乏自保手段。此仅制度判断，不涉及具体公司。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：科技股暴跌是周期股业绩被“永久化”定价后的必然修正</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍（否极泰基金），个人判断，非机构研究结论。</li>
+<li><strong>结论：</strong> 对高估值硬件/周期类科技股明确看空，认为下跌必然兑现，反弹不改变方向。</li>
+<li><strong>前提事实：</strong> 称五一节后即预判“崩溃在7月发生”，依据之一是6月底、12月底机构考核节点（待核验）；多数标的跌60%–70%后PE仍30多倍；6月底周期股PE被拉至100倍。</li>
+<li><strong>推导逻辑：</strong> <code>AI需求引发供需失衡 → 周期品业绩一年增数倍（一次性） → 市场按永续增长定价 → 内在价值未同步提升 → 估值回归 → 股价下跌</code>。</li>
+<li><strong>隐含假设：</strong> 业绩源于价格而非可持续壁垒；折现模型适用；口罩、锂、光伏等类比可迁移。</li>
+<li><strong>反例 / 证伪条件：</strong> 业绩第三年仍高增且毛利率不降；涨价由类资源品的供给刚性驱动；估值回落后股价一两年创新高。</li>
+</ul>
+<h3 id="2_1">观点 2：科技为真、投资者不赚钱，“产业趋势未变”不是持有理由</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍，引用金融史与巴菲特表述（原话待核验）。</li>
+<li><strong>结论：</strong> 不认同“调整后还有行情”，认为科技产业增长与股东回报长期背离。</li>
+<li><strong>前提事实：</strong> 2000年泡沫破裂后纳斯达克跌77%，同期科技产业持续向上、泡沫期最乐观预期很快实现，但泡沫未再兴起；巴菲特称航空业整体未给投资人带来财富（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>技术扩散 → 效率提升、消费者剩余增加 → 竞争加剧、价格下行 → 利润被消费者分享 → 投资者仍承担泡沫期溢价 → 长期回报低于产业增长</code>。</li>
+<li><strong>隐含假设：</strong> 科技产品同质化竞争、毛利被压缩；买入发生在估值高位；产业增长不等于可分配现金流。</li>
+<li><strong>反例 / 证伪条件：</strong> 存在生态锁定、长期维持高资本回报的平台公司；泡沫破裂后仍有长期回报的案例；龙头下跌后现金流放大。</li>
+</ul>
+<h3 id="3">观点 3：内存/半导体涨价周期接近尾声，时间站在空方</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍，个人调研与常识推演。</li>
+<li><strong>结论：</strong> 对存储、半导体涨价链谨慎偏空，二次行情即使出现也属末端。</li>
+<li><strong>前提事实（多为待核验）：</strong> 内存均价涨三四倍、个别品种涨10倍；历史上单轮周期最多涨约3倍，本轮已超；前一两季每季涨约50%、三季度仅涨10%；电池厂出资人按低PE买入对应资源股仍亏损、股价比锂价早一年见顶。</li>
+<li><strong>推导逻辑：</strong> <code>AI需求暴增 → 供不应求、涨价 → 高利润吸引扩产 → 供给超需求 → 价格回归社会平均回报率 → 盈利下修；股价领先商品价格约一年见顶</code>。</li>
+<li><strong>隐含假设：</strong> 扩产周期短于景气持续时间；摩尔定律压制单位成本；无产能管制造成的供给刚性。</li>
+<li><strong>反例 / 证伪条件：</strong> AI资本开支使需求增速持续高于扩产；先进制程与HBM受设备、良率约束无法放量；合约价环比重新加速。</li>
+</ul>
+<h3 id="4">观点 4：银行是“困难时买入”的规律性盈利模式，不是价值陷阱</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍，自述唯一重仓方向。</li>
+<li><strong>结论：</strong> 长期明确看多银行，认为低估未反映修复空间，否认“长期低PB＝价值陷阱”。</li>
+<li><strong>前提事实：</strong> 银行被称万业之母、约每十年出一轮坏账；巴菲特在五六倍PE、0点几倍PB买银行，1989年建仓富国、1997年才整体获利（待核验）；称持有8年且仅重仓银行（待核验）；称报表地产不良未完全反映现实。</li>
+<li><strong>推导逻辑：</strong> <code>经济转型 → 各行调整转化为银行不良 → 计提压制净利润与估值 → 极低PB买入 → 损失由政策与时间消化、贷款迁向新产业 → 利润与估值双修复</code>。</li>
+<li><strong>隐含假设：</strong> 银行永续经营、贷款可在产业间迁移；损失由财政或时间承担而非股东；估值已反映坏账；净资产可信。</li>
+<li><strong>反例 / 证伪条件：</strong> 损失超出拨备与资本补充能力，出现摊薄或分红下调；净息差与信贷需求长期下行；低估值长期不修复且ROE下滑。</li>
+</ul>
+<h3 id="5">观点 5：以“亏损＋蓝图”上市等于把风险投资交给散户</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍，制度批评。</li>
+<li><strong>结论：</strong> 否定未盈利公司公开融资，主张基金端同等适当性隔离。</li>
+<li><strong>前提事实：</strong> 科创板个人门槛50万元，科创基金1000元即可申购（待核验）；称金融史中亏损企业变伟大的概率不超过3%（待核验）；借孔子“老虎吃人、错在看护者”说明责任在制度。</li>
+<li><strong>推导逻辑：</strong> <code>未盈利公司只有蓝图、当下无法证伪 → 失败率高、专业门槛高 → 属性上是风险投资 → 由低净值群体承担 → 风险错配 → 需要制度性隔离</code>。</li>
+<li><strong>隐含假设：</strong> 散户风险承受与专业能力系统性不足；二级市场功能是定价有稳定现金流的资产；适当性制度可执行。</li>
+<li><strong>反例 / 证伪条件：</strong> 未盈利上市群体长期回报不低于成熟公司；信息披露、做空与退市机制足以给“蓝图”定价。</li>
+</ul>
+<h3 id="6a">观点 6：A型走势与机构定价权——市场不稳定的机制性归因</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍，自称“A型走势”概念提出者。</li>
+<li><strong>结论：</strong> A股长期不赚钱与不稳定源于A型走势，主责在掌握定价权的机构而非散户占比高。</li>
+<li><strong>前提事实：</strong> A型走势被定义为一年涨3–5倍、半年跌80%，2000、2015、2021及2026年6月重复出现且间隔缩短（待核验）；90年代散户约90%却走出慢牛，当前约70%（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>机构考核与规模诉求 → 用定价权制造陡峭上涨吸引申购 → 高位崩塌套牢后来者 → 管理费已落袋 → 稳定性随机构化下降</code>。</li>
+<li><strong>隐含假设：</strong> 机构行为是波动主因而非放大器；监管意图与实际激励不一致；规模与费率是主要目标函数。</li>
+<li><strong>反例 / 证伪条件：</strong> 存在机构化提高同时波动率下降的市场；A型走势主要由散户杠杆或政策脉冲驱动；重仓股与非重仓股波动无差异。</li>
+</ul>
+<h3 id="7">观点 7：白酒龙头调整约三分之二到位，完全到位或在明年</h3>
+<ul>
+<li><strong>观点归属：</strong> 董宝珍，行业判断。</li>
+<li><strong>结论：</strong> 对高端白酒谨慎乐观：战略上大致到位、尚未100%到位，节奏倾向前推到明年旺季。</li>
+<li><strong>前提事实：</strong> 普通茅台价格带已到位，高端茅台（15年茅台、数千元价位）需求仍撑不住；茅台批价稳住后半年到一年二三线才稳住；2013年茅台8.5倍、泸州老窖5倍多PE，本轮20多倍（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>高端消费承压 → 高端产品价格下移 → 龙头批价与估值率先调整 → 塔型价格带自上而下修复 → 二三线跟随企稳</code>。</li>
+<li><strong>隐含假设：</strong> 白酒是具周期性的消费资产、需求随年龄与场景恢复；价格带自上而下单向传导；龙头调整领先行业见底。</li>
+<li><strong>反例 / 证伪条件：</strong> 高端需求继续走弱使批价再下台阶；消费习惯或政策导致结构性缩量；龙头估值未回低位即完成调整。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义时如实写“未给出可执行指引”。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储/半导体涨价链</td>
+<td>谨慎偏空，周期进入末端</td>
+<td>涨幅超历史单轮3倍上限，季度涨幅由50%降至10%</td>
+<td>合约价转负、扩产延期、库存回落</td>
+<td>合约价再加速、HBM受限</td>
+<td>合约价、扩产投产表、渠道库存</td>
+</tr>
+<tr>
+<td>高估值科技成长股</td>
+<td>看空估值，二次行情属末端</td>
+<td>一次性业绩按永续增长定价，跌六七成后PE仍30多倍</td>
+<td>第三年仍高增、毛利率不降</td>
+<td>盈利连续超预期、现金流放大</td>
+<td>毛利率、现金流</td>
+</tr>
+<tr>
+<td>银行（东南沿海信贷高增者）</td>
+<td>明确看多，“困难时买入”的规律性机会</td>
+<td>万业之母，贷款可从地产迁向新产业</td>
+<td>不良生成率见顶、拨备回升、区域信贷15%以上</td>
+<td>损失超预期、摊薄或分红下调</td>
+<td>地产城投敞口、迁徙率、资本充足率</td>
+</tr>
+<tr>
+<td>高端白酒（龙头与高端次高端）</td>
+<td>龙头谨慎乐观（约三分之二到位）</td>
+<td>塔型价格带自上而下修复，高端需求不足</td>
+<td>茅台批价企稳后带动茅五泸、春节动销回升</td>
+<td>批价再下台阶、估值不降即完成调整</td>
+<td>批价、渠道库存、回款</td>
+</tr>
+<tr>
+<td>未盈利科技新股与科创基金</td>
+<td>制度层面否定，未给个股方向</td>
+<td>高失败率＋蓝图无法证伪，属风险投资属性</td>
+<td>基金端门槛落地、退市追责强化</td>
+<td>门槛放开而供给加速</td>
+<td>适当性规则、未盈利群体长期回报</td>
+</tr>
+<tr>
+<td>A股市场结构（A型走势）</td>
+<td>观察项：以A型走势判断市场健康度</td>
+<td>机构定价权下的暴涨暴跌是大众亏钱主因</td>
+<td>A型间隔拉长、波动率下降</td>
+<td>间隔缩短、重仓股急涨急跌</td>
+<td>四轮涨幅回撤、换手率</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+<article id="note-piUpYFRflc4" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=piUpYFRflc4" target="_blank" rel="noreferrer">【2026-11-29最新】 大佬水皮对谈刘纪鹏 资金救不了股市的根 回购必须注销 改革才是稳市根本【文字稿件发布于解读君推特X】</a></h3>
+      <div class="meta">20261130 · piUpYFRflc4 · <a href="https://www.youtube.com/watch?v=piUpYFRflc4" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="2026-11-29-x">结构化笔记｜【2026-11-29最新】 大佬水皮对谈刘纪鹏 资金救不了股市的根 回购必须注销 改革才是稳市根本【文字稿件发布于解读君推特X】</h1>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li>视频所述的午间国常会、当晚证监会会议与当日《人民日报》文章构成组合信号，“国家队”“类平准基金”被写入正式文本（转写稿称“历史上第一次这么明确”，待核验）；水皮、刘纪鹏强调“方向到位、细节缺失”，大霄更乐观，效力最终取决于后续部门细则。</li>
+<li>大霄把3455点定义为“证明底”（低位区域），同时明确“立即反转概率较低、先看结构性反弹”——底部区域不等于趋势反转。</li>
+<li>刘纪鹏认为4258点跌向3455点的主因不是缺钱，而是制度性抽血：回购不注销、五折股权激励、大股东减持、IPO超募、独董不独立；故“资金面治标、改革面治本”，只补资金若不改制度，可能重演924“红火开局、随后回落”。</li>
+<li>可验证清单集中在四个细节：回购是否强制注销（尤其1%低息贷款与超募资金部分）、低息贷款是否只给上市公司而不给大股东、第二类限制性股票（约五折激励）是否取消、IPO前“一股独大”是否被实质约束。</li>
+<li>被乐观情绪掩盖的风险来自外部：美股加息周期、AI资本开支可能下修、美国对AI的立法约束及对英伟达（转写稿称“隔壁老黄”）的清算；若恶化，即便政策落地，反弹也偏结构性（该外部判断为转写稿原话，待核验）。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="13455">观点 1：3455点是“证明底”——建仓完成叠加股息率利差</h3>
+<ul>
+<li><strong>观点归属：</strong> 大霄（券商首席经济学家）。</li>
+<li><strong>结论：</strong> 对指数偏多但主动降级：确认低位区域，否认立即反转，定性为结构性反弹。</li>
+<li><strong>前提事实：</strong> 午间出台政策（转写稿称“昨天”“星期五”，未给具体日期）；1000亿元互换便利已分配到券商；18家ETF主动型基金仓位约95%；互换便利4400亿元加中国诚通、中国国新，再加1000亿元合计约5500亿元；10月上市公司净增持37.16亿元、增减持发生逆转；当日股息率银行4.43%、红利4.31%、央企3.74%、沪深300为2.96%、全市场2.1%，对应增持再贷款成本1.6%（数据均待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>最高层级政策信号出现 + 国家队约5500亿元建仓接近完成 → 减持压力逆转、增量资金入场 → 股息率与1.6%资金成本形成正向carry → 3455点构成低位区域，先反弹，反转待细节确认</code></li>
+<li><strong>隐含假设：</strong> 国家队买入是持续行为而非一次性护盘；宽基ETF买入不会被机构当作对手盘反向砸盘。</li>
+<li><strong>反例 / 证伪条件：</strong> 指数跌破3455点且缩量、后续买入缺席；10月净增持在11—12月重新转负；股息率上行源于股价下跌而非盈利与分红稳定；反弹无量、涨幅仅由权重护盘贡献。</li>
+</ul>
+<h3 id="2_1">观点 2：资金救不了根，回购必须注销才是稳市根本</h3>
+<ul>
+<li><strong>观点归属：</strong> 刘纪鹏（长期研究股份制改革与公司治理）。</li>
+<li><strong>结论：</strong> 对“政策底”保持观望、不背书3455点；对制度改革方向明确看多。</li>
+<li><strong>前提事实：</strong> 现行措施要求回购却未强制“注销”；两创板企业大量使用第二类限制性股票，激励价约为市价五折，早期甚至1.6—2折；回购后12个月可运作卖出；1%低息贷款可给大股东，而大股东回购无法注销；IPO超募普遍；苹果股本从260多亿股降至140亿股、麦当劳十余年由约12亿股降至约7亿股（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>大跌主因是制度性抽血（不注销的回购、折价激励、减持、超募） → 资金只能托住指数，无法提升每股价值 → 强制注销使股本收缩、指数与EPS上行而PE不抬升，低息贷款只给上市公司、激励不再折价则套利链断裂 → 融资市转向投资市，慢牛可持续</code></li>
+<li><strong>隐含假设：</strong> 回购资金主体是低息贷款与超募，政策有能力限定用途；注销对指数与估值有实质影响而非象征意义。</li>
+<li><strong>反例 / 证伪条件：</strong> 强制注销落地后指数仍下行、估值未修复；公司以注销回购同时增发或发转债对冲股本收缩；取消折价激励后核心人员流失、研发下滑；减持约束只打“违规减持”，控股股东改走协议转让、质押等通道。</li>
+</ul>
+<h3 id="3">观点 3：国家队“正名”是责任到位，但“类平准基金”的透明度是命门</h3>
+<ul>
+<li><strong>观点归属：</strong> 水皮提出，刘纪鹏补充强化。</li>
+<li><strong>结论：</strong> 中性偏谨慎：制度承认是实质进步，但“谁是国家队、买多少、何时退”明确前，不构成加仓理由。</li>
+<li><strong>前提事实：</strong> 国常会文本点名“国家队”“汇金”，提出类平准基金的稳市功能与“充足流动性”；称“类”是因真正平准基金须经《金融稳定法》立法、上人大、公开规则，现由“某金”操作虽灵活机动，却不披露进出时点与规模；日本央行2010年起买ETF约14年、持有37.6万亿日元ETF，后宣布每年减持3300亿日元并提至8600亿日元（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>国家队写入最高层文件 → 主体责任与考核被置于聚光灯下 → 但缺立法与披露规则、尾盘ETF放量难辨护盘与套利 → 市场无法形成稳定预期、稳市效果打折 → 制度认可有价值，但不足以支撑估值重估</code></li>
+<li><strong>隐含假设：</strong> 披露机制可在不牺牲操作灵活性的前提下建立；汇金目标函数是稳市而非盈利。</li>
+<li><strong>反例 / 证伪条件：</strong> 出现规模、持仓与退出规则披露，或以“不与民争利”纳入考核即验证成功；反之长期无披露、尾盘买入与对手盘混杂，“正名”停留表态层面。</li>
+</ul>
+<h3 id="4">观点 4：治理是估值溢价来源，减持病根在上市前“一股独大”</h3>
+<ul>
+<li><strong>观点归属：</strong> 刘纪鹏为主，大霄以“五个维度”附和。</li>
+<li><strong>结论：</strong> 长期看多“治理改善→估值溢价”路径，明确不是短期交易信号。</li>
+<li><strong>前提事实：</strong> 转写稿称今年上市130多家企业中78家第一大股东持股45%以上，多数在50%以上；独董由董事会聘任，而董事会由大股东主导；英伟达11名董事中10名为独董、其个人持股约3.58%，遇风险时第一时间被要求辞职。</li>
+<li><strong>推导逻辑：</strong> <code>家族企业原封不动上市 → 大股东绝对控股、独董由其聘任 → 监督与减持约束双双失效 → IPO前强制降低控股比例、独董脱离大股东 → 治理溢价被长期资金定价、估值中枢上移</code></li>
+<li><strong>隐含假设：</strong> 治理改善能被外资与长期资金定价；降低控股比例不损害经营激励。</li>
+<li><strong>反例 / 证伪条件：</strong> 治理评级提升的公司未获估值溢价；独董提名权仍实际掌握在大股东手中；IPO前股改促使优质民企转向境外上市。</li>
+</ul>
+<h3 id="5">观点 5：反弹还是反转，取决于政策细节与输入性风险</h3>
+<ul>
+<li><strong>观点归属：</strong> 水皮、刘纪鹏、大霄。</li>
+<li><strong>结论：</strong> 三人一致“先看反弹”，分歧仅在幅度与持续性。</li>
+<li><strong>前提事实：</strong> 水皮列举外部风险：美股处于加息周期、AI资本开支可能下修、美国对AI的立法规范与对英伟达的清算；刘纪鹏称反转要看下周各部门落实国常会精神后的连续动作；大霄把2024年9月18日2689点至2026年5月14日4258点视为已结束的牛市（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>国内政策点火 → 情绪与风险偏好短期修复 → 但估值端受美股AI叙事约束、资金端受机构对手盘约束 → 反弹呈结构性，反转需细则在数周内落地 → 有条件乐观而非趋势确认</code></li>
+<li><strong>隐含假设：</strong> A股科技板块估值与美股AI板块联动；细则落地速度可被市场及时定价。</li>
+<li><strong>反例 / 证伪条件：</strong> 美联储转鸽或AI资本开支上修，外部约束解除；或回购注销、减持新规两周内实质落地——任一出现即升级为“反转”预期；反之细则空转，指数在3455点上方反复后失守。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义时如实写“未给出可执行指引”。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上证指数 / 宽基</td>
+<td>大霄明确：3455点为低位区域、先结构性反弹，否认立即反转</td>
+<td>国家队约5500亿元宽基建仓接近完成；沪深300股息率2.96%、上证50为3.34%，高于1.6%再贷款成本</td>
+<td>成交放大、ETF份额增长</td>
+<td>跌破3455点且缩量；护盘资金退出；净增持转负</td>
+<td>汇金持仓与ETF份额变动、11—12月增减持月度数据</td>
+</tr>
+<tr>
+<td>银行 / 红利 / 央企高股息</td>
+<td>隐含偏正面（作为支撑论据，未直接推荐）</td>
+<td>股息率4.43%、4.31%、3.74%，与1.6%成本存在正向利差</td>
+<td>分红稳定、险资增配</td>
+<td>息差收窄侵蚀分红；股息率上行由跌价造成</td>
+<td>分红公告与派息率、净息差、长期资金持仓</td>
+</tr>
+<tr>
+<td>恒生科技、黄金</td>
+<td>大霄给出弹性排序：恒科第一、黄金第二、上证第三</td>
+<td>三者曾在3500点“会师”，恒科与黄金于3月25日先行见底，上证晚一日见底于3455点</td>
+<td>三者同步站稳3500点上方</td>
+<td>外部流动性收紧、美元与实际利率上行</td>
+<td>三资产日线同步性与成交验证（待核验）</td>
+</tr>
+<tr>
+<td>具备注销能力的低估值高现金流公司</td>
+<td>刘纪鹏明确：注销是红利之外第二条提升每股价值的路径</td>
+<td>注销使股本收缩、指数与EPS上行而PE不抬升（对标苹果、麦当劳）</td>
+<td>回购方案明写“注销”及比例、资金来自超募或1%贷款且主体为上市公司</td>
+<td>回购转作五折激励、12个月后卖出；护盘式回购不注销</td>
+<td>回购公告条款、注销进度、回购账户后续处置</td>
+</tr>
+<tr>
+<td>A股高PE AI概念股</td>
+<td>刘纪鹏、水皮明确质疑“几百倍PE合理”</td>
+<td>美国AI与非AI大蓝筹PE溢价仅1.1%，英伟达十几倍、台积电20倍不到、港股互联网约15倍；A股AI板块PE为非AI的4.4倍</td>
+<td>业绩兑现使PE自然回落、订单可验证</td>
+<td>概念扩散、无业绩的高估值继续扩张</td>
+<td>盈利增速与PE匹配度、算力资本开支数据</td>
+</tr>
+<tr>
+<td>退市赔偿与投资者保护基金</td>
+<td>方向性呼吁（大霄提议、刘纪鹏赞同），未给出可执行指引</td>
+<td>主张“谁造孽谁赔偿、谁有钱谁赔偿”，从超募资金提取保护基金，也可作类平准基金来源</td>
+<td>制度文件出台、首例超募计提落地</td>
+<td>退市“一退了之”、由股东自赔</td>
+<td>立法与监管文件、赔偿基金规模与来源规则</td>
+</tr>
+<tr>
+<td>个股层面</td>
+<td>未给出可执行指引</td>
+<td>未推荐具体标的；大霄仅给“五个维度”（客户、员工、股东、社会、自然）筛好公司</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+<article id="note-DhiIyvTStzM" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=DhiIyvTStzM" target="_blank" rel="noreferrer">【2026-11-30最新附文稿】大摩内部策略会 邢自强Laura 《国常会点名国家队 这次只是轻量版924》 【文字稿件已经发布于解读君推特】</a></h3>
+      <div class="meta">20261130 · DhiIyvTStzM · <a href="https://www.youtube.com/watch?v=DhiIyvTStzM" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="2026-11-30-laura-924">结构化笔记｜【2026-11-30最新附文稿】大摩内部策略会 邢自强Laura 《国常会点名国家队 这次只是轻量版924》 【文字稿件已经发布于解读君推特】</h1>
+<blockquote>
+<p>说明：发言人为邢自强、Laura（股票策略）、Jenny（中国宏观）、Derek（亚洲）；转写稿在 Derek 收尾处中断。</p>
+</blockquote>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>国常会把中央汇金定位为"类平准基金"并承诺充足流动性，是"国家队"概念自2015年出现后首次进入国常会级稿件，级别高于常规表态，短期托底与反弹成立。</strong> 边界是注资方式与考核制度两块细则尚未落地，目前只是长效平准机制的第一步。</li>
+<li><strong>本次是"轻量版924"而非全面转向：只有股市工具，财政、货币、地产未同步铺开。</strong> 条件是出口仍有约12%名义增速、约2万亿预算结余可结转、民生反馈未回到2024年9月低点，故12月中央经济工作会议难有惊喜；若出口断崖下跌或地方财政剧变，则判断失效。</li>
+<li><strong>A股路径为"短期反弹—中期震荡—二季度后趋势"。</strong> 短期依据是10月以来买回超1000亿美元，相对年初至年中卖出的2500亿美元仍有约六成弹药；中期受三个季度盈利下修与1月贸易协定到期扰动；二季度后基数走低、不确定性被计价，才可能持续上行。前提是美股回撤不超20%。</li>
+<li><strong>美股已跌出价值（市场定价2027年标普500盈利负增长，大摩预测+14%），但AI资本开支造成信用分层，只取投资级、回避高收益与杠杆贷款。</strong> 前提是美联储看跌期权缺席：12月与次年3月各加息一次，幅度低于定价。</li>
+<li><strong>算力"避免一哄而上"的警示不等于国产化主线逆转，而是从拼规模转向拼应用变现与上游设备国产化。</strong> 短期部署放慢、低质芯片承压，中期取决于筛选能否真正提高投资纪律。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：国常会托底是历史级别信号，短期明确有效</h3>
+<ul>
+<li><strong>观点归属：</strong> Laura（中国股票策略），Robin 补充背景。</li>
+<li><strong>结论：</strong> 明确看多短期数周，定性为"前所未有"的托底加反弹；但持续性取决于注资与考核细则，而非表态本身。</li>
+<li><strong>前提事实：</strong> 稿件在白天交易时段释放；"国家队"与汇金"类平准基金"首次写入国常会级稿件，由李强总理主持。上次同级别表态为2022年3月刘鹤，当日沪深300涨超4%、恒指涨超9%。</li>
+<li><strong>推导逻辑：</strong> <code>时点前置 + 名词入官方稿 + 高层为流动性背书 → 打消"只托一个月"疑虑 → 风险偏好改善 → 反弹</code></li>
+<li><strong>隐含假设：</strong> 表态能转为实际买入与制度安排；矛盾在流动性与信心而非盈利。</li>
+<li><strong>反例 / 证伪条件：</strong> 若注资与考核细则不落地、买入放缓，或盈利下修超流动性对冲，则只是一次性修复。</li>
+</ul>
+<h3 id="2924">观点 2：宏观仍是"轻量版924"，全面转向门槛更高</h3>
+<ul>
+<li><strong>观点归属：</strong> 邢自强（宏观框架）＋ Jenny（政策节奏与紧迫性论证）。</li>
+<li><strong>结论：</strong> 中性偏谨慎：肯定股市政策，不认为已转向实体全面加码；明年GDP目标或降至4.5%左右。</li>
+<li><strong>前提事实：</strong> 924是组合拳：5000亿互换便利、3000亿回购再贷款，降准50bp、降息20bp并下调存量按揭与二套房首付，后有地方债置换与以旧换新；本次仅着墨资本市场。今年约2万亿预算资金可结转，信心仍高于2024年9月。</li>
+<li><strong>推导逻辑：</strong> <code>只有股市工具、缺财政货币地产配套 → 定向托底 → 出口有韧性、有结余 → 紧迫性低于2024年9月 → 转向概率低</code></li>
+<li><strong>隐含假设：</strong> 出口韧性可持续（依赖全球AI基建不硬着陆）；结余资金会被实际用出。</li>
+<li><strong>反例 / 证伪条件：</strong> 门槛是出口"断崖式"下跌或地方财政、民生急剧恶化；若12月会议在赤字率、消费补贴上超预期，"轻量版"即被推翻。</li>
+</ul>
+<h3 id="3-gpif">观点 3：长效平准应参照日本 GPIF 与日本央行</h3>
+<ul>
+<li><strong>观点归属：</strong> 邢自强。</li>
+<li><strong>结论：</strong> 中性建议：把注资来源与考核制度化，而非依赖阶段性买入。</li>
+<li><strong>前提事实：</strong> GPIF 管理约294万亿日元，四类资产等权、国内外股票各25%，靠纪律化再平衡在大跌时自动买入，考核看跨周期回报；日本央行2010年前后起买ETF逾十年，账面约37万亿日元、占日本ETF七成，减持不超日均成交0.1%。</li>
+<li><strong>推导逻辑：</strong> <code>高权益权重 + 规则化再平衡 + 跨周期考核 → 大跌自动买入且无短期压力 → 可信的逆周期稳定器 → 可提高社保配置、拓宽注资来源</code></li>
+<li><strong>隐含假设：</strong> 规则化买入不扭曲价格发现；长期资金能承受波动；注资来源（转写为"央储"，待核验）预算可行。</li>
+<li><strong>反例 / 证伪条件：</strong> 若仍按年度浮盈考核，买入会在下跌中被迫中断；若缺退出纪律，稳定器会变成长期估值压制。</li>
+</ul>
+<h3 id="4ai">观点 4：美股跌出价值，但AI资本开支的信用分化决定只能碰投资级</h3>
+<ul>
+<li><strong>观点归属：</strong> Laura（估值与盈利）＋ Robin（信用结构与美联储路径）。</li>
+<li><strong>结论：</strong> 对美股整体转积极（12月底前企稳）；对AI相关信用只偏好投资级。</li>
+<li><strong>前提事实：</strong> 当前定价隐含2027年标普500盈利负增长，大摩预测+14%；2027年云厂商AI资本开支约1.5万亿美元，带动投资级供给达2.4万亿美元；微软、谷歌融资无忧，二三线高收益数据中心出现裂痕。美联储数据仍偏强、通胀高于目标，有委员称回调是控通胀代价（人名待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>估值已计入盈利负增长而预测为正增长 → 风险回报改善 → 美股企稳；但开支过大带来信用分层 → 股债结局分化 → 只取投资级</code></li>
+<li><strong>隐含假设：</strong> 14%盈利增长可兑现；资本开支不急剧削减；分层不演化为系统性融资中断。</li>
+<li><strong>反例 / 证伪条件：</strong> 若盈利预期被下修至零增长附近，"跌出价值"不成立；若高收益违约波及投资级，防御性同样削弱。</li>
+</ul>
+<h3 id="5">观点 5：三档美股压力测试，美联储看跌期权尚未上桌</h3>
+<ul>
+<li><strong>观点归属：</strong> 邢自强。</li>
+<li><strong>结论：</strong> 谨慎：以美股回撤幅度为中国外需划三档阈值，并认为美联储看跌期权尚未上桌。</li>
+<li><strong>前提事实：</strong> 过去一年美国消费实际增速约2.6%，财富效应贡献约四分之一；回撤10%以内不改变2027年美国GDP增长2.5%的预测，10%–20%触发下调并影响中国出口，超20%则AI投资或低迷、增速滑向1%。通胀仍高于目标，预计12月与次年3月各加息一次。</li>
+<li><strong>推导逻辑：</strong> <code>消费依赖财富效应 → 回撤经财富与信心传导至消费与投资 → 分层冲击美国增长与中国出口 → 通胀未达标使美联储不出手 → 但市场已代为收紧，加息收窄</code></li>
+<li><strong>隐含假设：</strong> 财富效应弹性稳定；中国出口对美增长线性敏感；通胀在2027年一季度见顶。</li>
+<li><strong>反例 / 证伪条件：</strong> 若回撤未及10%即修复，压力测试仅作参考；若通胀二次上行，"幅度低于定价"被证伪。</li>
+</ul>
+<h3 id="6ai">观点 6：算力监管重质不重量，AI国产化主线未变</h3>
+<ul>
+<li><strong>观点归属：</strong> Jenny（中国宏观）。</li>
+<li><strong>结论：</strong> 对算力投资短期谨慎，对国产化主线中性偏积极，重心移向上游设备与变现。</li>
+<li><strong>前提事实：</strong> 学习时报上周三重提乌兰察布讲话，主轴是避免一哄而上：数据中心投产而本地场景不足致闲置、地方企业盲目采购中低端芯片难适配大模型、变现难会加大地方债务压力；新三样、新能源已走过过剩与跌价路径。</li>
+<li><strong>推导逻辑：</strong> <code>供给先行而场景不足 → 闲置与债务风险上升 → 监管收紧筛选 → 部署放慢、低质量产能承压 → 资金流向有真实工业需求的项目</code></li>
+<li><strong>隐含假设：</strong> 项目筛选能实质落地而非运动式收紧；优势在具身智能与产业链深度，对前沿芯片依赖低。</li>
+<li><strong>反例 / 证伪条件：</strong> 若只限总量不提质，算力与应用双输；若上游设备国产化不及预期，"焦点上移"缺乏承接。</li>
+</ul>
+<h3 id="7ai">观点 7：亚洲资本开支超级周期远不止于AI</h3>
+<ul>
+<li><strong>观点归属：</strong> Derek（亚洲经济学家）。</li>
+<li><strong>结论：</strong> 看多亚洲工业投资周期，认为亚洲对AI资本开支的敏感度远低于美国。</li>
+<li><strong>前提事实：</strong> 亚洲2025–2030年AI及相关投资仅占新增资本开支约两成，工业投资近一半；非AI出口占亚洲出口约73%，2025年10月以来年化增速约22%；非AI资本品进口同比约15%，为2018年初最快。若2027年AI资本开支下降，美国增速或从2.5%降至1.6%，亚洲仅降30–40bp，敞口最大为韩国、台湾、马来西亚。</li>
+<li><strong>推导逻辑：</strong> <code>AI仅占亚洲新增开支两成 → 非AI出口与资本品进口改善 → 周期由工业升级、能源转型、国防开支驱动 → AI放缓时冲击小于美国</code></li>
+<li><strong>隐含假设：</strong> 非AI出口改善非抢出口；资本品进口对应真实产能；AI下滑不引发全球信用收缩。</li>
+<li><strong>反例 / 证伪条件：</strong> 若非AI出口回落至十年均值以下或资本品进口转负，"不止于AI"失效；若科技股回调拖累消费，30–40bp 可能偏乐观。</li>
+</ul>
+<h2 id="3">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；无明确投资含义处写"未给出可执行指引"。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A股沪深300</td>
+<td>明确偏多</td>
+<td>超60%国家队资金进入沪深300宽基ETF</td>
+<td>ETF持续净申购</td>
+<td>买入放缓、资金转出</td>
+<td>指数资金流、汇金持仓</td>
+</tr>
+<tr>
+<td>高股息＋回购标的（28只）</td>
+<td>明确偏多</td>
+<td>股息率高于回购再贷款成本</td>
+<td>回购公告与注销上升</td>
+<td>股息率被股价压缩</td>
+<td>名单口径、股息率</td>
+</tr>
+<tr>
+<td>国产替代 / 科创50</td>
+<td>有选择地偏多</td>
+<td>会后反弹十几个百分点，抗噪音最强</td>
+<td>科创50跑赢沪深300</td>
+<td>无差别加仓、法案超预期</td>
+<td>国产化率、招标</td>
+</tr>
+<tr>
+<td>小微盘 / 中小盘</td>
+<td>明确警惕</td>
+<td>业绩期miss远高于大中盘</td>
+<td>小盘盈利预期企稳</td>
+<td>质押减持带来折价</td>
+<td>分市值下修幅度</td>
+</tr>
+<tr>
+<td>美股标普500</td>
+<td>中性偏多（12月底前企稳）</td>
+<td>已定价盈利负增长，预测+14%</td>
+<td>盈利预期不再下修</td>
+<td>回撤超20%、盈利转负</td>
+<td>EPS预期、估值分位</td>
+</tr>
+<tr>
+<td>美国投资级信用 vs 高收益</td>
+<td>明确偏好投资级</td>
+<td>投资级供给达2.4万亿美元，二三线融资裂痕</td>
+<td>利差稳定</td>
+<td>高收益违约传导</td>
+<td>融资结构、表外</td>
+</tr>
+<tr>
+<td>中国算力投资与中低端芯片</td>
+<td>短期偏谨慎</td>
+<td>学习时报点名算力避免一哄而上</td>
+<td>筛选规则出台、上架率回升</td>
+<td>运动式收紧致需求断崖</td>
+<td>上架率、租赁价格</td>
+</tr>
+<tr>
+<td>亚洲工业资本开支</td>
+<td>中性偏多，对AI依赖低</td>
+<td>非AI出口与资本品进口改善</td>
+<td>非AI资本品进口约15%</td>
+<td>财富效应拖累消费</td>
+<td>分经济体开支拆分</td>
+</tr>
+</tbody>
+</table>
+<p><strong>整理说明（非视频观点）：</strong> ①"央储"疑为转写误差，注资主体待核；②地方债置换有"6加4万亿"与"5年10万亿"两说；③亚洲资本开支占GDP两组数据矛盾；④委员"英泰"待核。</p></div>
+</article>
+
+<article id="note-jLVfcMwkAWA" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=jLVfcMwkAWA" target="_blank" rel="noreferrer">大摩Laura王滢新思考：别把稳市新政当转折点，AI还停在算力主线</a></h3>
+      <div class="meta">20261130 · jLVfcMwkAWA · <a href="https://www.youtube.com/watch?v=jLVfcMwkAWA" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="lauraai">结构化笔记｜大摩Laura王滢新思考：别把稳市新政当转折点，AI还停在算力主线</h1>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>11月22日三项稳市新政是"精准克制"的工具组合，方向正面但不构成行情转折点。</strong> 融资保证金从100%调回80%（今年1月才由80%上调），按约2.2万亿融资余额测算可释放近4000亿元、约560亿美元增量能力，相当于余额18%，性质是归还前期压下去的杠杆空间。边界：A股由多因子驱动，政策加码后往往还需一两个月才有可持续反弹。</li>
+<li><strong>估值处在"中等偏便宜"，不是绝对底部。</strong> 沪深300远期市盈率接近12倍、约40百分位，比五年均值12.4倍低6%；MSCI中国9.6倍、约24百分位，比均值10.6倍低9%，距历史地板8倍仍有距离。仅凭调整时长判断可进场，被认为评价体系不完善。</li>
+<li><strong>2027年偏好A股甚于离岸：沪深300、MSCI中国、恒生分别约13%、11%、不足10%空间。</strong> A股靠约10%盈利增速，离岸靠市盈率由9倍多修复至10.5倍。前提是"12月与明年3月各加息后停滞、2027下半年收益率走低"，路径改变则修复时点后移。</li>
+<li><strong>盈利复苏"由慢到快"，2027年二季度才是拐点观察窗。</strong> 2026年三季报已明显低于预期，三、四季度各有一次下修，2027年一季度又碰2026年一季度GDP 5%的高基数。结构上新质生产力、高端制造、AI、自动化、生物医药主导，银行提供稳定基本盘。</li>
+<li><strong>AI仍停在算力主线，价值向模型层迁移，应用层兑现尚早。</strong> A股偏上游（算力、设备材料、电力设备），港股偏下游应用，2027年上游先、下游后。边界：大模型价格持续下行会压制变现质量，需以AI收入占比、付费意愿、利润率趋势过滤"只有故事"的标的。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：稳市组合拳是"两条腿走路"，不宜当作转折点</h3>
+<ul>
+<li><strong>观点归属：</strong> 摩根士丹利中国首席股票策略师王滢。</li>
+<li><strong>结论：</strong> 欢迎政策方向、认可短期正面影响，但否定"行情从此反转"，不建议随便抄底。</li>
+<li><strong>前提事实：</strong> 三项措施为融资保证金100%降至80%、创业板引入做市商、沪深交易所降费；此前回购再贷款利率已下调1个百分点。保证金是流动性工具，做市是制度建设，降费偏象征。融资余额从2025年6月底3万亿高点已回落约20%。待核验。</li>
+<li><strong>推导逻辑：</strong> <code>保证金是逆周期阀门 → 4000亿只是修复杠杆而非扩张 → 做市与降费改善情绪、不改盈利 → 政策只能托底 → 反弹需一两个月验证</code></li>
+<li><strong>隐含假设：</strong> 释放额度会被实际使用；逆周期调节延续；外围震荡不升级为系统性冲击。</li>
+<li><strong>反例 / 证伪条件：</strong> 若一两个月内融资余额未回升、两融与成交同步走弱，则"释放增量资金"传导链断裂；外围剧烈下跌则窗口继续后移。</li>
+</ul>
+<h3 id="22027aa">观点 2：2027年A股优于离岸，是"盈利给A股、估值给港股"</h3>
+<ul>
+<li><strong>观点归属：</strong> 王滢（2027年展望，主题"重塑平衡"）。</li>
+<li><strong>结论：</strong> 看多中国股票并明确选A股；对港股并非看空，而是认为弹性来自估值而非盈利。</li>
+<li><strong>前提事实：</strong> 沪深300 2027年盈利增速约10%、市盈率小幅抬升；MSCI中国盈利增速6%、市盈率由9倍多升至10.5倍；恒生上行空间不足10%。美联储路径设为今年12月、明年3月各加息一次后停滞，2028年进入降息。</li>
+<li><strong>推导逻辑：</strong> <code>A股构成偏新质生产力与高端制造 → 盈利双位数增长；离岸以互联网、消费为主且对全球资金成本敏感 → 盈利仅中高个位数 → 只能等2027下半年收益率下行修复估值 → A股跑赢</code></li>
+<li><strong>隐含假设：</strong> 10%与6%的盈利增速可兑现；美债收益率2027年下半年确实下行；人民币不大幅贬值冲击外资回报。</li>
+<li><strong>反例 / 证伪条件：</strong> 若2027年上半年美债收益率继续上行或美联储重启加息，港股估值修复先失效；若A股盈利被下修至中个位数，"盈利优势"与相对超额收益同时消失。</li>
+</ul>
+<h3 id="3">观点 3：估值修复需四个条件配合，跌得久不是买入理由</h3>
+<ul>
+<li><strong>观点归属：</strong> 王滢。</li>
+<li><strong>结论：</strong> 中性偏谨慎：承认便宜，但否认"跌久了就该买"，把修复挂靠四个变量。</li>
+<li><strong>前提事实：</strong> 沪深300约40百分位、MSCI中国约24百分位；南下资金今年仅为2025年同期约三分之一；AI与半导体公司多在A股上市，A股风险溢价与地缘政治联动性上升。</li>
+<li><strong>推导逻辑：</strong> <code>估值分位只是结果 → 修复依赖盈利、资金成本、南下资金、地缘溢价 → 三项未转向 → "便宜"停留在区间下部 → 等条件显化</code></li>
+<li><strong>隐含假设：</strong> 估值与盈利、流动性的历史关系稳定；南下资金疲弱属周期性；地缘风险不被单边重定价。</li>
+<li><strong>反例 / 证伪条件：</strong> 若MSCI中国市盈率快速下探至历史地板8倍，嘉宾认为反而会出现迅速而明确的反转；若盈利上修而估值不动，说明贴现率才是主导变量，框架需调整。</li>
+</ul>
+<h3 id="4aia">观点 4：AI产业链"五环"分工，决定A股与港股的收益差异</h3>
+<ul>
+<li><strong>观点归属：</strong> 王滢。</li>
+<li><strong>结论：</strong> 看多上游国产算力与设备材料、看多模型层变现，认为应用层"还非常早期"，对互联网平台偏谨慎。</li>
+<li><strong>前提事实：</strong> 产业链拆为芯片、基础设施、模型、应用、能源五环，A股集中上游，港股集中应用端。单位经济性：自建MaaS利润率50%以上、回收2.5年；第三方API近60%、2年；自建IaaS约44%、3年。2027年半导体盈利预测86%、科技硬件50%。待核验。</li>
+<li><strong>推导逻辑：</strong> <code>国产化承接卡脖子环节 → 需求与政策资源有保证、壁垒递增 → 上游确定性最好；模型/API单位经济性优于算力租赁 → 价值向模型层迁移；应用渗透极早期 → 收入可见度低 → 先上游后下游</code></li>
+<li><strong>隐含假设：</strong> 云厂商资本开支不大幅收缩（2027年全球1.6万亿美元、2028年1.8万亿，中国厂商2027年约1.2万亿人民币）；国产替代按既有节奏推进；降价不吞掉利润率。</li>
+<li><strong>反例 / 证伪条件：</strong> 若2028年资本开支收缩，按嘉宾自己的传导是韩国、台湾IT半导体先受冲击，上游确定性需重估；若降价快于成本下降，50%–60%利润率不可持续。</li>
+</ul>
+<h3 id="5">观点 5：恒生科技指数重构，改变外资表达"看多中国科技"的工具</h3>
+<ul>
+<li><strong>观点归属：</strong> 王滢。</li>
+<li><strong>结论：</strong> 正面评价，认为代表性与贝塔结构改善，但仍未彻底修复原有问题。</li>
+<li><strong>前提事实：</strong> 12月7日生效，成分股30只扩至50只，取消原行业要求并重构为人工智能、先进硬件、机器人、自动化、云等分类；40只按市值纳入、10只按收入增长选取；信息技术权重升至近50%，工业首次纳入、医疗2只，前五大权重降至40%，单一股票上限8%。</li>
+<li><strong>推导逻辑：</strong> <code>原指数以平台为主、难代表硬科技 → 扩容＋改行业要求 → 半导体硬件权重上升、大平台被摊薄 → 贝塔向新质生产力倾斜 → 更适配外资做多中国科技</code></li>
+<li><strong>隐含假设：</strong> 新成分流动性与可投资性足够；被动资金随调整再配置；权重上限降低平台影响。</li>
+<li><strong>反例 / 证伪条件：</strong> 若扩容后仍与A股硬科技脱节，或小市值成分流动性不足抬高成本，"代表性提升"仅为名义改善。</li>
+</ul>
+<h3 id="62027">观点 6：2027年是"再平衡之年"，互联网降级、医药升级</h3>
+<ul>
+<li><strong>观点归属：</strong> 王滢。</li>
+<li><strong>结论：</strong> 明确把生物医药上调至超配、对互联网谨慎，并把绿色能源、出口链、油价敏感行业列为机会改善方向。</li>
+<li><strong>前提事实：</strong> 外资总体仍低配中国，持仓集中于互联网与银行（因体量大、流动性好，而非看好）；银行被建议增持，理由为盈利稳健与丰厚红利。油价预计2027年底回落至75美元。待核验。</li>
+<li><strong>推导逻辑：</strong> <code>2026年交易集中于AI → 2027年盈利扩散、可选标的增多 → 组合更易平衡；医药对融资成本敏感＋研发领先 → 利率下行时估值与并购同受益 → 上调超配；互联网受消费疲弱与AI价值链偏下游压制 → 维持谨慎</code></li>
+<li><strong>隐含假设：</strong> 融资成本2027年下半年回落；研发优势转化为盈利与授权收入；平台AI投入短期不改善利润率。</li>
+<li><strong>反例 / 证伪条件：</strong> 若美联储未如预期转向宽松，医药超配逻辑首先受损；若平台在模型层出现可验证变现突破，其"下游、被动"定位即被推翻。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义处如实写"未给出可执行指引"。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A股（沪深300）</td>
+<td>明确偏多，12个月约13%空间</td>
+<td>2027年盈利约10%，估值小幅抬升</td>
+<td>2027年二季度起盈利改善</td>
+<td>盈利下修延续至三季度之后</td>
+<td>分行业盈利预测、预期修正方向</td>
+</tr>
+<tr>
+<td>离岸中国（MSCI中国、恒生）</td>
+<td>中性偏多但弱于A股</td>
+<td>盈利仅6%，靠市盈率修复</td>
+<td>美债收益率见顶回落、南下资金回升</td>
+<td>美联储再加息、南下资金持续疲弱</td>
+<td>南下资金净流入、外资仓位</td>
+</tr>
+<tr>
+<td>A股AI上游（国产算力、设备）</td>
+<td>明确偏多，"重中之重"</td>
+<td>卡脖子环节壁垒递增；2027年半导体盈利预测86%</td>
+<td>订单与产能利用率上行、国产化率提升</td>
+<td>全球云资本开支收缩、降价传导至硬件</td>
+<td>招标、国产化率、毛利</td>
+</tr>
+<tr>
+<td>模型层 / API</td>
+<td>中性偏积极，价值正在迁入</td>
+<td>利润率50%–60%、回收2–2.5年，优于IaaS</td>
+<td>API调用量与付费客户增长</td>
+<td>大模型价格战压缩利润率</td>
+<td>单token价格、毛利率</td>
+</tr>
+<tr>
+<td>AI应用层（含港股平台）</td>
+<td>谨慎 / 等待验证</td>
+<td>渗透极早期，平台受消费拖累</td>
+<td>付费转化与ARPU提升</td>
+<td>只有用户增长、无利润</td>
+<td>AI收入占比、付费率</td>
+</tr>
+<tr>
+<td>银行</td>
+<td>建议增持</td>
+<td>盈利稳健＋丰厚红利现金流</td>
+<td>分红率与股息率维持</td>
+<td>净息差收窄、资产质量恶化</td>
+<td>分红率、净息差</td>
+</tr>
+<tr>
+<td>生物医药</td>
+<td>上调至超配</td>
+<td>研发能力领先＋对融资成本高度敏感</td>
+<td>2027年下半年利率下行、授权与并购活跃</td>
+<td>融资环境未改善、集采压制</td>
+<td>BD交易、管线进展</td>
+</tr>
+<tr>
+<td>恒生科技指数（工具层面）</td>
+<td>正面，代表性提升</td>
+<td>30→50只、信息技术权重近50%、单一上限8%</td>
+<td>被动资金再配置</td>
+<td>新成分流动性不足、跟踪误差扩大</td>
+<td>生效后权重与成交</td>
+</tr>
+<tr>
+<td>出口链与油价敏感行业</td>
+<td>机会改善，方向偏弱</td>
+<td>出口机会变多；油价2027年底回落至75美元</td>
+<td>出口订单、客座率、化工价差</td>
+<td>油价超预期上行、外需回落</td>
+<td>出口增速、油价路径</td>
+</tr>
+</tbody>
+</table>
+<p><strong>整理说明（非视频观点）：</strong> 转写稿两处需核对：一是沪深300远期市盈率，展望段称2027年缓慢升至接近12倍、估值段称当前已接近12倍；二是转写稿一处称"对A股市盈率预期比港股高"，与"海外市盈率上升空间大于A股"相反，本笔记按数字与上下文取后者。其余数字为嘉宾口述，视频未出示底层表格。</p></div>
+</article>
+
+      <div class="day-card">
+        <p>归档路径 <code>daily/20261130/</code> · <a href="../../index.html">返回历史总览</a> · <a href="./index.html">本日目录</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
