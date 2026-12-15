@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,6 +31,17 @@ from typing import Sequence
 
 CHANNEL_URL = "https://www.youtube.com/@JIEDU369/videos"
 RANGE_STOP_MARKER = "Encountered a video that did not match filter, stopping due to --break-match-filter"
+# 多客户端回退：默认客户端被限流/SABR 实验时自动切换 web_safari/tv_simply 重试（本地产子均验证可用）
+EXTRACTOR_ARGS = "youtube:player_client=default,android,tv,web_safari,tv_simply"
+# yt-dlp 打印的窗口外证据：出现这些片段说明该条属于日期窗口外的边界探测，不算下载失败。
+OUT_OF_WINDOW_MARKERS = (
+    "upload date is not in range",
+    "did not match filter",
+    "has already been recorded in the archive",
+)
+# 视频目录内的媒体文件（排除 json/md/part 等非媒体产物）。
+NON_MEDIA_SUFFIXES = {".json", ".md", ".part", ".ytdl", ".txt", ".srt", ".vtt"}
+DESTINATION_PREFIX = "[download] Destination: "
 
 
 # Windows MAX_PATH=260，留 5 字符余量；id 最长 11 字符（YouTube 11 位），后缀按最长的
@@ -158,9 +170,8 @@ def build_command(args: argparse.Namespace, yt_dlp_cmd: list[str], node: str | N
         "5",
         "--retry-sleep",
         "fragment:2",
-        # 多客户端回退：默认客户端被限流/SABR 实验时自动切换 web_safari/tv_simply 重试（本地产子均验证可用）
         "--extractor-args",
-        "youtube:player_client=default,android,tv,web_safari,tv_simply",
+        EXTRACTOR_ARGS,
         "--dateafter",
         args.dateafter,
         "--datebefore",
@@ -180,15 +191,30 @@ def build_command(args: argparse.Namespace, yt_dlp_cmd: list[str], node: str | N
         print(f"cookies: 使用 {args.cookies}（{args.cookies.stat().st_size} bytes）")
     # 注意：已移除 --trim-filenames 120，避免与 %(title).120B 双重裁剪导致文件名被过度截断为 "大摩.md"
     # Windows 长路径问题已由 120B 限制覆盖，如需额外限制请设为 240 而非 120
-    if node:
-        command.extend(["--js-runtimes", f"node:{node}"])
+    # node 必传（2026-12-14 实测：不带 --js-runtimes node 时拿不到完整格式，补音轨直接 403）。
+    # 放在 URL 之前，且必须是 "node:<可执行文件路径>" 形式。
+    command.extend(["--js-runtimes", f"node:{node}"])
     command.append(args.channel_url)
     return command
 
 
-def is_expected_range_stop(returncode: int, output: str) -> bool:
-    """Whether yt-dlp stopped solely because the date boundary was reached."""
-    return returncode != 0 and RANGE_STOP_MARKER in output and "ERROR:" not in output
+def resolve_node(args: argparse.Namespace) -> str:
+    """A：下载前确认 Node.js 可用并会通过 --js-runtimes node:<path> 传给 yt-dlp。
+
+    node 缺失时不再只打 WARNING 继续跑（那样会退化成拿不到完整格式），直接清晰报错退出。
+    """
+    try:
+        node = resolve_binary(args.node, "node")
+    except FileNotFoundError as exc:
+        raise SystemExit(
+            f"ERROR: 需要 Node.js 供 yt-dlp 的 JS 运行时（--js-runtimes node）。{exc}；"
+            "请安装 Node.js，或用 --node 指定 node 可执行文件路径。"
+        )
+    probe = subprocess.run([node, "--version"], capture_output=True, text=True, check=False)
+    if probe.returncode != 0:
+        raise SystemExit(f"ERROR: Node.js 不可用（{node} --version 退出码 {probe.returncode}）：{probe.stderr.strip()}")
+    print(f"JavaScript runtime: --js-runtimes node:{node} (node {probe.stdout.strip()})")
+    return node
 
 
 def run(command: Sequence[str]) -> tuple[int, str]:
@@ -216,9 +242,165 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--channel-url", default=CHANNEL_URL)
     parser.add_argument("--yt-dlp", help="yt-dlp 可执行文件路径；默认从 PATH 查找，找不到则回退至 python -m")
-    parser.add_argument("--node", help="Node.js 可执行文件路径；默认从 PATH 查找")
+    parser.add_argument("--node", help="Node.js 可执行文件路径；默认从 PATH 查找（找不到直接报错退出）")
     parser.add_argument("--cookies", type=Path, help="cookies.txt 路径（推荐用于云端解决 YouTube 会话级反爬）；文件不存在时自动忽略")
     return parser.parse_args()
+
+
+def _media_files(video_dir: Path, video_id: str) -> list[Path]:
+    """该视频目录里属于这个 ID 的媒体文件（含 <ID>.f398.mp4 / <ID>.audio.webm 等）。"""
+    return [
+        p
+        for p in video_dir.glob(f"{video_id}.*")
+        if p.is_file() and p.suffix.lower() not in NON_MEDIA_SUFFIXES
+    ]
+
+
+def has_audio_stream(ffprobe: str, path: Path) -> bool:
+    """B：用 ffprobe 判断产物是否真的带音轨（纯视频流会让下游转写拿到空音频）。"""
+    result = subprocess.run(
+        [ffprobe, "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+         "-of", "csv=p=0", str(path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode == 0 and bool(result.stdout.strip())
+
+
+def download_audio_only(
+    args: argparse.Namespace,
+    yt_dlp_cmd: list[str],
+    node: str,
+    ffprobe: str,
+    video_dir: Path,
+    video_id: str,
+) -> bool:
+    """B 的回退：用 -f ba 单独把音轨下到同一目录 <ID>.audio.<ext>（带 --js-runtimes node）。"""
+    print(f"↺ {video_id}: 产物无音轨，回退单独下载音轨（-f ba）...")
+    command = [
+        *yt_dlp_cmd,
+        "--no-update",
+        "--no-playlist",
+        "--retries",
+        "2",
+        "--retry-sleep",
+        "fragment:2",
+        "--extractor-args",
+        EXTRACTOR_ARGS,
+        "--js-runtimes",
+        f"node:{node}",
+        "-f",
+        "ba",
+        "-o",
+        str(video_dir / f"{video_id}.audio.%(ext)s"),
+    ]
+    if args.cookies and args.cookies.is_file():
+        command.extend(["--cookies", str(args.cookies)])
+    command.append(f"https://www.youtube.com/watch?v={video_id}")
+    # 实测（2026-12-14）刚连下两个流后紧接的音轨请求会偶发「unable to download video data: 403」，
+    # 重试一次即可成功，因此这里最多尝试 2 次。
+    for attempt in (1, 2):
+        run(command)
+        audio_files = [
+            p for p in video_dir.glob(f"{video_id}.audio.*") if p.suffix.lower() not in NON_MEDIA_SUFFIXES
+        ]
+        if any(has_audio_stream(ffprobe, p) for p in audio_files):
+            return True
+        if attempt == 1:
+            print(f"↺ {video_id}: 音轨回退第 1 次未成功，重试一次...")
+    return False
+
+
+def validate_new_downloads(
+    args: argparse.Namespace,
+    yt_dlp_cmd: list[str],
+    node: str,
+    ffprobe: str,
+    new_ids: Sequence[str],
+) -> list[str]:
+    """B/C：逐个校验新下载视频有音轨；无音轨则回退音轨并清掉纯视频文件。
+
+    返回回退后仍无音轨的 ID 列表（这些视频已从 --download-archive 移除，下轮重试）。
+    """
+    failed: list[str] = []
+    for video_id in new_ids:
+        # 注意不能用 glob(f"* [{video_id}]")：glob 会把方括号当字符类，匹配不到目录名。
+        dirs = [p for p in args.run_dir.iterdir() if p.is_dir() and p.name.endswith(f"[{video_id}]")]
+        video_dir = dirs[0] if dirs else args.run_dir
+        media = _media_files(video_dir, video_id)
+        with_audio = [p for p in media if has_audio_stream(ffprobe, p)]
+        if not with_audio:
+            download_audio_only(args, yt_dlp_cmd, node, ffprobe, video_dir, video_id)
+            media = _media_files(video_dir, video_id)
+            with_audio = [p for p in media if has_audio_stream(ffprobe, p)]
+        if not with_audio:
+            print(f"X {video_id}: 回退后仍无音轨，从归档移除（下轮重试），并删掉纯视频文件避免下游误选")
+            for path in media:
+                path.unlink(missing_ok=True)
+            failed.append(video_id)
+            continue
+        # 有音轨后，删掉同一 ID 下没有音轨的纯视频流（如 <ID>.f398.mp4/ID.f399.mp4），
+        # 否则下游「取最大媒体文件」会误选到纯视频。
+        for path in media:
+            if path not in with_audio and not has_audio_stream(ffprobe, path):
+                print(f"- 删除无音轨产物: {path.name}")
+                path.unlink(missing_ok=True)
+        print(f"✓ {video_id}: 音轨校验通过（{', '.join(p.name for p in with_audio)}）")
+    return failed
+
+
+_FFPROBE_CACHE: str | None = None
+
+
+def ffprobe_of() -> str:
+    global _FFPROBE_CACHE
+    if _FFPROBE_CACHE is None:
+        _FFPROBE_CACHE = resolve_binary(None, "ffprobe")
+    return _FFPROBE_CACHE
+
+
+def _destination_ids(output: str) -> set[str]:
+    """从 [download] Destination: .../ID.ext 解析出「窗口内真正尝试下载」的视频 ID。"""
+    ids: set[str] = set()
+    for line in output.splitlines():
+        if not line.startswith(DESTINATION_PREFIX):
+            continue
+        name = line[len(DESTINATION_PREFIX):].strip().replace("\\", "/").rsplit("/", 1)[-1]
+        video_id = name.split(".", 1)[0]
+        if video_id:
+            ids.add(video_id)
+    return ids
+
+
+def reached_lower_bound(output: str) -> bool:
+    """是否已扫到日期窗口下界（预期停止，不是真失败）。"""
+    return RANGE_STOP_MARKER in output or "upload date is not in range" in output
+
+
+def classify_errors(output: str) -> tuple[list[str], list[str]]:
+    """D：把 ERROR 行分成「窗口内真失败」与「窗口外/已归档的视频探测噪音」。
+
+    - 带窗口外证据（upload date is not in range / did not match filter / 已在归档）→ 噪音
+    - 已到达下界，且该 ID 从未出现在 [download] Destination: 里（只被探测过）→ 噪音
+    - 其余（窗口内真的尝试下载却失败）→ 真失败
+    """
+    attempted = _destination_ids(output)
+    bound = reached_lower_bound(output)
+    genuine: list[str] = []
+    ignored: list[str] = []
+    for line in output.splitlines():
+        if "ERROR:" not in line:
+            continue
+        match = re.search(r"\[youtube(?::[a-z_]+)?\]\s+([A-Za-z0-9_-]{11}):", line)
+        video_id = match.group(1) if match else None
+        if any(marker in line for marker in OUT_OF_WINDOW_MARKERS):
+            ignored.append(line.strip())
+        elif bound and video_id is not None and video_id not in attempted:
+            ignored.append(line.strip())
+        else:
+            genuine.append(line.strip())
+    return genuine, ignored
 
 
 def main() -> int:
@@ -226,39 +408,76 @@ def main() -> int:
     args.run_dir.mkdir(parents=True, exist_ok=True)
     args.archive.parent.mkdir(parents=True, exist_ok=True)
     yt_dlp_cmd = resolve_yt_dlp(args.yt_dlp or os.getenv("YT_DLP_PATH"))
-    node = resolve_binary(args.node, "node") if args.node or shutil.which("node") else None
+    node = resolve_node(args)
+    try:
+        ffprobe = ffprobe_of()
+    except FileNotFoundError as exc:
+        raise SystemExit(f"ERROR: 音轨校验需要 ffprobe。{exc}")
 
     version = subprocess.run([*yt_dlp_cmd, "--version"], capture_output=True, text=True, check=False)
     print(f"yt-dlp version: {version.stdout.strip() or 'unknown'} (cmd: {' '.join(yt_dlp_cmd)})")
-    if node:
-        print(f"JavaScript runtime: {node}")
-    else:
-        print("WARNING: 未找到 Node.js；将继续下载，但部分 YouTube 格式可能不可用。")
     print(f"Output directory: {args.run_dir}")
 
-    archive_before = _count_archive_lines(args.archive)
-    returncode, output = run(build_command(args, yt_dlp_cmd, node))
-    if is_expected_range_stop(returncode, output):
+    command = build_command(args, yt_dlp_cmd, node)
+    if "--js-runtimes" not in command or f"node:{node}" not in command:
+        raise SystemExit("ERROR: 内部错误，--js-runtimes node 未进入 yt-dlp 命令行")
+    archive_before = _read_archive_lines(args.archive)
+    returncode, output = run(command)
+    new_ids = _new_archive_ids(archive_before, _read_archive_lines(args.archive))
+    if reached_lower_bound(output):
         print("已到达日期范围下界，结束频道扫描（正常）。")
-        return 0
-    errors = output.count("ERROR:")
-    archive_after = _count_archive_lines(args.archive)
-    added = archive_after - archive_before
+
+    failed_ids = validate_new_downloads(args, yt_dlp_cmd, node, ffprobe, new_ids)
+    if failed_ids:
+        _strip_archive_ids(args.archive, failed_ids)
+    added = len([i for i in new_ids if i not in failed_ids])
+
+    genuine, ignored = classify_errors(output)
+    if ignored:
+        print(f"提示：忽略 {len(ignored)} 条日期窗口外/已归档视频的边界探测错误（不计入下载错误）")
+        for line in ignored[:5]:
+            print(f"  · {line}")
+    exit_code = 0
     # 容错语义：单条 403/网络抖动已由 --ignore-errors 跳过；只要本次有新增下载即视为成功。
-    # 若全程无新增且仍有 ERROR，视为真失败（需人工介入，如配置 cookies 或检查网络），让 CI 报警。
-    if errors > 0:
-        print(f"⚠ 本次扫描遇到 {errors} 个下载错误（已跳过单条，等待下次重试），新增 {added} 条归档")
+    # 若全程无新增且仍有窗口内 ERROR，视为真失败（需人工介入，如配置 cookies 或检查网络），让 CI 报警。
+    if genuine:
+        print(f"⚠ 本次扫描遇到 {len(genuine)} 个窗口内下载错误（已跳过单条，等待下次重试），新增 {added} 条归档")
+        for line in genuine[:5]:
+            print(f"  · {line}")
         if added == 0:
-            print("X 无任何新增且存在下载错误，判定为真失败，返回非零让 CI 报警")
-            return 1
-    return 0
+            print("X 无任何新增且存在窗口内下载错误，判定为真失败，返回非零让 CI 报警")
+            exit_code = 1
+    if failed_ids:
+        print(
+            f"X {len(failed_ids)} 个视频下载后无音轨且回退失败，已从归档移除，下轮重试: "
+            + " ".join(failed_ids)
+        )
+        return 1
+    if added == 0 and not genuine:
+        print("本次扫描无新增视频（窗口内没有未归档的新视频）。")
+    elif added:
+        print(f"本次新增 {added} 个带音轨的视频已写入归档。")
+    return exit_code
 
 
-def _count_archive_lines(p: Path) -> int:
+def _read_archive_lines(p: Path) -> list[str]:
     try:
-        return len(p.read_text(encoding="utf-8").splitlines())
+        return [line for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
     except (OSError, FileNotFoundError):
-        return 0
+        return []
+
+
+def _new_archive_ids(before: Sequence[str], after: Sequence[str]) -> list[str]:
+    """C：本次运行新写入归档的视频 ID（yt-dlp 归档行格式 `youtube <ID>`）。"""
+    seen = set(before)
+    return [line.split()[-1] for line in after if line not in seen]
+
+
+def _strip_archive_ids(p: Path, video_ids: Sequence[str]) -> None:
+    """C：校验失败的视频不能留在归档里，否则下轮会被当成已下载而跳过。"""
+    drop = set(video_ids)
+    kept = [line for line in _read_archive_lines(p) if line.split()[-1] not in drop]
+    p.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
 
 
 if __name__ == "__main__":
