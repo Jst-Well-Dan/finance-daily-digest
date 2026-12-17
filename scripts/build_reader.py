@@ -6,7 +6,6 @@ Style: 方案 B · 金融经纬 (Financial Gazette) - 浅色暖调纸刊风格
 """
 
 import pathlib, re
-from html import escape as esc_html
 try:
     import markdown
     HAS_MD = True
@@ -239,10 +238,8 @@ def collect_day(d):
         if vid.startswith("UC") or "Decoding Finance" in p.parent.name:
             continue
         date_m = re.search(r"发布日期.*?(\d{4}-\d{2}-\d{2})", txt)
-        publish_date = date_m.group(1) if date_m else ""
-        date = publish_date or d.name
-        items.append({"path": p, "title": title, "vid": vid, "date": date,
-                      "publish_date": publish_date, "html": h})
+        date = date_m.group(1) if date_m else d.name
+        items.append({"path": p, "title": title, "vid": vid, "date": date, "html": h})
     items.sort(key=lambda x: x["date"], reverse=True)
     raw_summary = summary.read_text(encoding="utf-8") if summary and summary.exists() else ""
     summary_html = split_conditions(md_to_html(raw_summary)) if raw_summary else "<p>暂无总结</p>"
@@ -725,176 +722,6 @@ body {
 }
 """
 
-# 仅每日页使用：勾选做 B 站视频 + 底部导出 JSON
-DAY_UI_CSS = """
-.pick {
-  order: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  padding: 5px 11px;
-  border: 1px solid var(--border-main);
-  border-radius: 4px;
-  background: var(--bg-surface);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.15s;
-}
-.pick:hover {
-  background: var(--bg-subtle);
-  border-color: var(--border-dark);
-  color: var(--text-main);
-}
-.pick input[type="checkbox"] {
-  width: 13px;
-  height: 13px;
-  margin: 0;
-  accent-color: var(--accent-burgundy);
-  cursor: pointer;
-}
-.pick.on {
-  border-color: var(--accent-burgundy);
-  background: #FBF1EE;
-  color: var(--accent-burgundy);
-  font-weight: 600;
-}
-
-.export-box {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-main);
-  margin-bottom: 40px;
-}
-.export-head {
-  background: var(--bg-header);
-  padding: 18px 26px;
-  border-bottom: 1px solid var(--border-main);
-}
-.export-head h3 {
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.35;
-}
-.export-body {
-  padding: 22px 26px;
-}
-.export-json {
-  display: block;
-  width: 100%;
-  min-height: 120px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-main);
-  border-radius: 4px;
-  background: var(--bg-page);
-  color: var(--text-main);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.7;
-  resize: vertical;
-  word-break: break-all;
-}
-.export-json:focus {
-  outline: 1px solid var(--accent-burgundy);
-}
-.export-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-.export-actions .btn {
-  cursor: pointer;
-}
-.export-status {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-burgundy);
-}
-@media (max-width: 768px) {
-  .export-head, .export-body { padding: 16px 18px; }
-}
-"""
-
-DAY_UI_JS = """
-(function () {
-  var HINT = '先在上方勾选想做成 B 站视频的条目，这里会实时生成 JSON。';
-  var boxes = Array.prototype.slice.call(document.querySelectorAll('.pick-box'));
-  var out = document.getElementById('export-json');
-  var btn = document.getElementById('export-copy');
-  var status = document.getElementById('export-status');
-  if (!out || !btn) return;
-
-  function selected() {
-    return boxes.filter(function (b) { return b.checked; });
-  }
-
-  function build() {
-    var picked = selected();
-    boxes.forEach(function (b) {
-      var label = b.closest ? b.closest('.pick') : null;
-      if (label) label.classList.toggle('on', b.checked);
-    });
-    if (!picked.length) {
-      out.value = HINT;
-      return;
-    }
-    out.value = JSON.stringify({
-      action: 'make_bilibili_videos',
-      items: picked.map(function (b) {
-        return {
-          vid: b.getAttribute('data-vid') || '',
-          title: b.getAttribute('data-title') || '',
-          date: b.getAttribute('data-date') || ''
-        };
-      })
-    });
-  }
-
-  function flash(msg) {
-    if (!status) return;
-    status.textContent = msg;
-    window.setTimeout(function () {
-      if (status.textContent === msg) status.textContent = '';
-    }, 2500);
-  }
-
-  function fallbackCopy() {
-    out.focus();
-    out.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    flash(ok ? '已复制 JSON ✓' : '已全选，请按 Ctrl/⌘ + C 复制');
-  }
-
-  boxes.forEach(function (b) { b.addEventListener('change', build); });
-
-  btn.addEventListener('click', function () {
-    if (!selected().length) {
-      flash('还没有勾选任何视频');
-      return;
-    }
-    var text = out.value;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        flash('已复制 JSON ✓，粘贴发给天天即可');
-      }, fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-  });
-
-  build();
-})();
-"""
-
 def render_day_page(data):
     d = data["dir"]
     items = data["notes"]
@@ -921,14 +748,9 @@ def render_day_page(data):
     articles = ""
     for it in items:
         yurl = f"https://www.youtube.com/watch?v={it['vid']}"
-        pub_attr = f' data-publish-date="{esc_html(it["publish_date"])}"' if it.get("publish_date") else ""
         articles += f"""
 <article id="note-{it['vid']}" class="article">
   <div class="article-head">
-    <label class="pick" title="勾选后复制页面底部的 JSON，发给天天做成 B 站视频">
-      <input type="checkbox" class="pick-box" data-vid="{esc_html(it['vid'])}" data-title="{esc_html(it['title'])}" data-date="{esc_html(title_date)}"{pub_attr}>
-      <span>做 B 站视频</span>
-    </label>
     <div>
       <h3><a href="{yurl}" target="_blank" rel="noreferrer">{it['title']}</a></h3>
       <div class="meta">{it['date']} · {it['vid']} · <a href="{yurl}" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
@@ -936,21 +758,6 @@ def render_day_page(data):
   </div>
   <div class="content">{it['html']}</div>
 </article>
-"""
-    export_block = f"""
-<section class="export-box" id="export-box">
-  <div class="export-head">
-    <h3>做成 B 站视频</h3>
-    <div class="meta">勾选上方视频 → 点“复制 JSON” → 粘贴发给天天（管家 bot）</div>
-  </div>
-  <div class="export-body">
-    <textarea id="export-json" class="export-json" rows="5" readonly spellcheck="false">先在上方勾选想做成 B 站视频的条目，这里会实时生成 JSON。</textarea>
-    <div class="export-actions">
-      <button type="button" class="btn primary" id="export-copy">复制 JSON</button>
-      <span class="export-status" id="export-status"></span>
-    </div>
-  </div>
-</section>
 """
     html_out = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -961,7 +768,7 @@ def render_day_page(data):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <style>{CSS_GAZETTE}{DAY_UI_CSS}</style>
+  <style>{CSS_GAZETTE}</style>
 </head>
 <body>
   <div class="wrap">
@@ -973,8 +780,6 @@ def render_day_page(data):
         <h2>全量原文</h2>
         <a href="#summary" class="active">每日核心总结<span>{title_date}</span></a>
         {toc_items}
-        <h2>做 B 站视频</h2>
-        <a href="#export-box">导出勾选 JSON<span>勾选后复制发给天天</span></a>
         <h2>历史归档</h2>
         <a href="../../index.html">← 返回历史总览</a>
         {nav_history}
@@ -990,13 +795,11 @@ def render_day_page(data):
       </div>
       {summary_block}
       {articles}
-      {export_block}
       <div class="day-card">
         <p>归档路径 <code>daily/{title_date}/</code> · <a href="../../index.html">返回历史总览</a> · <a href="./index.html">本日目录</a></p>
       </div>
     </main>
   </div>
-  <script>{DAY_UI_JS}</script>
 </body>
 </html>
 """
