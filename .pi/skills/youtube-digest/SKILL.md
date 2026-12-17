@@ -131,6 +131,8 @@ YouTube 下载归档（跨运行去重，按视频 ID）：
 9. 保存后回复用户：新视频数、成功转写数、结构化笔记数、总结路径、主要结论；下载或转写失败时列出失败项，说明已保留原始文件供下次重试。
 10. GitHub 上传与 GitHub Pages 部署：
    - 先构建全站静态页面：`python scripts/build_reader.py`。该命令会更新根目录 `index.html`、各日期目录的 `index.html`，并把最新日期加入历史导航。
+   - 每日页（`daily/YYYYMMDD/index.html`，含历史日期页）每条视频的标题区都带一个「做 B 站视频」勾选框，**默认不勾**（区别于邮件页默认全勾），带 `data-vid` / `data-title` / `data-date`（=运行目录名 YYYYMMDD）/ 可选 `data-publish-date`；页面底部「做成 B 站视频」导出区是只读 textarea + 「复制 JSON」按钮，勾选变化实时刷新 JSON，固定格式 `{"action":"make_bilibili_videos","items":[{"vid":"...","title":"...","date":"20261216"}]}`，只含已勾选项；未勾选任何项时 textarea 显示提示语而非空 JSON。纯静态内联 JS/CSS，`file://` 本地打开与 GitHub Pages 都可用；根目录 `index.html` 的历史卡片不加勾选框。
+   - 交互协议：主人把这段 JSON 贴回天天（管家 bot）对话后，天天即按 `items` 逐条调 `report-to-bilibili`，每条做成一支 B 站视频并发布；`date` 是运行目录名，用来在 `daily/<date>/` 下按 `[vid]` 找该条的转写稿/结构化笔记；没有本段 JSON（或 textarea 仍为提示语）就不做视频。模板在 `scripts/build_reader.py` 的 `render_day_page`（JS/CSS 常量 `DAY_UI_JS` / `DAY_UI_CSS`），改这里会重建全部日期页。
    - 检查 `git status --short` 和 `git diff --stat`，确认只包含本次日报、下载归档、结构化笔记/总结、静态页面及本技能必要变更；不要提交原始视频、音频或 `.info.json`（这些由 `.gitignore` 排除）。
    - 提交并推送到主分支：
      ```bash
