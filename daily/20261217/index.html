@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>解读君视频日报 · 20261217</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-page: #FBF8F2;
+  --bg-surface: #FFFDF9;
+  --bg-header: #F4EFE6;
+  --bg-subtle: #F0EADF;
+  --border-main: #E5DDCD;
+  --border-dark: #2B2625;
+  --text-main: #231F20;
+  --text-muted: #5C554E;
+  --text-light: #8E8478;
+  --accent-burgundy: #8B261D;
+  --accent-amber: #B45309;
+  --font-serif: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: 100vh;
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-dark);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 1024px) {
+  .wrap { grid-template-columns: 1fr; border: none; }
+}
+
+/* Sidebar */
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 24px;
+  background: #F7F3EB;
+  border-right: 1px solid var(--border-main);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .nav { position: relative; height: auto; border-right: none; border-bottom: 2px solid var(--border-dark); }
+}
+
+.brand {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--border-dark);
+}
+.brand h1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--border-dark);
+}
+.brand h1 span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  margin-top: 4px;
+}
+
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--border-dark);
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 6px;
+  margin: 16px 0 10px;
+}
+
+.toc a {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.15s;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.toc a:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-main);
+}
+.toc a.active {
+  background: #EFE8DA;
+  border-color: var(--border-main);
+  color: var(--accent-burgundy);
+  font-weight: 600;
+}
+.toc a span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nav-desc {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: 4px 6px;
+}
+
+/* Main Area */
+.main {
+  padding: 40px 48px 80px;
+  max-width: 960px;
+}
+
+@media (max-width: 768px) {
+  .main { padding: 24px 18px 40px; }
+}
+
+.gazette-header {
+  border-top: 3px double var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 20px 0;
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.gazette-header h1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--border-dark);
+}
+.gazette-header .gazette-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-card, .article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  margin-bottom: 40px;
+}
+
+.summary-head, .article-head {
+  background: var(--bg-header);
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.article-head h3, .summary-head h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.article-head h3 a, .summary-head h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.article-head h3 a:hover, .summary-head h3 a:hover {
+  color: var(--accent-burgundy);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.meta a {
+  color: var(--accent-burgundy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px 36px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #2D2726;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 20px 18px; }
+  .summary-head, .article-head { padding: 16px 18px; }
+}
+
+.content h1 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.content h2 {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  background: var(--bg-header);
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin: 32px 0 14px;
+  letter-spacing: 0.02em;
+}
+
+.content h3 {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  color: var(--text-main);
+}
+
+.content p {
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+.content strong {
+  font-weight: 700;
+  color: #1A1616;
+}
+
+.content ul, .content ol {
+  margin: 12px 0 18px 6px;
+  padding-left: 22px;
+}
+.content li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+.content ul > li::marker {
+  content: "▪ ";
+  color: var(--accent-burgundy);
+}
+.content ol > li::marker {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.content li > ul, .content li > ol {
+  margin: 8px 0 8px 6px;
+}
+.cond-label {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+}
+.content li > p {
+  margin-bottom: 6px;
+}
+.content li > p:last-child {
+  margin-bottom: 0;
+}
+
+.viewpoint {
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  background: #FFFDF8;
+}
+.vp-head {
+  background: var(--bg-header);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.vp-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+}
+.vp-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-main);
+}
+.vp-owner {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.vp-row {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.vp-row + .vp-row {
+  border-top: 1px dashed var(--border-main);
+}
+.vp-label {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.vp-val {
+  color: #2D2726;
+  text-align: justify;
+  min-width: 0;
+}
+.vp-val p {
+  margin: 0;
+  text-align: justify;
+}
+.vp-val code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+@media (max-width: 768px) {
+  .vp-row { grid-template-columns: 40px 1fr; padding: 7px 12px; }
+}
+
+.content blockquote {
+  background: #F3ECE0;
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin: 20px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: #523E3B;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+  border: 1px solid var(--border-main);
+}
+.content th {
+  background: #ECE4D6;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--border-dark);
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border-main);
+}
+.content td {
+  padding: 9px 14px;
+  border: 1px solid var(--border-main);
+}
+.content tr:nth-child(even) {
+  background: #F8F4EC;
+}
+
+.content code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+
+.day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.day-card h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.day-card h3 a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+.day-card h3 a:hover {
+  color: var(--accent-burgundy);
+}
+.day-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 8px 14px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--bg-subtle);
+}
+.btn.primary {
+  background: var(--border-dark);
+  color: #FFFFFF;
+}
+.btn.primary:hover {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <h1>解读君视频日报<span>JIEDU DAILY · 20261217</span></h1>
+      </div>
+      <div class="toc">
+        <h2>全量原文</h2>
+        <a href="#summary" class="active">每日核心总结<span>20261217</span></a>
+        <a href="#note-82k_Mp6Q3Cc">大摩周期论剑闭门会（2026-12-16）：万国黄金首覆、干散与油运再平衡、隐债清零后的平台融资<span>20261217 · 82k_Mp6Q3Cc</span></a><a href="#note-xjcp9W2_a00">付鹏：美联储“桑拿房”要蒸到明年三季度！别再赌救市，低估值存储股可能是周期陷阱<span>20261217 · xjcp9W2_a00</span></a>
+        <h2>历史归档</h2>
+        <a href="../../index.html">← 返回历史总览</a>
+        <a href="../20261217/index.html" class="active">20261217 <span>2 篇 · 当日归档</span></a><a href="../20261216/index.html" class="">20261216 <span>2 篇 · 当日归档</span></a><a href="../20261215/index.html" class="">20261215 <span>1 篇 · 当日归档</span></a><a href="../20261214/index.html" class="">20261214 <span>10 篇 · 当日归档</span></a><a href="../20261212/index.html" class="">20261212 <span>0 篇 · 当日归档</span></a><a href="../20261211/index.html" class="">20261211 <span>2 篇 · 当日归档</span></a><a href="../20261210/index.html" class="">20261210 <span>2 篇 · 当日归档</span></a><a href="../20261207/index.html" class="">20261207 <span>10 篇 · 当日归档</span></a><a href="../20261130/index.html" class="">20261130 <span>7 篇 · 当日归档</span></a><a href="../20261126/index.html" class="">20261126 <span>3 篇 · 当日归档</span></a><a href="../20261124/index.html" class="">20261124 <span>1 篇 · 当日归档</span></a><a href="../20261123/index.html" class="">20261123 <span>2 篇 · 当日归档</span></a><a href="../20261122/index.html" class="">20261122 <span>1 篇 · 当日归档</span></a><a href="../20261121/index.html" class="">20261121 <span>1 篇 · 当日归档</span></a><a href="../20261120/index.html" class="">20261120 <span>1 篇 · 当日归档</span></a><a href="../20261118/index.html" class="">20261118 <span>0 篇 · 当日归档</span></a><a href="../20261117/index.html" class="">20261117 <span>1 篇 · 当日归档</span></a><a href="../20261116/index.html" class="">20261116 <span>5 篇 · 当日归档</span></a><a href="../20261115/index.html" class="">20261115 <span>1 篇 · 当日归档</span></a><a href="../20261113/index.html" class="">20261113 <span>1 篇 · 当日归档</span></a><a href="../20261112/index.html" class="">20261112 <span>1 篇 · 当日归档</span></a><a href="../20261111/index.html" class="">20261111 <span>1 篇 · 当日归档</span></a><a href="../20261110/index.html" class="">20261110 <span>2 篇 · 当日归档</span></a><a href="../20261109/index.html" class="">20261109 <span>2 篇 · 当日归档</span></a><a href="../20261108/index.html" class="">20261108 <span>1 篇 · 当日归档</span></a><a href="../20261107/index.html" class="">20261107 <span>1 篇 · 当日归档</span></a><a href="../20261106/index.html" class="">20261106 <span>1 篇 · 当日归档</span></a><a href="../20261105/index.html" class="">20261105 <span>2 篇 · 当日归档</span></a><a href="../20261104/index.html" class="">20261104 <span>1 篇 · 当日归档</span></a><a href="../20261103/index.html" class="">20261103 <span>2 篇 · 当日归档</span></a><a href="../20261102/index.html" class="">20261102 <span>2 篇 · 当日归档</span></a><a href="../20261101/index.html" class="">20261101 <span>1 篇 · 当日归档</span></a><a href="../20261031/index.html" class="">20261031 <span>1 篇 · 当日归档</span></a><a href="../20261030/index.html" class="">20261030 <span>2 篇 · 当日归档</span></a><a href="../20261028/index.html" class="">20261028 <span>1 篇 · 当日归档</span></a><a href="../20261027/index.html" class="">20261027 <span>1 篇 · 当日归档</span></a><a href="../20261026/index.html" class="">20261026 <span>3 篇 · 当日归档</span></a><a href="../20261024/index.html" class="">20261024 <span>1 篇 · 当日归档</span></a><a href="../20261023/index.html" class="">20261023 <span>3 篇 · 当日归档</span></a><a href="../20261022/index.html" class="">20261022 <span>2 篇 · 当日归档</span></a><a href="../20261021/index.html" class="">20261021 <span>2 篇 · 当日归档</span></a><a href="../20261020/index.html" class="">20261020 <span>1 篇 · 当日归档</span></a><a href="../20261019/index.html" class="">20261019 <span>1 篇 · 当日归档</span></a><a href="../20261018/index.html" class="">20261018 <span>2 篇 · 当日归档</span></a><a href="../20261016/index.html" class="">20261016 <span>1 篇 · 当日归档</span></a><a href="../20261015/index.html" class="">20261015 <span>1 篇 · 当日归档</span></a><a href="../20261014/index.html" class="">20261014 <span>3 篇 · 当日归档</span></a><a href="../20261013/index.html" class="">20261013 <span>2 篇 · 当日归档</span></a><a href="../20261012/index.html" class="">20261012 <span>2 篇 · 当日归档</span></a><a href="../20261011/index.html" class="">20261011 <span>3 篇 · 当日归档</span></a><a href="../20261010/index.html" class="">20261010 <span>9 篇 · 当日归档</span></a><a href="../20261006/index.html" class="">20261006 <span>2 篇 · 当日归档</span></a><a href="../20261005/index.html" class="">20261005 <span>3 篇 · 当日归档</span></a><a href="../20261004/index.html" class="">20261004 <span>1 篇 · 当日归档</span></a><a href="../20260929/index.html" class="">20260929 <span>0 篇 · 当日归档</span></a><a href="../20260928/index.html" class="">20260928 <span>1 篇 · 当日归档</span></a><a href="../20260927/index.html" class="">20260927 <span>6 篇 · 当日归档</span></a><a href="../20260922/index.html" class="">20260922 <span>1 篇 · 当日归档</span></a><a href="../20260921/index.html" class="">20260921 <span>8 篇 · 当日归档</span></a><a href="../20260914/index.html" class="">20260914 <span>6 篇 · 当日归档</span></a><a href="../20260910/index.html" class="">20260910 <span>1 篇 · 当日归档</span></a><a href="../20260908/index.html" class="">20260908 <span>2 篇 · 当日归档</span></a><a href="../20260907/index.html" class="">20260907 <span>2 篇 · 当日归档</span></a><a href="../20260906/index.html" class="">20260906 <span>1 篇 · 当日归档</span></a><a href="../20260905/index.html" class="">20260905 <span>1 篇 · 当日归档</span></a><a href="../20260904/index.html" class="">20260904 <span>2 篇 · 当日归档</span></a><a href="../20260903/index.html" class="">20260903 <span>2 篇 · 当日归档</span></a><a href="../20260902/index.html" class="">20260902 <span>3 篇 · 当日归档</span></a><a href="../20260831/index.html" class="">20260831 <span>2 篇 · 当日归档</span></a><a href="../20260829/index.html" class="">20260829 <span>1 篇 · 当日归档</span></a><a href="../20260828/index.html" class="">20260828 <span>1 篇 · 当日归档</span></a><a href="../20260825/index.html" class="">20260825 <span>1 篇 · 当日归档</span></a><a href="../20260824/index.html" class="">20260824 <span>2 篇 · 当日归档</span></a><a href="../20260823/index.html" class="">20260823 <span>1 篇 · 当日归档</span></a><a href="../20260821/index.html" class="">20260821 <span>3 篇 · 当日归档</span></a>
+      </div>
+    </nav>
+    <main class="main">
+      <div class="gazette-header">
+        <div>
+          <h1>金融经纬 · 每日纪要</h1>
+          <div class="gazette-meta">JIEDU DAILY FINANCIAL GAZETTE · VOL. 20261217</div>
+        </div>
+        <div class="gazette-meta">2 ARTICLES ARCHIVED</div>
+      </div>
+      
+<section id="summary" class="summary-card">
+  <div class="summary-head">
+    <div>
+      <h3>每日总结 · 20261217</h3>
+      <div class="meta">daily/20261217/20261217_解读君视频总结.md</div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">解读君视频摘要</h1>
+<h2 id="1-2026-12-16">1. <a href="#note-82k_Mp6Q3Cc">大摩周期论剑闭门会（2026-12-16）：万国黄金首覆、干散与油运再平衡、隐债清零后的平台融资</a></h2>
+<blockquote>
+<p>一句话：大摩闭门会：万国黄金首次覆盖即建议增持，目标价对应约37%上行；2027年干散货偏正面，油运逢低买入，集运做空时点延后；隐债清零后部分平台融资更难。</p>
+</blockquote>
+<ol>
+<li><strong>万国黄金首次覆盖即"增持"，目标价 17.4 港元、约 37% 上行（蒋卓；现价基准待核验）。</strong> 逻辑是新浮选厂明年二季度投产驱动销量 4.4→10→15 吨，叠加全球前四分之一成本与紫金支持。<br><span class="cond-label">适用条件：</span>扩产按期达产、金价假设（明年均价 4,375 美元/盎司，待核验）不大幅下修。</li>
+<li><strong>2027 年干散货偏正面，是"供给克制 + 结构性需求"的组合（范倩蕾）。</strong> 订单占运力比在三个子行业中最低、名义供给增速约 4%，地缘与拥堵继续折损有效运力；需求边际靠西芒杜增产与供应链外迁的资本开支。<br><span class="cond-label">适用条件：</span>不出现新船订单回潮。</li>
+<li><strong>油运"买、不是卖"，买的是底部抬高后的赔率而非当下高盈利（范倩蕾）。</strong> 运价从 80 万美元以上回到 20–25 万美元/天（口径待核验），二季度低点约 10 万，现在是抬高的底、已难跌。首选便宜的中远海能港股。适用前提：无油可运是阶段性的、战事降级已被股价部分定价。</li>
+<li><strong>集运方向仍下行，但做空时点被后移（范倩蕾）。</strong> 欧线旺季、1 月上旬盈喜、春节（2 月初）前小高峰会带来 1 至 1.5 个月的正面催化，空头仓位不宜现在建，等 1 月中下旬再评估。</li>
+<li><strong>隐债清零本身负担不重，真正的变化在"清零之后"（徐然）。</strong> 财政部口径隐债约 14.5 万亿（待核验），明年年底前可清零；但清零后对平台救助担保不再计入隐债、审计更严，部分平台融资会比今年更难，信用利差反弹已在反映。<br><span class="cond-label">适用条件：</span>防风险、要质量、要回报的优先级不松动。</li>
+</ol>
+<h2 id="2">2. <a href="#note-xjcp9W2_a00">付鹏：美联储“桑拿房”要蒸到明年三季度！别再赌救市，低估值存储股可能是周期陷阱</a></h2>
+<blockquote>
+<p>一句话：别再赌美联储救市：高利率或拖到明年三季度，低估值存储股恐是周期陷阱。</p>
+</blockquote>
+<ol>
+<li>美联储约束已从“加不加息”转为“高利率维持多久”。【付】桑拿房有两个变量：温度（利率水平、OIS隔夜指数掉期陡峭度）、时间（维持时长）。2022年体感来自温度骤升；本轮温度未降而时间更长，从去年11月到明年三季度约18个月，极端或延至2028年一季度；<br><span class="cond-label">适用条件是</span>通胀与供给约束未解除。（起算点与“18个月”待核验）</li>
+<li>“美联储看跌期权”已失效。【付】08—16年美联储像ICU病房医生、前瞻呵护；病人出院后手段回归保守、行动滞后，不会为股市波动救市；适用：无系统性危机时。（官员引语与人名待核验）</li>
+<li>三层滞后把高温拖长。【付】AI资本支出自由现金流转负→市场先杀估值（约6月起）→经济慢变量滞后→就业再滞后→联储更滞后，最快明年二季度才有条件评估经济是否受损；移民减少与老龄化削弱“放缓→失业”传导，桑拿时间更久；适用：无突发变量。（时点与数据待核验）</li>
+<li>低forward PE的存储股可能是周期陷阱。【付】存储是周期股，应看PB而非PE：“小甜甜终会变牛夫人”，有利润就有投资、有投资就有产能、有产能终将压毛利；Costco、可口可乐、苹果的高PE则是“永续行业按债券定价”，两类PE不可直接横比；适用：供给扩张终会落地。</li>
+<li>微观结构是放大器。【付】对冲基金“卖VIX＋买个股波动率”的离散度交易最怕好学生考砸；6月后AI龙头共振令该结构失衡，做市商负delta、负gamma触发系统性踩踏；适用：分化未恢复前。</li>
+</ol></div>
+</section>
+
+      
+<article id="note-82k_Mp6Q3Cc" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=82k_Mp6Q3Cc" target="_blank" rel="noreferrer">大摩周期论剑闭门会（2026-12-16）：万国黄金首覆、干散与油运再平衡、隐债清零后的平台融资</a></h3>
+      <div class="meta">20261217 · 82k_Mp6Q3Cc · <a href="https://www.youtube.com/watch?v=82k_Mp6Q3Cc" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="2026-12-16">结构化笔记｜大摩周期论剑闭门会（2026-12-16）：万国黄金首覆、干散与油运再平衡、隐债清零后的平台融资</h1>
+<blockquote>
+<p>视频 ID：82k_Mp6Q3Cc｜日期：2026-12-16｜主持：唐荣卫｜嘉宾：蒋卓（基础材料）、范倩蕾（交通运输首席）、徐然/Richard（金融首席）。<strong>观点归属</strong>下的内容为嘉宾会上判断，<strong>整理备注</strong>为整理者所加。</p>
+</blockquote>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>万国黄金首次覆盖即"增持"，目标价 17.4 港元、约 37% 上行（蒋卓；现价基准待核验）。</strong> 逻辑是新浮选厂明年二季度投产驱动销量 4.4→10→15 吨，叠加全球前四分之一成本与紫金支持。适用条件：扩产按期达产、金价假设（明年均价 4,375 美元/盎司，待核验）不大幅下修。</li>
+<li><strong>2027 年干散货偏正面，是"供给克制 + 结构性需求"的组合（范倩蕾）。</strong> 订单占运力比在三个子行业中最低、名义供给增速约 4%，地缘与拥堵继续折损有效运力；需求边际靠西芒杜增产与供应链外迁的资本开支。适用条件：不出现新船订单回潮。</li>
+<li><strong>油运"买、不是卖"，买的是底部抬高后的赔率而非当下高盈利（范倩蕾）。</strong> 运价从 80 万美元以上回到 20–25 万美元/天（口径待核验），二季度低点约 10 万，现在是抬高的底、已难跌。首选便宜的中远海能港股。适用前提：无油可运是阶段性的、战事降级已被股价部分定价。</li>
+<li><strong>集运方向仍下行，但做空时点被后移（范倩蕾）。</strong> 欧线旺季、1 月上旬盈喜、春节（2 月初）前小高峰会带来 1 至 1.5 个月的正面催化，空头仓位不宜现在建，等 1 月中下旬再评估。</li>
+<li><strong>隐债清零本身负担不重，真正的变化在"清零之后"（徐然）。</strong> 财政部口径隐债约 14.5 万亿（待核验），明年年底前可清零；但清零后对平台救助担保不再计入隐债、审计更严，部分平台融资会比今年更难，信用利差反弹已在反映。适用条件：防风险、要质量、要回报的优先级不松动。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1-174-37">观点 1：万国黄金首次覆盖（增持 / 目标价 17.4 港元 / 约 37% 上行）</h3>
+<ul>
+<li><strong>观点归属：</strong> 蒋卓（大摩基础材料）</li>
+<li><strong>结论：</strong> 增持，目标价 17.4 港元、约 37% 上行；现价对应 2028 年不到 8 倍 PE、DCF 目标价对应 2028 年 8.0 倍 PE，均低于紫金黄金约 11 倍估值（待核验）。</li>
+<li><strong>前提事实：</strong> 金岭金矿在所罗门群岛、万国持 90%；新浮选厂年处理 1,000 万吨，明年二季度投产、约一季达产，产能从 350 万吨/年升至 1,350 万吨；销量今年约 4.4 吨→明年 10 吨→2028 年 15 吨；上半年克金成本约 175 元人民币/盎司（≈800 美元/盎司），剥采比 1.7:1 低于全球约 4.2:1；紫金通过子公司持股约 13.7%、工程团队承担扩产可研、陈景河任首席顾问；8 月转债净募资约 54 亿港元、注册地海外故境外收购免 ODI 审批。以上数字均出自转写稿，<strong>待核验</strong>。</li>
+<li><strong>推导逻辑：</strong> 前提 A 高品位露天矿+低剥采比 → 变化 B 浮选产能扩至近四倍、销量三年三倍 → 影响 C 单位成本继续被摊薄（叠加年底起太阳能与水电投产），且紫金输出工程与并购能力 → 结论 D 增速与成本双优却只给到低于紫金黄金的 2028 年估值，故 37% 上行。</li>
+<li><strong>隐含假设：</strong> 达产节奏不打折；金价（大宗团队明年均价 4,375 美元/盎司，待核验）在短期加息压制后修复；并购是"免费期权"而非估值前提。</li>
+<li><strong>反例 / 证伪条件：</strong> 浮选厂延期或达产慢于一个季度；金价在利率高位下迟迟不修复；产业扰动（税费、社区/环保）压缩成本优势；并购高价出手。</li>
+</ul>
+<h3 id="22027">观点 2：2027 年干散货展望偏正面，上调太平洋航运至超配</h3>
+<ul>
+<li><strong>观点归属：</strong> 范倩蕾（大摩交通运输首席）</li>
+<li><strong>结论：</strong> 干散货 2027 年整体偏正面；太平洋航运平配→超配、目标价大幅上调；海丰国际低配→平配。</li>
+<li><strong>前提事实：</strong> 订单占运力比为三个子行业最低，明年名义供给增速约 4%，地缘、油价、气候、港口拥堵折损下有效供给可能不到 4%；西芒杜铁矿增产；供应链外迁带来异地建厂需求（待核验）。太平洋航运被质疑流动性差，但新回报政策允许年底净现金时把派息比例上调至 100%。</li>
+<li><strong>推导逻辑：</strong> 前提 A 订单占比低、资本开支纪律 → 变化 B 有效供给增速不到 4% + 链外建厂与战后重建带来的建设性需求 → 影响 C 运价与利用率的底部抬升 → 结论 D 盈利与派息被低估，太平洋航运在净现金下派息 100% 概率较高，故上调超配。</li>
+<li><strong>隐含假设：</strong> 地缘与拥堵扰动延续而不反转成需求破坏；并购/新订单上没有同行放大资本开支。</li>
+<li><strong>反例 / 证伪条件：</strong> 欧洲需求下行、供应链外迁慢于预期；出现新船订单潮则供给纪律破裂；股东回报被并购或其他用途挤占，"派息 100%"不成立。</li>
+</ul>
+<h3 id="3">观点 3：油运"现价该买不该卖"，《再平衡》报告</h3>
+<ul>
+<li><strong>观点归属：</strong> 范倩蕾（大摩交通运输首席）</li>
+<li><strong>结论：</strong> 态度明确"买不是卖"、接近逐步加仓窗口；首选便宜的中远海能港股。</li>
+<li><strong>前提事实：</strong> 运价从 80 万美元以上回落至 20–25 万美元/天并在该区间找到支撑（单位与口径待核验）；霍尔木兹与红海军事冲突使可运出中东的原油量下滑；冬季前半段偏暖、圣诞新年淡季、中国采购不激进；运力回流大西洋长航线、跨区调配消耗区域内有效运力；船公司反馈需求很弱，体感接近二季度，但二季度底约 10 万美元/天，当前底显著抬升。</li>
+<li><strong>推导逻辑：</strong> 前提 A 运价已跌到预期逻辑的下沿 → 变化 B 现有运价下明年盈利预测本就谨慎、无下调风险 → 影响 C 中远海能港股在该盈利假设下股东回报仍可观 → 结论 D 市场在交易地缘降级、但无油可运不可持续，一旦中东出油量回升，运价对运量的弹性向上，故为逐步加仓窗口。</li>
+<li><strong>隐含假设：</strong> 中东出口量 2027 年恢复；船东对运力的控制力能托住底部；战事降级不使风险溢价完全消失。</li>
+<li><strong>反例 / 证伪条件：</strong> 中东油量长期不恢复；运价跌破 20 万、向二季度 10 万级别下探；俄乌或中东实质和平、绕行与风险溢价同时消失；OPEC+ 增产慢于预期。</li>
+</ul>
+<h3 id="4-1">观点 4：集运仍在下行周期，但做空要等 1 月中下旬</h3>
+<ul>
+<li><strong>观点归属：</strong> 范倩蕾（大摩交通运输首席）</li>
+<li><strong>结论：</strong> 集运大方向仍是下行周期、观点不变；但做空时点推迟到 1 月中下旬，现在不动手。</li>
+<li><strong>前提事实：</strong> 欧线旺季运价表现超预期；1 月上旬或现盈喜、隐含四季度业绩较好；春节在 2 月初，1 月有节前需求小高峰；做空者不敢上大仓位，因停战交易已把股价带下来而基本面仍强。</li>
+<li><strong>推导逻辑：</strong> 前提 A 停战预期压住股价 → 变化 B 未来约一个月至一个半月有盈喜与旺季运价的正面催化 → 影响 C 空头在 1 月中旬前容易被逼空或承受回撤 → 结论 D 等催化兑现、需求小高峰回落后再建空仓。</li>
+<li><strong>隐含假设：</strong> 正面催化按节奏兑现而非提前失效；新船交付增量仍会被消化。</li>
+<li><strong>反例 / 证伪条件：</strong> 欧线旺季运价立刻见顶回落、盈喜不及预期，则等待失去意义；若春节前小高峰取消，空仓机会提前。</li>
+</ul>
+<h3 id="5">观点 5：经济工作会议对金融行业的影响——隐债清零与平台融资</h3>
+<ul>
+<li><strong>观点归属：</strong> 徐然/Richard（大摩中国金融首席）</li>
+<li><strong>结论：</strong> 防风险与高质量发展并重，当前是"质量优先、适度托底"；隐债清零负担不重，但清零后平台融资更难；偏好盈利与股息稳健标的，大行在保险开门红资金与分红预期下有望回暖。</li>
+<li><strong>前提事实：</strong> 财政部认证隐债约 14.5 万亿，到明年年底前可清零（待核验）；央行三季度货政报告指出中国信用利差比美国低 120 个基点、欧洲低 50 个基点、日本低 20 个基点（待核验）；新预算法实施后低资质平台融资更难；11 月社融放缓，因贷款低、居民去杠杆仍需一年多、普惠取消后个贷放缓、票据冲量回归理性、公司债发行慢；社融与信贷与 GDP 匹配大致回到 6% 左右。</li>
+<li><strong>推导逻辑：</strong> 前提 A 隐债清零已完成 → 变化 B 地方对平台救助/担保不再归入隐债，审计与关注度上升、方式规范化 → 影响 C 低资质平台融资难度与成本上升、信用利差走扩 → 结论 D 去杠杆与债务分配优化是必经之路，社融回落到与 GDP 匹配，短期股债波动加大 → 配置偏"质量+股息"，大行除息回调后随保险资金进场有望回归。</li>
+<li><strong>隐含假设：</strong> 政策优先防风险与回报，不以投资作短期强刺激；中央到省的风险管控机制成熟、能兜住尾部风险；央行会持续提供债市流动性以平滑重定价。</li>
+<li><strong>反例 / 证伪条件：</strong> 稳投资压力下出台明显宽松的信用扩张与贴息、平台融资口径松动；央行容忍信用利差大幅走扩致再融资风险暴露；社融重回强脉冲。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>以下为整理者据上述观点提炼的研究方向，不构成买卖建议。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>万国黄金 / 金岭金矿</td>
+<td>明确增持（目标价 17.4 港元，约 37% 上行）</td>
+<td>产能 350→1,350 万吨、销量三年三倍、成本前四分之一、紫金加持</td>
+<td>浮选厂按期投产并一季度内达产；成本维持低位</td>
+<td>投产延期；金价长期不修复；并购未落地</td>
+<td>达产时间表、克金成本拆分、DCF 假设与现价基准</td>
+</tr>
+<tr>
+<td>黄金价格</td>
+<td>中长期看多，短期受加息与强美元压制</td>
+<td>预计明年上半年还有三次加息（待核验），随后加息结束、央行购金支撑</td>
+<td>加息预期见顶后的金价修复、央行购金延续</td>
+<td>加息次数超预期；美元继续走强</td>
+<td>大宗团队金价报告与四季度央行购金数据</td>
+</tr>
+<tr>
+<td>干散货 / 太平洋航运</td>
+<td>明确超配（平配→超配）</td>
+<td>供给增速约 4% 且折损大、西芒杜与外迁建厂需求</td>
+<td>运价指数抬升；年底净现金、派息 100% 兑现</td>
+<td>订单回潮；需求下滑；回报被并购挤占</td>
+<td>订单簿占比、西芒杜发运量、派息落定</td>
+</tr>
+<tr>
+<td>油运 / 中远海能港股</td>
+<td>明确"买不是卖"，首选海能港股</td>
+<td>盈利预测无下调风险、底部从 10 万抬到 20–25 万、股东回报可观</td>
+<td>运价守住 20 万；中东出口回升</td>
+<td>运价创新低；停战令绕行消失</td>
+<td>运价口径、交付计划、海能H现金流与分红测算</td>
+</tr>
+<tr>
+<td>集运 / 海丰国际</td>
+<td>方向下行，做空时点推至 1 月中下旬</td>
+<td>1 个月内盈喜、欧线旺季、春节前小高峰</td>
+<td>1 月上旬盈喜确认、节前运价见顶</td>
+<td>旺季提前结束、盈喜不及预期</td>
+<td>欧线运价日周数据、四季度业绩指引</td>
+</tr>
+<tr>
+<td>中国大行 / 金融股</td>
+<td>相对明确的偏好（盈利与股息稳健）</td>
+<td>高股息、除息后回调、保险开门红资金与分红预期</td>
+<td>保险资金到位节奏、分红比例指引上修</td>
+<td>信用利差大幅走扩、资产质量恶化</td>
+<td>开门红数据、公司分红比例与净息差趋势</td>
+</tr>
+<tr>
+<td>地方平台融资 / 信用债</td>
+<td>明确走紧（融资更难、利差反弹）</td>
+<td>隐债清零后救助不属隐债、审计更严</td>
+<td>信用利差继续走扩、低资质平台出清</td>
+<td>政策转向显性化承接或宽松</td>
+<td>财政部口径隐债余额、专项债与化债资金安排</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+<article id="note-xjcp9W2_a00" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=xjcp9W2_a00" target="_blank" rel="noreferrer">付鹏：美联储“桑拿房”要蒸到明年三季度！别再赌救市，低估值存储股可能是周期陷阱</a></h3>
+      <div class="meta">20261217 · xjcp9W2_a00 · <a href="https://www.youtube.com/watch?v=xjcp9W2_a00" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">结构化笔记｜付鹏：美联储“桑拿房”要蒸到明年三季度！别再赌救市，低估值存储股可能是周期陷阱</h1>
+<ul>
+<li>ID：xjcp9W2_a00｜嘉宾：付鹏｜日期：2026-12-17</li>
+<li>归属：【付】=付鹏本人；【解】=主持人转述或整理归纳。</li>
+</ul>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li>美联储约束已从“加不加息”转为“高利率维持多久”。【付】桑拿房有两个变量：温度（利率水平、OIS隔夜指数掉期陡峭度）、时间（维持时长）。2022年体感来自温度骤升；本轮温度未降而时间更长，从去年11月到明年三季度约18个月，极端或延至2028年一季度；适用条件是通胀与供给约束未解除。（起算点与“18个月”待核验）</li>
+<li>“美联储看跌期权”已失效。【付】08—16年美联储像ICU病房医生、前瞻呵护；病人出院后手段回归保守、行动滞后，不会为股市波动救市；适用：无系统性危机时。（官员引语与人名待核验）</li>
+<li>三层滞后把高温拖长。【付】AI资本支出自由现金流转负→市场先杀估值（约6月起）→经济慢变量滞后→就业再滞后→联储更滞后，最快明年二季度才有条件评估经济是否受损；移民减少与老龄化削弱“放缓→失业”传导，桑拿时间更久；适用：无突发变量。（时点与数据待核验）</li>
+<li>低forward PE的存储股可能是周期陷阱。【付】存储是周期股，应看PB而非PE：“小甜甜终会变牛夫人”，有利润就有投资、有投资就有产能、有产能终将压毛利；Costco、可口可乐、苹果的高PE则是“永续行业按债券定价”，两类PE不可直接横比；适用：供给扩张终会落地。</li>
+<li>微观结构是放大器。【付】对冲基金“卖VIX＋买个股波动率”的离散度交易最怕好学生考砸；6月后AI龙头共振令该结构失衡，做市商负delta、负gamma触发系统性踩踏；适用：分化未恢复前。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：蒸桑拿论——时间重于温度</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 紧缩杀伤力来自高温时长而非再加一两次息；真问题是“蒸完还能留几个”。</li>
+<li><strong>前提事实：</strong> 2022年利率骤升；本轮高利率自2025年11月起延续；官方与市场反复提“higher for longer”（时点待核验）。</li>
+<li><strong>推导逻辑：</strong> 2022年体感来自升温速度 → 本轮温度维持高位、下降缓慢（约18个月） → 高利率下损耗累积 → 结论：盯维持时长而非加息次数。</li>
+<li><strong>隐含假设：</strong> 通胀与供给约束短期不解除；政策不因股市波动提前转向。</li>
+<li><strong>反例 / 证伪条件：</strong> 提前大幅降息或明确结束高利率；经济与就业快速走弱迫使转向。</li>
+</ul>
+<h3 id="2_1">观点 2：医生与护士——政策反应函数后置</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 逢跌赌联储救市的惯性策略已过时。</li>
+<li><strong>前提事实：</strong> 08—16年为金融修复期；2022年后经济由投资驱动走出；官员淡化股市与政策关系；23年初仅作轻微调整（人名与引语待核验）。</li>
+<li><strong>推导逻辑：</strong> 病房里怕并发症，医生前瞻、随时退烧 → 出院后改为先扛一扛 → 对短期波动不响应 → 结论：旧校准已失效。</li>
+<li><strong>隐含假设：</strong> 未发生系统性危机，无需紧急宽松。</li>
+<li><strong>反例 / 证伪条件：</strong> 信用事件或失业率跳升迫使重回宽松；重启前瞻指引呵护。</li>
+</ul>
+<h3 id="3">观点 3：三层滞后——经济、就业、联储</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 从质疑AI资本支出到联储转向，中间隔着经济与就业两道慢变量。</li>
+<li><strong>前提事实：</strong> 约6月起因自由现金流转负而杀估值，但企业未裁员、薪资正常；移民减少与老龄化令劳动力供给转紧；官方提及“就业市场结构性矛盾”；小费占比近七八年上升（数据与措辞待核验）。</li>
+<li><strong>推导逻辑：</strong> 市场前瞻杀估值 → 盈利与工资未同步恶化 → 就业传导因定价权转向供给端而变慢 → 观察窗口后移 → 结论：最早明年二季度可评估经济受损。</li>
+<li><strong>隐含假设：</strong> 圣诞与新年无新增变量；就业不快速恶化。</li>
+<li><strong>反例 / 证伪条件：</strong> 裁员与失业数据提前跳升；资本支出削减传导至盈利；小费结构数据反向。</li>
+</ul>
+<h3 id="4-vs">观点 4：低估值存储 vs 高估值消费</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 周期股与永续资产是两套定价体系：前者低PE是周期位置的结果（看PB），后者高PE是债券化定价。</li>
+<li><strong>前提事实：</strong> 存储、GPU、CPO、HBM经历高成长高毛利；美光等forward PE偏低，Costco、可口可乐、苹果偏高；类比2004—2005年钢铁、煤炭、水泥、工程机械“五朵金花”曾是朝阳行业，2009年后产能过剩（待核验）。</li>
+<li><strong>推导逻辑：</strong> 高毛利吸引投资 → 形成产能 → 压低毛利 → 周期股盈利下修、低PE变贵 → 结论：低PE是周期陷阱的常见外观，现金流极稳者才被当作永续债券。</li>
+<li><strong>隐含假设：</strong> 供给扩张终会到来；护城河无法永续延后过剩。</li>
+<li><strong>反例 / 证伪条件：</strong> 技术壁垒令景气高位超预期；需求增量持续超供给；高PE资产商业模式被破坏时同样失效。</li>
+</ul>
+<h3 id="5">观点 5：离散度交易与“摩天大楼阻尼器”</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏（收尾总结经解读君转述）</li>
+<li><strong>结论：</strong> 宏观桑拿房与微观阻尼器是同一件事的两个尺度。</li>
+<li><strong>前提事实：</strong> 对冲基金长期做卖指数波动率、买个股波动率的离散度交易；6月后AI龙头走弱、相关性共振（公式与数据待核验）。</li>
+<li><strong>推导逻辑：</strong> 策略依赖“均值正常＋内部分化” → 龙头考砸、相关性上升 → 做市商账户失衡、负delta负gamma → 系统性踩踏 → 结论：微观指标可提前示警。</li>
+<li><strong>隐含假设：</strong> 龙头盈利是系统稳定锚；做市商对冲单向放大。</li>
+<li><strong>反例 / 证伪条件：</strong> 龙头盈利超预期使分化恢复；流动性充裕吸收冲击（此时指标误报）。</li>
+</ul>
+<h3 id="6">观点 6：名义收入重于实际购买力</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 体感由名义收入增速决定，而非物价下行的实际购买力。</li>
+<li><strong>前提事实：</strong> 外卖、打车、日用品体感更便宜；退休群体名义收入稳、体感好；主力劳动者更关切能否挣钱。</li>
+<li><strong>推导逻辑：</strong> 物价下行 → 实际购买力上升 → 名义收入停滞 → 消费趋保守 → 结论：政策与投资应看名义收入。</li>
+<li><strong>隐含假设：</strong> 名义收入是就业与消费核心变量。</li>
+<li><strong>反例 / 证伪条件：</strong> 名义收入稳增且物价下行，体感应改善。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<p>仅为研究方向，不构成买卖建议；“明确”为嘉宾观点，“隐含”为整理归纳。</p>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储（美光等）</td>
+<td>明确：低forward PE≠低估，改看PB，警惕周期陷阱</td>
+<td>利润→投资→产能→毛利下行</td>
+<td>扩产受限、合约价与库存续紧、资本开支有纪律</td>
+<td>低PB伴随盈利下修、产能释放、价格转跌</td>
+<td>各厂资本开支、合约价、PB分位</td>
+</tr>
+<tr>
+<td>AI算力链（英伟达、谷歌、Meta等）</td>
+<td>隐含：龙头是“好学生”，自由现金流是稳定锚</td>
+<td>离散度结构依赖龙头盈利</td>
+<td>自由现金流恢复、capex指引上修</td>
+<td>自由现金流持续为负、相关性共振</td>
+<td>云厂FCF与capex指引</td>
+</tr>
+<tr>
+<td>现金流强的消费/平台</td>
+<td>隐含：高PE=按永续债券定价</td>
+<td>商业模式稳、现金流强、抗衰退</td>
+<td>现金流与分红稳定、需求刚性</td>
+<td>商业模式被破坏、隐含回报低于债券</td>
+<td>现金流稳定性、回报与利率比较</td>
+</tr>
+<tr>
+<td>美联储路径</td>
+<td>明确：重心是维持时长而非单次加息</td>
+<td>时间变量＋医生行为后置</td>
+<td>OIS陡峭度与维持期定价上移、措辞强调维持</td>
+<td>提前降息或重启前瞻呵护</td>
+<td>OIS曲线、点阵图、官方表述</td>
+</tr>
+<tr>
+<td>美国就业与劳动力供给</td>
+<td>明确：经济放缓向就业传导变慢</td>
+<td>供给弹性下降、定价权转向劳动者</td>
+<td>失业率不升、薪资有韧性、小费占比续升</td>
+<td>裁员与失业数据走强</td>
+<td>移民与劳动参与率、小费分项</td>
+</tr>
+<tr>
+<td>非美经济体与微观结构</td>
+<td>隐含：承受力分化（如澳大利亚已出局），并盯离散度与gamma</td>
+<td>同一桑拿房体质不同；负gamma放大波动</td>
+<td>先行经济体压力可控、相关性回落</td>
+<td>按揭违约超预期、gamma恶化</td>
+<td>澳洲房价与家庭债务、相关性、做市商敞口</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+      <div class="day-card">
+        <p>归档路径 <code>daily/20261217/</code> · <a href="../../index.html">返回历史总览</a> · <a href="./index.html">本日目录</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
