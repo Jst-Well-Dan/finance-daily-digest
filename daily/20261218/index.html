@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>解读君视频日报 · 20261218</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-page: #FBF8F2;
+  --bg-surface: #FFFDF9;
+  --bg-header: #F4EFE6;
+  --bg-subtle: #F0EADF;
+  --border-main: #E5DDCD;
+  --border-dark: #2B2625;
+  --text-main: #231F20;
+  --text-muted: #5C554E;
+  --text-light: #8E8478;
+  --accent-burgundy: #8B261D;
+  --accent-amber: #B45309;
+  --font-serif: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: 100vh;
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-dark);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 1024px) {
+  .wrap { grid-template-columns: 1fr; border: none; }
+}
+
+/* Sidebar */
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 24px;
+  background: #F7F3EB;
+  border-right: 1px solid var(--border-main);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .nav { position: relative; height: auto; border-right: none; border-bottom: 2px solid var(--border-dark); }
+}
+
+.brand {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--border-dark);
+}
+.brand h1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--border-dark);
+}
+.brand h1 span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  margin-top: 4px;
+}
+
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--border-dark);
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 6px;
+  margin: 16px 0 10px;
+}
+
+.toc a {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.15s;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.toc a:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-main);
+}
+.toc a.active {
+  background: #EFE8DA;
+  border-color: var(--border-main);
+  color: var(--accent-burgundy);
+  font-weight: 600;
+}
+.toc a span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nav-desc {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: 4px 6px;
+}
+
+/* Main Area */
+.main {
+  padding: 40px 48px 80px;
+  max-width: 960px;
+}
+
+@media (max-width: 768px) {
+  .main { padding: 24px 18px 40px; }
+}
+
+.gazette-header {
+  border-top: 3px double var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 20px 0;
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.gazette-header h1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--border-dark);
+}
+.gazette-header .gazette-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-card, .article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  margin-bottom: 40px;
+}
+
+.summary-head, .article-head {
+  background: var(--bg-header);
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.article-head h3, .summary-head h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.article-head h3 a, .summary-head h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.article-head h3 a:hover, .summary-head h3 a:hover {
+  color: var(--accent-burgundy);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.meta a {
+  color: var(--accent-burgundy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px 36px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #2D2726;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 20px 18px; }
+  .summary-head, .article-head { padding: 16px 18px; }
+}
+
+.content h1 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.content h2 {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  background: var(--bg-header);
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin: 32px 0 14px;
+  letter-spacing: 0.02em;
+}
+
+.content h3 {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  color: var(--text-main);
+}
+
+.content p {
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+.content strong {
+  font-weight: 700;
+  color: #1A1616;
+}
+
+.content ul, .content ol {
+  margin: 12px 0 18px 6px;
+  padding-left: 22px;
+}
+.content li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+.content ul > li::marker {
+  content: "▪ ";
+  color: var(--accent-burgundy);
+}
+.content ol > li::marker {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.content li > ul, .content li > ol {
+  margin: 8px 0 8px 6px;
+}
+.cond-label {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+}
+.content li > p {
+  margin-bottom: 6px;
+}
+.content li > p:last-child {
+  margin-bottom: 0;
+}
+
+.viewpoint {
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  background: #FFFDF8;
+}
+.vp-head {
+  background: var(--bg-header);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.vp-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+}
+.vp-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-main);
+}
+.vp-owner {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.vp-row {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.vp-row + .vp-row {
+  border-top: 1px dashed var(--border-main);
+}
+.vp-label {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.vp-val {
+  color: #2D2726;
+  text-align: justify;
+  min-width: 0;
+}
+.vp-val p {
+  margin: 0;
+  text-align: justify;
+}
+.vp-val code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+@media (max-width: 768px) {
+  .vp-row { grid-template-columns: 40px 1fr; padding: 7px 12px; }
+}
+
+.content blockquote {
+  background: #F3ECE0;
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin: 20px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: #523E3B;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+  border: 1px solid var(--border-main);
+}
+.content th {
+  background: #ECE4D6;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--border-dark);
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border-main);
+}
+.content td {
+  padding: 9px 14px;
+  border: 1px solid var(--border-main);
+}
+.content tr:nth-child(even) {
+  background: #F8F4EC;
+}
+
+.content code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+
+.day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.day-card h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.day-card h3 a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+.day-card h3 a:hover {
+  color: var(--accent-burgundy);
+}
+.day-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 8px 14px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--bg-subtle);
+}
+.btn.primary {
+  background: var(--border-dark);
+  color: #FFFFFF;
+}
+.btn.primary:hover {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <h1>解读君视频日报<span>JIEDU DAILY · 20261218</span></h1>
+      </div>
+      <div class="toc">
+        <h2>全量原文</h2>
+        <a href="#summary" class="active">每日核心总结<span>20261218</span></a>
+        <a href="#note-qep8VTvmEyQ">【解讀君嚴選精華片段】股市跌了，聯準會就會救市？付鵬用「三溫暖」拆解高利率還會撐多久？<span>20261218 · qep8VTvmEyQ</span></a><a href="#note-oBZoP8482vI">大摩刘洋颜志天余凯杰：2027互联网大洗牌首选阿里网易腾讯！AI攻防爆发深信服有望登顶网安第一，芯片硬件信任根全球独看力旺<span>20261218 · oBZoP8482vI</span></a>
+        <h2>历史归档</h2>
+        <a href="../../index.html">← 返回历史总览</a>
+        <a href="../20261218/index.html" class="active">20261218 <span>2 篇 · 当日归档</span></a><a href="../20261217/index.html" class="">20261217 <span>2 篇 · 当日归档</span></a><a href="../20261216/index.html" class="">20261216 <span>2 篇 · 当日归档</span></a><a href="../20261215/index.html" class="">20261215 <span>1 篇 · 当日归档</span></a><a href="../20261214/index.html" class="">20261214 <span>10 篇 · 当日归档</span></a><a href="../20261212/index.html" class="">20261212 <span>0 篇 · 当日归档</span></a><a href="../20261211/index.html" class="">20261211 <span>2 篇 · 当日归档</span></a><a href="../20261210/index.html" class="">20261210 <span>2 篇 · 当日归档</span></a><a href="../20261207/index.html" class="">20261207 <span>10 篇 · 当日归档</span></a><a href="../20261130/index.html" class="">20261130 <span>7 篇 · 当日归档</span></a><a href="../20261126/index.html" class="">20261126 <span>3 篇 · 当日归档</span></a><a href="../20261124/index.html" class="">20261124 <span>1 篇 · 当日归档</span></a><a href="../20261123/index.html" class="">20261123 <span>2 篇 · 当日归档</span></a><a href="../20261122/index.html" class="">20261122 <span>1 篇 · 当日归档</span></a><a href="../20261121/index.html" class="">20261121 <span>1 篇 · 当日归档</span></a><a href="../20261120/index.html" class="">20261120 <span>1 篇 · 当日归档</span></a><a href="../20261118/index.html" class="">20261118 <span>0 篇 · 当日归档</span></a><a href="../20261117/index.html" class="">20261117 <span>1 篇 · 当日归档</span></a><a href="../20261116/index.html" class="">20261116 <span>5 篇 · 当日归档</span></a><a href="../20261115/index.html" class="">20261115 <span>1 篇 · 当日归档</span></a><a href="../20261113/index.html" class="">20261113 <span>1 篇 · 当日归档</span></a><a href="../20261112/index.html" class="">20261112 <span>1 篇 · 当日归档</span></a><a href="../20261111/index.html" class="">20261111 <span>1 篇 · 当日归档</span></a><a href="../20261110/index.html" class="">20261110 <span>2 篇 · 当日归档</span></a><a href="../20261109/index.html" class="">20261109 <span>2 篇 · 当日归档</span></a><a href="../20261108/index.html" class="">20261108 <span>1 篇 · 当日归档</span></a><a href="../20261107/index.html" class="">20261107 <span>1 篇 · 当日归档</span></a><a href="../20261106/index.html" class="">20261106 <span>1 篇 · 当日归档</span></a><a href="../20261105/index.html" class="">20261105 <span>2 篇 · 当日归档</span></a><a href="../20261104/index.html" class="">20261104 <span>1 篇 · 当日归档</span></a><a href="../20261103/index.html" class="">20261103 <span>2 篇 · 当日归档</span></a><a href="../20261102/index.html" class="">20261102 <span>2 篇 · 当日归档</span></a><a href="../20261101/index.html" class="">20261101 <span>1 篇 · 当日归档</span></a><a href="../20261031/index.html" class="">20261031 <span>1 篇 · 当日归档</span></a><a href="../20261030/index.html" class="">20261030 <span>2 篇 · 当日归档</span></a><a href="../20261028/index.html" class="">20261028 <span>1 篇 · 当日归档</span></a><a href="../20261027/index.html" class="">20261027 <span>1 篇 · 当日归档</span></a><a href="../20261026/index.html" class="">20261026 <span>3 篇 · 当日归档</span></a><a href="../20261024/index.html" class="">20261024 <span>1 篇 · 当日归档</span></a><a href="../20261023/index.html" class="">20261023 <span>3 篇 · 当日归档</span></a><a href="../20261022/index.html" class="">20261022 <span>2 篇 · 当日归档</span></a><a href="../20261021/index.html" class="">20261021 <span>2 篇 · 当日归档</span></a><a href="../20261020/index.html" class="">20261020 <span>1 篇 · 当日归档</span></a><a href="../20261019/index.html" class="">20261019 <span>1 篇 · 当日归档</span></a><a href="../20261018/index.html" class="">20261018 <span>2 篇 · 当日归档</span></a><a href="../20261016/index.html" class="">20261016 <span>1 篇 · 当日归档</span></a><a href="../20261015/index.html" class="">20261015 <span>1 篇 · 当日归档</span></a><a href="../20261014/index.html" class="">20261014 <span>3 篇 · 当日归档</span></a><a href="../20261013/index.html" class="">20261013 <span>2 篇 · 当日归档</span></a><a href="../20261012/index.html" class="">20261012 <span>2 篇 · 当日归档</span></a><a href="../20261011/index.html" class="">20261011 <span>3 篇 · 当日归档</span></a><a href="../20261010/index.html" class="">20261010 <span>9 篇 · 当日归档</span></a><a href="../20261006/index.html" class="">20261006 <span>2 篇 · 当日归档</span></a><a href="../20261005/index.html" class="">20261005 <span>3 篇 · 当日归档</span></a><a href="../20261004/index.html" class="">20261004 <span>1 篇 · 当日归档</span></a><a href="../20260929/index.html" class="">20260929 <span>0 篇 · 当日归档</span></a><a href="../20260928/index.html" class="">20260928 <span>1 篇 · 当日归档</span></a><a href="../20260927/index.html" class="">20260927 <span>6 篇 · 当日归档</span></a><a href="../20260922/index.html" class="">20260922 <span>1 篇 · 当日归档</span></a><a href="../20260921/index.html" class="">20260921 <span>8 篇 · 当日归档</span></a><a href="../20260914/index.html" class="">20260914 <span>6 篇 · 当日归档</span></a><a href="../20260910/index.html" class="">20260910 <span>1 篇 · 当日归档</span></a><a href="../20260908/index.html" class="">20260908 <span>2 篇 · 当日归档</span></a><a href="../20260907/index.html" class="">20260907 <span>2 篇 · 当日归档</span></a><a href="../20260906/index.html" class="">20260906 <span>1 篇 · 当日归档</span></a><a href="../20260905/index.html" class="">20260905 <span>1 篇 · 当日归档</span></a><a href="../20260904/index.html" class="">20260904 <span>2 篇 · 当日归档</span></a><a href="../20260903/index.html" class="">20260903 <span>2 篇 · 当日归档</span></a><a href="../20260902/index.html" class="">20260902 <span>3 篇 · 当日归档</span></a><a href="../20260831/index.html" class="">20260831 <span>2 篇 · 当日归档</span></a><a href="../20260829/index.html" class="">20260829 <span>1 篇 · 当日归档</span></a><a href="../20260828/index.html" class="">20260828 <span>1 篇 · 当日归档</span></a><a href="../20260825/index.html" class="">20260825 <span>1 篇 · 当日归档</span></a><a href="../20260824/index.html" class="">20260824 <span>2 篇 · 当日归档</span></a><a href="../20260823/index.html" class="">20260823 <span>1 篇 · 当日归档</span></a><a href="../20260821/index.html" class="">20260821 <span>3 篇 · 当日归档</span></a>
+      </div>
+    </nav>
+    <main class="main">
+      <div class="gazette-header">
+        <div>
+          <h1>金融经纬 · 每日纪要</h1>
+          <div class="gazette-meta">JIEDU DAILY FINANCIAL GAZETTE · VOL. 20261218</div>
+        </div>
+        <div class="gazette-meta">2 ARTICLES ARCHIVED</div>
+      </div>
+      
+<section id="summary" class="summary-card">
+  <div class="summary-head">
+    <div>
+      <h3>每日总结 · 20261218</h3>
+      <div class="meta">daily/20261218/20261218_解读君视频总结.md</div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">解读君视频摘要</h1>
+<h2 id="1">1. <a href="#note-qep8VTvmEyQ">【解讀君嚴選精華片段】股市跌了，聯準會就會救市？付鵬用「三溫暖」拆解高利率還會撐多久？</a></h2>
+<blockquote>
+<p>一句话：别再赌美联储救市，关键不是加息几次，而是高利率还要撑多久、市场得自己扛。</p>
+</blockquote>
+<ol>
+<li><strong>该问的不是“美联储还会加息几次”，而是“高利率还要蒸多久”。</strong> 结论：一次性“再加一次然后停”不等于市场反转，核心约束是高温持续的总时长。<br><span class="cond-label">适用条件：</span>利率已在高位且久期被拉长的阶段；若通胀与劳动力供给约束快速解除、联储迅速转向大幅宽松，则失效。</li>
+<li><strong>桑拿有两个变量：水温（利率水平/OIS 期限结构陡峭度）与时间（持续多久），本轮疼在时间。</strong> 结论：2022 年是急速升温，体感来自升温速度；此后温度居高未降，伤害转由“持续太久”完成，付鹏估计延续到明年三季度甚至更晚（极端预测到后年一季度，待核验）。<br><span class="cond-label">适用条件：</span>历史类比与滞后外推有效；若高温期间资产与盈利不受损，或联储很快转向，则失效。</li>
+<li><strong>“美联储看跌期权”（Fed Put）的惯性思维已过期。</strong> 结论：08 至 2016 年美国在“ICU”，美联储是前瞻性呵护的医生；此后已“出院”（2022 年投资拉动增长），医生行为切换为“你自己扛、开两片药”，一有波动就赌救市会错。<br><span class="cond-label">适用条件：</span>美国仍处非危机态；若出现系统性金融事件或硬着陆，医生或重回呵护。</li>
+<li><strong>当前市场只是在“杀估值”，不等于经济已受损：经济是慢变量，政策反应还滞后。</strong> 结论：6 月起对 AI 资本支出（自由现金流转负）存疑，但至今裁员、奖金、公司账面未变；两个滞后叠加，大概率要等明年二季度才能评估经济层面是否真受影响。</li>
+<li><strong>即使经济放缓，也未必传导到失业率——劳动力定价权已在供给端翻转。</strong> 结论：劳动力短缺时定价权在劳动者，经济轻微放缓难见失业率快上；付鹏以美国“小费收入占薪资统计比重近 7–8 年上升”佐证（数据待核验）。推论：联储看到变量再反应的时间跨度被拉长，是“蒸很久”的根本原因。<br><span class="cond-label">边界：</span>剪辑片段，未给利率终点与资产结论。</li>
+</ol>
+<h2 id="2-2027ai">2. <a href="#note-oBZoP8482vI">大摩刘洋颜志天余凯杰：2027互联网大洗牌首选阿里网易腾讯！AI攻防爆发深信服有望登顶网安第一，芯片硬件信任根全球独看力旺</a></h2>
+<blockquote>
+<p>一句话：年互联网洗牌首选阿里、网易、腾讯；AI安全刚需但受预算制约，芯片硬件信任根成强制项，首选力旺。</p>
+</blockquote>
+<ol>
+<li><strong>硬件信任根</strong>：颜志天认为 root of trust 正从可有可无变为芯片强制项，晶体管级 IP 全球只有力旺做过完整验证并被列为 top pick；<br><span class="cond-label">适用条件是</span> OCP 标准确属强制、英伟达/AMD/新思短期补不上（单一信源，待核验）。</li>
+<li><strong>网安</strong>：刘洋判断 AI 降低攻击门槛、企业部署 AI 带来安全刚需，但付费方是预算承压的政府与国企、2027 换届年风险向下，硬件涨价又无法传导（行业毛利率 60-70%→50-60%，待核验），安全 AI 新品翻倍但盘子太小，行业整体仍是题材行情。</li>
+<li><strong>个股</strong>：深信服是网安里少数有财务支撑者，但利润来自超融合/云计算而非安全，且预计年底 run rate 超过奇安信成为行业第一（待核验）；网宿科技安全占收入三成、毛利七成，underweight 只因估值。</li>
+<li><strong>2027 互联网排序</strong>：余凯杰给出阿里 &gt; 网易 &gt; 腾讯 &gt; Boss 直聘/贝壳；电商除阿里外谨慎，短剧分流泛娱乐时长，AI 主线落在 B 端 coding 与 cybersecurity。</li>
+<li><strong>算力受限不等于云受损</strong>：BIS 使 capex 下修 10-20%、GW 下修高个位数（待核验），但供给短缺给云厂商定价权；模型厂参数目标或从 5-10 万亿降至 5-8 万亿，后训练与国产芯片替代提速，MiniMax、智谱维持增持。</li>
+</ol></div>
+</section>
+
+      
+<article id="note-qep8VTvmEyQ" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=qep8VTvmEyQ" target="_blank" rel="noreferrer">【解讀君嚴選精華片段】股市跌了，聯準會就會救市？付鵬用「三溫暖」拆解高利率還會撐多久？</a></h3>
+      <div class="meta">20261218 · qep8VTvmEyQ · <a href="https://www.youtube.com/watch?v=qep8VTvmEyQ" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">结构化笔记｜【解讀君嚴選精華片段】股市跌了，聯準會就會救市？付鵬用「三溫暖」拆解高利率還會撐多久？</h1>
+<blockquote>
+<p>元信息：ID=qep8VTvmEyQ｜嘉宾=付鹏｜频道=解读君（精选片段剪辑）｜发布日=2026-12-18</p>
+</blockquote>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>该问的不是“美联储还会加息几次”，而是“高利率还要蒸多久”。</strong> 结论：一次性“再加一次然后停”不等于市场反转，核心约束是高温持续的总时长。适用条件：利率已在高位且久期被拉长的阶段；若通胀与劳动力供给约束快速解除、联储迅速转向大幅宽松，则失效。</li>
+<li><strong>桑拿有两个变量：水温（利率水平/OIS 期限结构陡峭度）与时间（持续多久），本轮疼在时间。</strong> 结论：2022 年是急速升温，体感来自升温速度；此后温度居高未降，伤害转由“持续太久”完成，付鹏估计延续到明年三季度甚至更晚（极端预测到后年一季度，待核验）。适用条件：历史类比与滞后外推有效；若高温期间资产与盈利不受损，或联储很快转向，则失效。</li>
+<li><strong>“美联储看跌期权”（Fed Put）的惯性思维已过期。</strong> 结论：08 至 2016 年美国在“ICU”，美联储是前瞻性呵护的医生；此后已“出院”（2022 年投资拉动增长），医生行为切换为“你自己扛、开两片药”，一有波动就赌救市会错。适用条件：美国仍处非危机态；若出现系统性金融事件或硬着陆，医生或重回呵护。</li>
+<li><strong>当前市场只是在“杀估值”，不等于经济已受损：经济是慢变量，政策反应还滞后。</strong> 结论：6 月起对 AI 资本支出（自由现金流转负）存疑，但至今裁员、奖金、公司账面未变；两个滞后叠加，大概率要等明年二季度才能评估经济层面是否真受影响。</li>
+<li><strong>即使经济放缓，也未必传导到失业率——劳动力定价权已在供给端翻转。</strong> 结论：劳动力短缺时定价权在劳动者，经济轻微放缓难见失业率快上；付鹏以美国“小费收入占薪资统计比重近 7–8 年上升”佐证（数据待核验）。推论：联储看到变量再反应的时间跨度被拉长，是“蒸很久”的根本原因。边界：剪辑片段，未给利率终点与资产结论。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：关注点应从“加息几次”转向“高温持续多久”</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 关键变量是高温的持续时间，不是边际上再加一次与否；即使一季度再加一次后停止，桑拿房里的人也不舒服、市场也不会因此反转。</li>
+<li><strong>前提事实：</strong> “一季度再加一次”在转写中是反问示例，属示例还是判断<strong>待核验</strong>。</li>
+<li><strong>推导逻辑：</strong> 利率已在高位 → 边际加息次数有限 → 但高位持续时间才是更重约束 → 空间取决于时长而非终点 → 结论。</li>
+<li><strong>隐含假设：</strong> 资产对“高位久期”的敏感已大于对单次加息的敏感。</li>
+<li><strong>反例 / 证伪条件：</strong> 高位持续期间股市与估值仍趋势上行；或联储仅数月即快速转向大幅降息。</li>
+</ul>
+<h3 id="2_1">观点 2：桑拿模型——水温 + 时间两个变量</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏（“OIS 隔夜指数掉期陡峭度”为付鹏引用的专业参数，其数据待核验）</li>
+<li><strong>结论：</strong> 桑拿有两个变量：温度高低与蒸的时间长短；2022 年痛在快速升温，本轮温度长期不降，痛在时间跨度被拉长。</li>
+<li><strong>前提事实：</strong> 转写称疫情时“桑拿房是凉的”，2022 年快速升温；从去年底到今年（并预计到明年）温度一直高。</li>
+<li><strong>推导逻辑：</strong> 疫情低利率（凉）→ 2022 急速升温 → 高温维持不降 → 时间跨度拉长 → 同样对资产造成影响。</li>
+<li><strong>隐含假设：</strong> OIS 陡峭度可作“温度/时间”的代理；时间维度的累积伤害可观测。</li>
+<li><strong>反例 / 证伪条件：</strong> OIS 陡峭度快速转平且高位时间被缩短；或高温延续而资产价格并不受损。</li>
+</ul>
+<h3 id="3">观点 3：医生与护士模型——“美联储看跌期权”适用期已过</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏</li>
+<li><strong>结论：</strong> 08–2016 年美国在 ICU，医生（资产负债表、利率与流动性供给）怕“病上加病”而前瞻性呵护，故一有头疼脑热就赌联储宽松是对的；如今已出院，行为转为滞后、克制，惯性押注 Fed put 会错。</li>
+<li><strong>前提事实：</strong> 转写称 2022 年投资拉动经济增长，美国已走出病房；23 年前后属“开两片药”。</li>
+<li><strong>推导逻辑：</strong> 危机进 ICU → 前瞻性呵护（Fed put 有效）→ 出院且增长由投资拉动 → 医生行为切换 → 波动不再必然换来宽松 → Fed put 失效。</li>
+<li><strong>隐含假设：</strong> 联储反应函数取决于“是否在病危态”。</li>
+<li><strong>反例 / 证伪条件：</strong> 系统性金融事件或硬着陆后联储紧急大额宽松，即 Fed put 重新生效。</li>
+</ul>
+<h3 id="4">观点 4：两个滞后决定时间表——经济滞后 + 政策滞后</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏（末句“金融不是拍脑袋，是逻辑线一条条往下推”）</li>
+<li><strong>结论：</strong> 资本市场前瞻、动态，经济是慢变量；6 月至今的动荡只是质疑 AI 资本支出（自由现金流转负）后的杀估值，存疑不等于经济受影响，经济“还很任性”。跨过圣诞新年没有新增变量，大概率等到明年二季度才能评估经济层面。</li>
+<li><strong>前提事实：</strong> “动荡的是资本市场”“AI 公司年底没裁员、奖金照发”为付鹏口述，未给数据（待核验）。</li>
+<li><strong>推导逻辑：</strong> 资本市场先质疑 → 杀估值 → 经济层面滞后（裁员/奖金/账面未变）→ 政策再滞后 → 时间被拉长 → 桑拿蒸很久。</li>
+<li><strong>隐含假设：</strong> 资本市场定价领先经济约两到三个季度；政策反应函数仍保守。</li>
+<li><strong>反例 / 证伪条件：</strong> 未来一两个季度即出现裁员潮、资本支出大幅下修或就业快速走弱。</li>
+</ul>
+<h3 id="5">观点 5：劳动力供给结构与定价权翻转 → 就业传导变慢</h3>
+<ul>
+<li><strong>观点归属：</strong> 付鹏（另转述联储文本提及“就业市场结构性矛盾（供给端）”，原话<strong>待核验</strong>）</li>
+<li><strong>结论：</strong> 劳动力过剩时定价权在公司（经济不好→降薪裁员，传导快）；供给弹性消失、定价权在劳动者时，经济轻微放缓也难传导到就业数据，故“经济有影响”未必等于“就业有影响”。</li>
+<li><strong>前提事实：</strong> 转写举例：缺人时公司即便不挣钱也不愿开人；“小费收入占薪资统计比重过去 7–8 年提高”为佐证（数据与口径<strong>待核验</strong>）。</li>
+<li><strong>推导逻辑：</strong> 劳动力供给收缩 → 定价权转向劳动者 → 经济放缓时企业不出清 → 就业数据黏性 → 联储观察窗口拉长 → 高温持续更久。</li>
+<li><strong>隐含假设：</strong> 小费占比上升源自缺人而非消费结构或支付习惯变化。</li>
+<li><strong>反例 / 证伪条件：</strong> 失业率与经济指标联动恢复正常；或小费占比上升被支付方式/统计口径变化解释。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<p>（仅列研究方向，不构成买卖建议；片段是剪辑，无具体资产结论）</p>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>联储政策路径跟踪</td>
+<td>明确：重点从“加息几次”改为“高位持续多久”</td>
+<td>时间是当前更重的约束</td>
+<td>OIS 期限结构与高位久期数据</td>
+<td>高位期迅速缩短、联储远超预期宽松</td>
+<td>OIS 掉期曲线、利率期权定价、会议原文措辞</td>
+</tr>
+<tr>
+<td>押注“美联储看跌期权”的策略</td>
+<td>明确提示惯性失效，不默认波动→救市</td>
+<td>美国已“出院”，医生行为转为滞后、克制</td>
+<td>金融条件轻微收紧时的联储容忍度测试</td>
+<td>系统性事件/硬着陆使 Fed put 重新生效</td>
+<td>联储资产负债表、紧急工具、金融条件指数</td>
+</tr>
+<tr>
+<td>美股 AI 资本开支链</td>
+<td>隐含谨慎：目前仅杀估值，经济层面影响待明年二季度评估</td>
+<td>6 月自由现金流转负是质疑起点</td>
+<td>明年二季度前后出现裁员/资本支出下修的实证</td>
+<td>一两个季度内即现裁员潮、支出大幅下调</td>
+<td>自由现金流、资本支出指引、裁员公告</td>
+</tr>
+<tr>
+<td>高估值/久期敏感资产</td>
+<td>隐含谨慎（“高温久蒸”伤资产）</td>
+<td>估值受高位久期压制</td>
+<td>利率高位不变时盈利端的结构性机会</td>
+<td>持续时间超预期而分子无法支撑</td>
+<td>估值分位、盈利修正宽度</td>
+</tr>
+<tr>
+<td>就业数据研判</td>
+<td>隐含：就业黏性可能被低估 → 联储转向更慢</td>
+<td>定价权在劳动力供给端</td>
+<td>缺人指标（小费占比等）延续上升</td>
+<td>占比上升被口径/支付习惯解释</td>
+<td>薪资统计含小费的细分口径（待核验）</td>
+</tr>
+<tr>
+<td>“明年三季度甚至更晚”的时间表</td>
+<td>付鹏主观估计，属预测待核验</td>
+<td>基于滞后链条外推</td>
+<td>通胀与劳动力供给松动的实证</td>
+<td>通胀快速回落/经济硬着陆</td>
+<td>通胀、劳动力供给与投资数据</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+<article id="note-oBZoP8482vI" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=oBZoP8482vI" target="_blank" rel="noreferrer">大摩刘洋颜志天余凯杰：2027互联网大洗牌首选阿里网易腾讯！AI攻防爆发深信服有望登顶网安第一，芯片硬件信任根全球独看力旺</a></h3>
+      <div class="meta">20261218 · oBZoP8482vI · <a href="https://www.youtube.com/watch?v=oBZoP8482vI" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="2027ai">结构化笔记｜大摩刘洋颜志天余凯杰：2027互联网大洗牌首选阿里网易腾讯！AI攻防爆发深信服有望登顶网安第一，芯片硬件信任根全球独看力旺</h1>
+<blockquote>
+<p>元信息：YouTube ID oBZoP8482vI；发布 2026-12-18；嘉宾均为大摩分析师：刘洋（主持，覆盖软件/网安）、颜志天 Daniel（半导体）、余凯杰 Gary（中国互联网）。以下为视频观点整理，不构成投资建议；数字、份额、排名均为口头表述，未经独立核实，标「待核验」。</p>
+</blockquote>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>硬件信任根</strong>：颜志天认为 root of trust 正从可有可无变为芯片强制项，晶体管级 IP 全球只有力旺做过完整验证并被列为 top pick；适用条件是 OCP 标准确属强制、英伟达/AMD/新思短期补不上（单一信源，待核验）。</li>
+<li><strong>网安</strong>：刘洋判断 AI 降低攻击门槛、企业部署 AI 带来安全刚需，但付费方是预算承压的政府与国企、2027 换届年风险向下，硬件涨价又无法传导（行业毛利率 60-70%→50-60%，待核验），安全 AI 新品翻倍但盘子太小，行业整体仍是题材行情。</li>
+<li><strong>个股</strong>：深信服是网安里少数有财务支撑者，但利润来自超融合/云计算而非安全，且预计年底 run rate 超过奇安信成为行业第一（待核验）；网宿科技安全占收入三成、毛利七成，underweight 只因估值。</li>
+<li><strong>2027 互联网排序</strong>：余凯杰给出阿里 &gt; 网易 &gt; 腾讯 &gt; Boss 直聘/贝壳；电商除阿里外谨慎，短剧分流泛娱乐时长，AI 主线落在 B 端 coding 与 cybersecurity。</li>
+<li><strong>算力受限不等于云受损</strong>：BIS 使 capex 下修 10-20%、GW 下修高个位数（待核验），但供给短缺给云厂商定价权；模型厂参数目标或从 5-10 万亿降至 5-8 万亿，后训练与国产芯片替代提速，MiniMax、智谱维持增持。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：芯片硬件信任根与力旺</h3>
+<ul>
+<li><strong>观点归属：</strong> 颜志天（大摩，半导体）</li>
+<li><strong>结论：</strong> 硬件 root of trust 将成为芯片强制层，力旺为主要受益者，两周前上调为 top pick（三季度开始覆盖，时间点待核验）。</li>
+<li><strong>前提事实：</strong> 美国 NSA 与微软等近期热炒 root of trust；2026 年二季度行政命令加入 2030 年 PQC 要求；英伟达、AMD 过去芯片无信任根；力旺与台积电、联电、世界先进、GlobalFoundries、英特尔、三星、海力士及中芯、华虹均已验证并量产；新思底层 IP 在晶体管级不持久、缺先进制程验证；OCP 的 CTA 定标准时最底层 IP 来自力旺（以上均待核验）。</li>
+<li><strong>推导逻辑：</strong> 软件防御不足 → 底层需硬件 token（类比十五年前汇丰网银实体小精灵）→ 信任根是特殊设计的晶体管，须从 foundry 导入到设计 → 力旺验证已完成，"差的就是时间" → 需求起来即成关键供应商 → 全球唯一。</li>
+<li><strong>隐含假设：</strong> 芯片端信任根是必选项；foundry 与设计厂短期不自研、不扶持二供；验证壁垒可持续。</li>
+<li><strong>反例 / 证伪条件：</strong> 美国本土厂或 ARM 生态推出同类方案；OCP 不强制晶体管级 IP；新思补齐先进制程；需求慢于 2030 时限使"差时间"变成无订单。</li>
+</ul>
+<h3 id="2ai">观点 2：AI 攻防爆发，但预算与硬件成本双重压制</h3>
+<ul>
+<li><strong>观点归属：</strong> 刘洋（大摩，覆盖软件/网安，基于近期北京调研）</li>
+<li><strong>结论：</strong> AI 让攻击更强、安全需求更刚性，但行业仍吃存量预算，多数公司难有实质财务支撑。</li>
+<li><strong>前提事实：</strong> AI 强化漏洞发现与钓鱼、DDoS；付费方以政府部委与国企为主，2027 换届年预算风险向下；软硬一体难以传导成本，行业毛利率从 60-70% 降至 50-60%；AI for security（SOC、漏扫、威胁检测）属存量升级且增长慢；security for AI（AI 应用 WAF、AI 安全网关、agent 身份管理）从极低基数翻倍以上增长；模型、harness、客户私有数据各约贡献三分之一（从业反馈，部分网安公司未必同意）；深信服是成本传导唯一例外。除技术趋势外均待核验。</li>
+<li><strong>推导逻辑：</strong> AI 降门槛 → 企业部署 AI 意愿强、前置安全准备 → 但付费方预算不扩张 → 需求刚性≠预算扩张；硬件成本无法传导 → 毛利下行 → 增量仅来自存量升级与小基数新单品 → 无法对冲预算压力。</li>
+<li><strong>隐含假设：</strong> AI 威胁会转化为可付费订单而非安全焦虑；客户多倾向私有化部署，模型厂受益因此有限。</li>
+<li><strong>反例 / 证伪条件：</strong> 2027 预算回暖或重大泄露事件倒逼采购；硬件成本回落修复毛利；安全厂以模型分销商身份分公网 token 收入；security for AI 渗透超预期。</li>
+</ul>
+<h3 id="3">观点 3：网安个股——深信服与网宿</h3>
+<ul>
+<li><strong>观点归属：</strong> 刘洋（大摩）</li>
+<li><strong>结论：</strong> 深信服是下半年以来网安第一个明确例外；网宿业务独特、安全已有真实财务贡献，underweight 只因估值。</li>
+<li><strong>前提事实：</strong> 行业经历 5 年下周期、减员控本慢一拍，盈利与现金流压力大；深信服按今年前三季 run rate 年底有望超过奇安信成中国第一大网安（深信服增速约 10%、奇安信负增长）；其财务支撑来自超融合/云计算；网宿安全占收入三成、毛利七成以上，海外 exposure 大，客户偏市场化高科技企业，基于 CDN 叠加抗 DDoS 与云 WAF、共享带宽边际成本低（类 Akamai、Cloudflare），上半年安全收入提速；火山引擎在 LLM 防火墙/围栏价格激进（均待核验）。</li>
+<li><strong>推导逻辑：</strong> 5 年下行致投入分化 → 深信服用云利润守研发 → 若中国滞后美国 1-2 年出现拐点，其储备最足叠加行业第一的格局价值 → upside 把握更大；网宿走 CDN 共享带宽路径，安全毛利高但估值受压。</li>
+<li><strong>隐含假设：</strong> 中国网安会复刻美国复苏节奏；超融合现金流可持续；渠道优势不被大厂直销与价格战侵蚀。</li>
+<li><strong>反例 / 证伪条件：</strong> 奇安信恢复正增长、年底排名未逆转；云价格战压缩深信服利润；字节把 LLM 安全打成低价标配；行业复苏缺席使题材行情结束。</li>
+</ul>
+<h3 id="42027-ai">观点 4：2027 AI 基础设施、模型与应用</h3>
+<ul>
+<li><strong>观点归属：</strong> 余凯杰（大摩，中国互联网，上周五发布年度展望）</li>
+<li><strong>结论：</strong> 算力受限但云厂握定价权；模型厂靠后训练 + coding 渗透实现 2-3 倍收入增长，约 10 倍 ARR 估值合理；应用端 B 端看 coding 与 cybersecurity，C 端看微信。</li>
+<li><strong>前提事实：</strong> BIS 影响下 capex 27-30 年下修 10-20%、算力 GW 下修高个位数；2028 年后国产芯片替代明显；阿里有平头哥；模型厂 2027 年参数目标从 5-10 万亿或降至 5-8 万亿；MiniMax M4 后训练已占训练算力 20%、明年升至 50%（公司口径）；MiniMax、智谱维持增持，明年收入增 2-3 倍、当前约 10 倍 ARR；国内 coding 渗透低于海外；办公应用中"Ybody"（转写如此，疑为某办公 AI 应用）领先，字节与阿里加码竞争（均待核验）。</li>
+<li><strong>推导逻辑：</strong> BIS → capex 与 GW 下修 → 供给短缺强化云厂定价权 → 阿里 2028 后靠平头哥提速；预训练受限 → 参数目标下修 → 后训练（含 RL）占比提升、可用国产芯片替代 + coding 渗透 → 收入 2-3 倍增长支撑 10 倍 ARR。</li>
+<li><strong>隐含假设：</strong> BIS 执行不再收紧；国产芯片产能承接后训练；coding 渗透可兑现为 token 消耗。</li>
+<li><strong>反例 / 证伪条件：</strong> BIS 放松使下修逻辑作废；国产替代慢于 2028；模型收入增速 &lt;2 倍或 ARR 估值被压缩；token 价格战侵蚀收入。</li>
+</ul>
+<h3 id="5">观点 5：电商、短剧与选股排序</h3>
+<ul>
+<li><strong>观点归属：</strong> 余凯杰（大摩）</li>
+<li><strong>结论：</strong> 排序阿里 &gt; 网易 &gt; 腾讯 &gt; Boss 直聘/贝壳；电商谨慎、长短视频受短剧分流，部分游戏相对 resilient；百度、京东、快手靠后。</li>
+<li><strong>前提事实：</strong> 年度展望三主题为 AI、消费对电商、短剧对泛娱乐；11-12 月数据显示短剧份额提升；1 月网易《无限大》为大摩预测流水 6 亿、买方 7 亿，upside risk 更大；腾讯约 11 倍 PE；电商仅阿里 overweight，拼多多无特别股东回报期待，京东 27 年股东回报或低于 26 年；百度 underweight（搜索受 AI 冲击、股东回报 2-3% 不足）；Boss 直聘、贝壳收入双位数增长、回购+股息中高单位数；爱奇艺、快手受短剧影响较多（均待核验）。</li>
+<li><strong>推导逻辑：</strong> 电商 GMV 饱和 + 竞争 + 回报不增 → 除阿里外谨慎；短剧挤占短视频/长视频/新闻时长 → 泛娱乐承压 → 游戏付费难被替代 → 网易、腾讯增持；低估值 + 1 月催化 + 短期利润折中定出排序。</li>
+<li><strong>隐含假设：</strong> 短剧热度延续且监管不突变；《无限大》兑现；腾讯利润下行被低估值吸收；招聘与地产支撑垂类双位数增长。</li>
+<li><strong>反例 / 证伪条件：</strong> 《无限大》流水 &lt;6 亿或延期；电商 GMV 回暖；腾讯 EPS 下行超预期；短剧监管收紧使时长回流。</li>
+</ul>
+<h3 id="6-pushback-h200">观点 6：阿里投资者 pushback、云增速与 H200</h3>
+<ul>
+<li><strong>观点归属：</strong> 余凯杰答（大摩）；提问为刘洋转述投资者问题（解读君转述层）</li>
+<li><strong>结论：</strong> 阿里分歧在电商估值下修与 3/6 月季度云收入及 EBITA 毛利率；即使含 BIS 全季影响，6 月季度云仍有 30-35% 增长、其后季度约 45%（原文"三个季度的影响"表述不清，数字待核验）；H200 的瓶颈在中国政府 quota 而非美国许可。</li>
+<li><strong>前提事实：</strong> 阿里 SOTP 约三分之一估值来自电商；过去一年美方已有 license 允许卖 H200；中国政府对采购设 quota（均待核验）。</li>
+<li><strong>推导逻辑：</strong> 电商 CMR 与 EBITDA 有下行风险 → SOTP 承压；BIS 全季影响 → 云增速季度递进（预测）→ 高度依赖执行力度；美方放宽不构成增量，需中方配额放开。</li>
+<li><strong>隐含假设：</strong> 云需求旺盛能吸收受限供给；BIS 执行落在假设区间内。</li>
+<li><strong>反例 / 证伪条件：</strong> 6 月季度云 &lt;30% 或毛利率下滑；BIS 扩展至推理卡；电商 CMR 下滑超预期。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<p>以下仅列视频隐含或明确的研究方向与验证抓手，不构成买卖建议。</p>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>力旺 / 硬件信任根</td>
+<td>颜志天明确看好，top pick（单一信源）</td>
+<td>晶体管级 IP 验证齐、符合 OCP 标准</td>
+<td>OCP/CTA 采纳；更多 foundry 量产</td>
+<td>英伟达/AMD 自研替代；新思补齐先进制程</td>
+<td>OCP 标准原文；量产与客户披露</td>
+</tr>
+<tr>
+<td>中国网安行业</td>
+<td>偏题材，财务难普遍兑现</td>
+<td>预算承压 + 成本挤压毛利，AI 仅存量升级</td>
+<td>2027 预算回暖；毛利率止跌</td>
+<td>预算继续向下；毛利续降</td>
+<td>预算数据；AI 安全收入占比</td>
+</tr>
+<tr>
+<td>深信服</td>
+<td>刘洋明确看好，网安首选</td>
+<td>超融合撑利润与研发；预计行业第一；成本传导顺畅</td>
+<td>run rate 超越奇安信；云增速兑现</td>
+<td>云价格战；排名未逆转</td>
+<td>前三季 run rate 复核；渠道订单</td>
+</tr>
+<tr>
+<td>网宿科技</td>
+<td>underweight 但认可业务</td>
+<td>安全占收入三成/毛利七成，CDN 共享带宽</td>
+<td>安全收入继续提速</td>
+<td>估值压制；CDN 价格战</td>
+<td>安全收入与毛利拆分</td>
+</tr>
+<tr>
+<td>阿里巴巴</td>
+<td>余凯杰 top pick</td>
+<td>云定价权 + 平头哥；6 月季度云 30-35%</td>
+<td>3 月季度提速；6 月季度 ≥30-35%</td>
+<td>电商 CMR 下滑；BIS 加严</td>
+<td>云收入与 EBITA 拆分；capex</td>
+</tr>
+<tr>
+<td>网易 / 腾讯</td>
+<td>排序第二/第三，增持</td>
+<td>《无限大》流水 6 亿催化；腾讯约 11 倍 PE</td>
+<td>流水 ≥7 亿；微信 AI 带动时长</td>
+<td>流水 &lt;6 亿；EPS 下行超预期</td>
+<td>排期与买量；EPS 一致预期</td>
+</tr>
+<tr>
+<td>MiniMax / 智谱</td>
+<td>维持增持</td>
+<td>后训练占比升至 50% + coding 渗透</td>
+<td>收入达 2-3 倍</td>
+<td>BIS 限制超预期；token 价格战</td>
+<td>ARR 更新；算力采购路径</td>
+</tr>
+<tr>
+<td>电商（拼多多/京东）、泛娱乐（百度/快手/爱奇艺）、Boss 直聘/贝壳</td>
+<td>前者谨慎/underweight；后两者排第四第五</td>
+<td>电商 GMV 下行、回报不增；短剧分流时长；垂类双位数增长</td>
+<td>消费刺激；短剧监管收紧；垂类回购兑现</td>
+<td>下行延续</td>
+<td>分品类 GMV、时长份额、回购测算</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>整理说明：观点按刘洋（软件/网安）、颜志天（半导体）、余凯杰（互联网）分别归位，Daniel=颜志天、Gary=余凯杰的对应取自视频结尾摘要（待核验）；Q&amp;A 提问为刘洋转述投资者，非分析师本人判断；视频结尾"本期嘉宾…"摘要属转述层，未作独立观点采用。</p>
+</blockquote></div>
+</article>
+
+      <div class="day-card">
+        <p>归档路径 <code>daily/20261218/</code> · <a href="../../index.html">返回历史总览</a> · <a href="./index.html">本日目录</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
