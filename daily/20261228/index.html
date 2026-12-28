@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>解读君视频日报 · 20261228</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-page: #FBF8F2;
+  --bg-surface: #FFFDF9;
+  --bg-header: #F4EFE6;
+  --bg-subtle: #F0EADF;
+  --border-main: #E5DDCD;
+  --border-dark: #2B2625;
+  --text-main: #231F20;
+  --text-muted: #5C554E;
+  --text-light: #8E8478;
+  --accent-burgundy: #8B261D;
+  --accent-amber: #B45309;
+  --font-serif: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: 100vh;
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-dark);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 1024px) {
+  .wrap { grid-template-columns: 1fr; border: none; }
+}
+
+/* Sidebar */
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 24px;
+  background: #F7F3EB;
+  border-right: 1px solid var(--border-main);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .nav { position: relative; height: auto; border-right: none; border-bottom: 2px solid var(--border-dark); }
+}
+
+.brand {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--border-dark);
+}
+.brand h1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--border-dark);
+}
+.brand h1 span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-burgundy);
+  margin-top: 4px;
+}
+
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--border-dark);
+  border-bottom: 1px solid var(--border-main);
+  padding-bottom: 6px;
+  margin: 16px 0 10px;
+}
+
+.toc a {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  text-decoration: none;
+  color: var(--text-main);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.15s;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.toc a:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-main);
+}
+.toc a.active {
+  background: #EFE8DA;
+  border-color: var(--border-main);
+  color: var(--accent-burgundy);
+  font-weight: 600;
+}
+.toc a span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nav-desc {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: 4px 6px;
+}
+
+/* Main Area */
+.main {
+  padding: 40px 48px 80px;
+  max-width: 960px;
+}
+
+@media (max-width: 768px) {
+  .main { padding: 24px 18px 40px; }
+}
+
+.gazette-header {
+  border-top: 3px double var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 20px 0;
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.gazette-header h1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--border-dark);
+}
+.gazette-header .gazette-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-card, .article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  margin-bottom: 40px;
+}
+
+.summary-head, .article-head {
+  background: var(--bg-header);
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.article-head h3, .summary-head h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.article-head h3 a, .summary-head h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.article-head h3 a:hover, .summary-head h3 a:hover {
+  color: var(--accent-burgundy);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.meta a {
+  color: var(--accent-burgundy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px 36px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #2D2726;
+}
+
+@media (max-width: 768px) {
+  .content { padding: 20px 18px; }
+  .summary-head, .article-head { padding: 16px 18px; }
+}
+
+.content h1 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.content h2 {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-burgundy);
+  background: var(--bg-header);
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin: 32px 0 14px;
+  letter-spacing: 0.02em;
+}
+
+.content h3 {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  color: var(--text-main);
+}
+
+.content p {
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+.content strong {
+  font-weight: 700;
+  color: #1A1616;
+}
+
+.content ul, .content ol {
+  margin: 12px 0 18px 6px;
+  padding-left: 22px;
+}
+.content li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+.content ul > li::marker {
+  content: "▪ ";
+  color: var(--accent-burgundy);
+}
+.content ol > li::marker {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.content li > ul, .content li > ol {
+  margin: 8px 0 8px 6px;
+}
+.cond-label {
+  color: var(--accent-burgundy);
+  font-weight: 700;
+}
+.content li > p {
+  margin-bottom: 6px;
+}
+.content li > p:last-child {
+  margin-bottom: 0;
+}
+
+.viewpoint {
+  border: 1px solid var(--border-main);
+  border-radius: 6px;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  background: #FFFDF8;
+}
+.vp-head {
+  background: var(--bg-header);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-main);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.vp-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+}
+.vp-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-main);
+}
+.vp-owner {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.vp-row {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.vp-row + .vp-row {
+  border-top: 1px dashed var(--border-main);
+}
+.vp-label {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent-burgundy);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.vp-val {
+  color: #2D2726;
+  text-align: justify;
+  min-width: 0;
+}
+.vp-val p {
+  margin: 0;
+  text-align: justify;
+}
+.vp-val code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+@media (max-width: 768px) {
+  .vp-row { grid-template-columns: 40px 1fr; padding: 7px 12px; }
+}
+
+.content blockquote {
+  background: #F3ECE0;
+  border: 1px solid var(--border-main);
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin: 20px 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: #523E3B;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+  border: 1px solid var(--border-main);
+}
+.content th {
+  background: #ECE4D6;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--border-dark);
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border-main);
+}
+.content td {
+  padding: 9px 14px;
+  border: 1px solid var(--border-main);
+}
+.content tr:nth-child(even) {
+  background: #F8F4EC;
+}
+
+.content code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #EDE6D8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent-burgundy);
+}
+
+.day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.day-card h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.day-card h3 a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+.day-card h3 a:hover {
+  color: var(--accent-burgundy);
+}
+.day-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-flex;
+  padding: 8px 14px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--bg-subtle);
+}
+.btn.primary {
+  background: var(--border-dark);
+  color: #FFFFFF;
+}
+.btn.primary:hover {
+  background: var(--accent-burgundy);
+  border-color: var(--accent-burgundy);
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <h1>解读君视频日报<span>JIEDU DAILY · 20261228</span></h1>
+      </div>
+      <div class="toc">
+        <h2>全量原文</h2>
+        <a href="#summary" class="active">每日核心总结<span>20261228</span></a>
+        <a href="#note-lmOFngGhrpU">【解讀君嚴選精華片段】王瀅談2027年全球配置｜股票比重可達七成，為何對中國股市維持中立？<span>20261228 · lmOFngGhrpU</span></a><a href="#note-nYeebUMU64U">华创团队六路拆解：信用债情绪底已现、估值底还要等！红利不必择时，美联储加息或低于预期，开门红略超预期，新预售制拖累房企回款<span>20261228 · nYeebUMU64U</span></a>
+        <h2>历史归档</h2>
+        <a href="../../index.html">← 返回历史总览</a>
+        <a href="../20261228/index.html" class="active">20261228 <span>2 篇 · 当日归档</span></a><a href="../20261227/index.html" class="">20261227 <span>0 篇 · 当日归档</span></a><a href="../20261226/index.html" class="">20261226 <span>1 篇 · 当日归档</span></a><a href="../20261225/index.html" class="">20261225 <span>2 篇 · 当日归档</span></a><a href="../20261224/index.html" class="">20261224 <span>4 篇 · 当日归档</span></a><a href="../20261223/index.html" class="">20261223 <span>1 篇 · 当日归档</span></a><a href="../20261222/index.html" class="">20261222 <span>4 篇 · 当日归档</span></a><a href="../20261221/index.html" class="">20261221 <span>2 篇 · 当日归档</span></a><a href="../20261219/index.html" class="">20261219 <span>2 篇 · 当日归档</span></a><a href="../20261218/index.html" class="">20261218 <span>2 篇 · 当日归档</span></a><a href="../20261217/index.html" class="">20261217 <span>2 篇 · 当日归档</span></a><a href="../20261216/index.html" class="">20261216 <span>2 篇 · 当日归档</span></a><a href="../20261215/index.html" class="">20261215 <span>1 篇 · 当日归档</span></a><a href="../20261214/index.html" class="">20261214 <span>10 篇 · 当日归档</span></a><a href="../20261212/index.html" class="">20261212 <span>0 篇 · 当日归档</span></a><a href="../20261211/index.html" class="">20261211 <span>2 篇 · 当日归档</span></a><a href="../20261210/index.html" class="">20261210 <span>2 篇 · 当日归档</span></a><a href="../20261207/index.html" class="">20261207 <span>10 篇 · 当日归档</span></a><a href="../20261130/index.html" class="">20261130 <span>7 篇 · 当日归档</span></a><a href="../20261126/index.html" class="">20261126 <span>3 篇 · 当日归档</span></a><a href="../20261124/index.html" class="">20261124 <span>1 篇 · 当日归档</span></a><a href="../20261123/index.html" class="">20261123 <span>2 篇 · 当日归档</span></a><a href="../20261122/index.html" class="">20261122 <span>1 篇 · 当日归档</span></a><a href="../20261121/index.html" class="">20261121 <span>1 篇 · 当日归档</span></a><a href="../20261120/index.html" class="">20261120 <span>1 篇 · 当日归档</span></a><a href="../20261118/index.html" class="">20261118 <span>0 篇 · 当日归档</span></a><a href="../20261117/index.html" class="">20261117 <span>1 篇 · 当日归档</span></a><a href="../20261116/index.html" class="">20261116 <span>5 篇 · 当日归档</span></a><a href="../20261115/index.html" class="">20261115 <span>1 篇 · 当日归档</span></a><a href="../20261113/index.html" class="">20261113 <span>1 篇 · 当日归档</span></a><a href="../20261112/index.html" class="">20261112 <span>1 篇 · 当日归档</span></a><a href="../20261111/index.html" class="">20261111 <span>1 篇 · 当日归档</span></a><a href="../20261110/index.html" class="">20261110 <span>2 篇 · 当日归档</span></a><a href="../20261109/index.html" class="">20261109 <span>2 篇 · 当日归档</span></a><a href="../20261108/index.html" class="">20261108 <span>1 篇 · 当日归档</span></a><a href="../20261107/index.html" class="">20261107 <span>1 篇 · 当日归档</span></a><a href="../20261106/index.html" class="">20261106 <span>1 篇 · 当日归档</span></a><a href="../20261105/index.html" class="">20261105 <span>2 篇 · 当日归档</span></a><a href="../20261104/index.html" class="">20261104 <span>1 篇 · 当日归档</span></a><a href="../20261103/index.html" class="">20261103 <span>2 篇 · 当日归档</span></a><a href="../20261102/index.html" class="">20261102 <span>2 篇 · 当日归档</span></a><a href="../20261101/index.html" class="">20261101 <span>1 篇 · 当日归档</span></a><a href="../20261031/index.html" class="">20261031 <span>1 篇 · 当日归档</span></a><a href="../20261030/index.html" class="">20261030 <span>2 篇 · 当日归档</span></a><a href="../20261028/index.html" class="">20261028 <span>1 篇 · 当日归档</span></a><a href="../20261027/index.html" class="">20261027 <span>1 篇 · 当日归档</span></a><a href="../20261026/index.html" class="">20261026 <span>3 篇 · 当日归档</span></a><a href="../20261024/index.html" class="">20261024 <span>1 篇 · 当日归档</span></a><a href="../20261023/index.html" class="">20261023 <span>3 篇 · 当日归档</span></a><a href="../20261022/index.html" class="">20261022 <span>2 篇 · 当日归档</span></a><a href="../20261021/index.html" class="">20261021 <span>2 篇 · 当日归档</span></a><a href="../20261020/index.html" class="">20261020 <span>1 篇 · 当日归档</span></a><a href="../20261019/index.html" class="">20261019 <span>1 篇 · 当日归档</span></a><a href="../20261018/index.html" class="">20261018 <span>2 篇 · 当日归档</span></a><a href="../20261016/index.html" class="">20261016 <span>1 篇 · 当日归档</span></a><a href="../20261015/index.html" class="">20261015 <span>1 篇 · 当日归档</span></a><a href="../20261014/index.html" class="">20261014 <span>3 篇 · 当日归档</span></a><a href="../20261013/index.html" class="">20261013 <span>2 篇 · 当日归档</span></a><a href="../20261012/index.html" class="">20261012 <span>2 篇 · 当日归档</span></a><a href="../20261011/index.html" class="">20261011 <span>3 篇 · 当日归档</span></a><a href="../20261010/index.html" class="">20261010 <span>9 篇 · 当日归档</span></a><a href="../20261006/index.html" class="">20261006 <span>2 篇 · 当日归档</span></a><a href="../20261005/index.html" class="">20261005 <span>3 篇 · 当日归档</span></a><a href="../20261004/index.html" class="">20261004 <span>1 篇 · 当日归档</span></a><a href="../20260929/index.html" class="">20260929 <span>0 篇 · 当日归档</span></a><a href="../20260928/index.html" class="">20260928 <span>1 篇 · 当日归档</span></a><a href="../20260927/index.html" class="">20260927 <span>6 篇 · 当日归档</span></a><a href="../20260922/index.html" class="">20260922 <span>1 篇 · 当日归档</span></a><a href="../20260921/index.html" class="">20260921 <span>8 篇 · 当日归档</span></a><a href="../20260914/index.html" class="">20260914 <span>6 篇 · 当日归档</span></a><a href="../20260910/index.html" class="">20260910 <span>1 篇 · 当日归档</span></a><a href="../20260908/index.html" class="">20260908 <span>2 篇 · 当日归档</span></a><a href="../20260907/index.html" class="">20260907 <span>2 篇 · 当日归档</span></a><a href="../20260906/index.html" class="">20260906 <span>1 篇 · 当日归档</span></a><a href="../20260905/index.html" class="">20260905 <span>1 篇 · 当日归档</span></a><a href="../20260904/index.html" class="">20260904 <span>2 篇 · 当日归档</span></a><a href="../20260903/index.html" class="">20260903 <span>2 篇 · 当日归档</span></a><a href="../20260902/index.html" class="">20260902 <span>3 篇 · 当日归档</span></a><a href="../20260831/index.html" class="">20260831 <span>2 篇 · 当日归档</span></a><a href="../20260829/index.html" class="">20260829 <span>1 篇 · 当日归档</span></a><a href="../20260828/index.html" class="">20260828 <span>1 篇 · 当日归档</span></a><a href="../20260825/index.html" class="">20260825 <span>1 篇 · 当日归档</span></a><a href="../20260824/index.html" class="">20260824 <span>2 篇 · 当日归档</span></a><a href="../20260823/index.html" class="">20260823 <span>1 篇 · 当日归档</span></a><a href="../20260821/index.html" class="">20260821 <span>3 篇 · 当日归档</span></a>
+      </div>
+    </nav>
+    <main class="main">
+      <div class="gazette-header">
+        <div>
+          <h1>金融经纬 · 每日纪要</h1>
+          <div class="gazette-meta">JIEDU DAILY FINANCIAL GAZETTE · VOL. 20261228</div>
+        </div>
+        <div class="gazette-meta">2 ARTICLES ARCHIVED</div>
+      </div>
+      
+<section id="summary" class="summary-card">
+  <div class="summary-head">
+    <div>
+      <h3>每日总结 · 20261228</h3>
+      <div class="meta">daily/20261228/20261228_解读君视频总结.md</div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">解读君视频摘要</h1>
+<h2 id="1-2027">1. <a href="#note-lmOFngGhrpU">【解讀君嚴選精華片段】王瀅談2027年全球配置｜股票比重可達七成，為何對中國股市維持中立？</a></h2>
+<blockquote>
+<p>一句话：王瀅认为2027年全球股票可达七成，对中国股市维持中性，看好兑现预期的新质生产力，A股长期或优于港股，4月后有望明朗。</p>
+</blockquote>
+<ol>
+<li><strong>全球重配股票、中国维持平配（嘉宾观点）：</strong> 王瀅将2027年视为风险资产与股票大年，全球组合股票占比上限可达70%；对中国股市虽给出8%–13%的隐含上涨空间，但经全球及新兴市场横向比较后维持中性/平配，前提是未遇极端风险冲击。</li>
+<li><strong>盈利定价看兑现履历（嘉宾观点）：</strong> 在K型分化环境下，市场并非机械区分需求拉动与降本增效，而是更看重在不确定环境中持续稳定盈利、每季兑现预期的公司；该逻辑依赖宏观分化延续且流动性未骤紧。</li>
+<li><strong>新质生产力与消费分化（嘉宾观点）：</strong> 医疗健康、高精尖材料及AI半导体/芯片连续数季超预期、基本面扎实；消费板块连续数季低于已下调预期，暂不具备轮动条件，除非需求修复扭转盈利预期。</li>
+<li><strong>A股长期优于港股与中概（嘉宾观点）：</strong> A股最实时映射新质生产力转型，长期预计跑赢港股；港股与中概共振于电商和云业务，受海外算力与外围波动压制，但获南下资金与优质两地上市A股支撑。</li>
+<li><strong>先震荡、后明朗（嘉宾观点）：</strong> 2026年12月至2027年4月叠加盈利下修与地缘事件排期，大概率震荡；4月后低基数效应与事件明朗度提升，确定性有望改善，若事件偏温和则拐点或提前。</li>
+</ol>
+<h2 id="2">2. <a href="#note-nYeebUMU64U">华创团队六路拆解：信用债情绪底已现、估值底还要等！红利不必择时，美联储加息或低于预期，开门红略超预期，新预售制拖累房企回款</a></h2>
+<blockquote>
+<p>一句话：华创团队称信用债情绪底或现、估值底仍待消化，红利仍具底仓价值且不必择时，美联储加息或低于预期，新预售制或拖累地产回款。</p>
+</blockquote>
+<ul>
+<li>固收称区域政府发声后信用债情绪底或现，但受出库与理财破净制约，估值底仍待消化，中高等级或先修复。</li>
+<li>策略称估值承压与盈利放缓下红利仍具底仓价值，回报重在分红再投资而不必择时；需警惕缩量或年初买盘转弱引发补跌。</li>
+<li>大类资产配置称实际工资转负、油价升水回落及领先指标下行，2027年美联储加息或低于预期，不宜线性跟随紧缩定价。</li>
+<li>金工判断A股与港股短期均中性震荡；金融称保险开门红略好于低预期，但增量资金仍取决于存款与含权代销走势。</li>
+<li>地产称新预售制延后按揭回款，或拖累回款、拿地及估值修复时点；开发端宜优中选优，并关注非开发回报型公司。</li>
+</ul></div>
+</section>
+
+      
+<article id="note-lmOFngGhrpU" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=lmOFngGhrpU" target="_blank" rel="noreferrer">【解讀君嚴選精華片段】王瀅談2027年全球配置｜股票比重可達七成，為何對中國股市維持中立？</a></h3>
+      <div class="meta">20261228 · lmOFngGhrpU · <a href="https://www.youtube.com/watch?v=lmOFngGhrpU" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="2027">结构化笔记｜【解讀君嚴選精華片段】王瀅談2027年全球配置｜股票比重可達七成，為何對中國股市維持中立？</h1>
+<h2 id="1">1. 核心结论</h2>
+<ol>
+<li><strong>全球重配股票、中国维持平配（嘉宾观点）：</strong> 王瀅将2027年视为风险资产与股票大年，全球组合股票占比上限可达70%；对中国股市虽给出8%–13%的隐含上涨空间，但经全球及新兴市场横向比较后维持中性/平配，前提是未遇极端风险冲击。</li>
+<li><strong>盈利定价看兑现履历（嘉宾观点）：</strong> 在K型分化环境下，市场并非机械区分需求拉动与降本增效，而是更看重在不确定环境中持续稳定盈利、每季兑现预期的公司；该逻辑依赖宏观分化延续且流动性未骤紧。</li>
+<li><strong>新质生产力与消费分化（嘉宾观点）：</strong> 医疗健康、高精尖材料及AI半导体/芯片连续数季超预期、基本面扎实；消费板块连续数季低于已下调预期，暂不具备轮动条件，除非需求修复扭转盈利预期。</li>
+<li><strong>A股长期优于港股与中概（嘉宾观点）：</strong> A股最实时映射新质生产力转型，长期预计跑赢港股；港股与中概共振于电商和云业务，受海外算力与外围波动压制，但获南下资金与优质两地上市A股支撑。</li>
+<li><strong>先震荡、后明朗（嘉宾观点）：</strong> 2026年12月至2027年4月叠加盈利下修与地缘事件排期，大概率震荡；4月后低基数效应与事件明朗度提升，确定性有望改善，若事件偏温和则拐点或提前。</li>
+</ol>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：全球看好股票，但对中国股市仅维持平配</h3>
+<ul>
+<li><strong>观点归属：</strong> 王瀅（视频标题提及嘉宾；正文未说明具体所属机构，待核验）。</li>
+<li><strong>结论：</strong> 明确看多2027年全球股票（回报有望居各资产之首，占比上限可达70%）；对中国股市不悲观，但仅给予中性/平配。</li>
+<li><strong>前提事实：</strong> 报告给予沪指、恒指、沪深300的2027年底目标隐含8%–13%上涨空间（点位及报告原文待核验）；对比资产含债市、大宗商品、黄金、比特币与极端风险下的现金；对比市场含美、日、欧及韩、巴、印、墨等新兴市场。</li>
+<li><strong>推导逻辑：</strong> <code>2027年为股票大年 → 全球多资产框架下股票预期回报居首 → 股票权重可升至70% → 中国股市虽有8%–13%空间，但全球横向优势不突出 → 维持平配而非超配</code></li>
+<li><strong>隐含假设：</strong> 整理推导——全球流动性与风险偏好未遭极端冲击，且其他发达与新兴市场相对中国的性价比占优。</li>
+<li><strong>反例 / 证伪条件：</strong> 若滞胀或系统性风险使股票跑输债券、黄金或现金，则“股票大年”失效；若中国盈利与估值修复显著领先他国，平配将错失超额收益。</li>
+</ul>
+<h3 id="2k">观点 2：K型经济下市场重“预期兑现”，非单一区分盈利来源</h3>
+<ul>
+<li><strong>观点归属：</strong> 王瀅（嘉宾观点）。</li>
+<li><strong>结论：</strong> 不主张将降本增效简单视为不可持续，也不机械追捧需求扩张；看重不确定环境中能长期兑现预期的优质基本面公司。</li>
+<li><strong>前提事实：</strong> 嘉宾判断全球与整体经济呈K型两极分化（宏观定性，待核验）；部分企业借降本增效、蓝海拓展或出海维持盈利增长。</li>
+<li><strong>推导逻辑：</strong> <code>K型分化削弱全面需求高增基础 → 优质企业靠降本增效/蓝海/出海稳健增长 → 连续季度兑现承诺建立预期履历 → 市场愿予估值支撑</code></li>
+<li><strong>隐含假设：</strong> 整理推导——宏观延续结构分化而非全面复苏，定价锚仍以可验证的盈利与预期差为核心。</li>
+<li><strong>反例 / 证伪条件：</strong> 若全面强复苏叠加流动性充裕，防御型降本企业可能跑输顺周期弹性标的；若成本压缩见顶且出海受阻，盈利可持续性将被证伪。</li>
+</ul>
+<h3 id="3">观点 3：新质生产力具基本面支撑，消费暂不宜轮动</h3>
+<ul>
+<li><strong>观点归属：</strong> 王瀅（嘉宾观点）。</li>
+<li><strong>结论：</strong> 持续看好医疗健康、高精尖材料及AI半导体/芯片等新质生产力板块；对消费保持谨慎，不建议仅因回调博弈轮动。</li>
+<li><strong>前提事实：</strong> 嘉宾称过去数季新质生产力高增长且持续超预期，而消费连续数季低于已下调预期（具体财报及预期差待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>连续季报验证兑现能力 → 新质生产力高增超预期、消费低于下调预期 → 基本面显著分化 → 坚持前者、回避消费轮动</code></li>
+<li><strong>隐含假设：</strong> 整理推导——新质生产力景气度能跨季延续且未严重透支估值；消费疲弱惯性短期难扭转。</li>
+<li><strong>反例 / 证伪条件：</strong> 若AI半导体或材料资本开支放缓、业绩不及预期引发估值回调，支撑逻辑受损；若政策刺激与收入改善带动消费连续超预期，则需修正谨慎判断。</li>
+</ul>
+<h3 id="4a">观点 4：A股长期结构性优于港股与中概</h3>
+<ul>
+<li><strong>观点归属：</strong> 王瀅（嘉宾观点）。</li>
+<li><strong>结论：</strong> 长期结构性看好A股并预计多数时间跑赢港股；对港股与中概相对审慎，仅承认短期窗口与局部标的价值。</li>
+<li><strong>前提事实：</strong> 嘉宾称沪深300广义新质生产力权重已近50%，三年前仅约三分之一（口径待核验）；芯片与高端制造多在A股；港股AI偏大模型与云厂商，受消费与海外算力制约；大批中概2020年后赴港两地上市，2024年底起优质A股亦赴港上市并部分溢价交易（样本待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>增长模式转向新质生产力 → A股标的池最实时映射转型 → 港股与中概共振于电商与云，受算力及外围波动压制 → A股生态更健康 → 长期看好A股相对跑赢</code></li>
+<li><strong>隐含假设：</strong> 整理推导——硬科技核心标的仍主扎A股，海外算力约束与消费压力短期难解。</li>
+<li><strong>反例 / 证伪条件：</strong> 若消费反转、算力松绑或硬科技龙头大举赴港改善生态，港股/中概可能跑赢A股；若A股新质权重股盈利失速，其优势亦将收敛。</li>
+</ul>
+<h3 id="544">观点 5：4月前偏震荡观察，4月后确定性有望提升</h3>
+<ul>
+<li><strong>观点归属：</strong> 王瀅（嘉宾观点）。</li>
+<li><strong>结论：</strong> 对2026年12月至2027年4月持审慎观察态度，判断维持震荡；对4月后投资确定性相对乐观。</li>
+<li><strong>前提事实：</strong> 此期间面临盈利持续下修，以及G20、中美谈判、新国会入场等密集地缘事件（日程待核验），嘉宾坦言缺乏足够信息预判具体走向。</li>
+<li><strong>推导逻辑：</strong> <code>盈利下修叠加地缘事件密集 → 信息不足且变量多 → 4月前宜观察早期信号 → 4月后下修消化呈低基数且事件明朗 → 确定性提升</code></li>
+<li><strong>隐含假设：</strong> 整理推导——盈利下修于2027年一季度末前后基本出清，地缘事件不会演变为长期失控冲击。</li>
+<li><strong>反例 / 证伪条件：</strong> 若外部事件演变比预期温和，拐点可能提前；若盈利下修与地缘博弈延续过2027年4月，确定性提升将被推迟或证伪。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义时如实写“未给出可执行指引”。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全球股票（相对债、商品、黄金、比特币、现金）</td>
+<td>全球偏积极（原话称占比上限可达70%）</td>
+<td>2027年被定为股票大年，预计回报居各资产之首</td>
+<td>全球盈利回升、流动性宽松、股市跑赢债金</td>
+<td>极端避险、通胀反弹推升利率、风险溢价恶化</td>
+<td>多资产收益率模型与国别权重依据</td>
+</tr>
+<tr>
+<td>中国宽基（沪指、恒指、沪深300）</td>
+<td>中性/平配</td>
+<td>虽具8%–13%隐含空间，但全球横向优势不足</td>
+<td>盈利与ROE相对其他新兴市场走强、外资回流</td>
+<td>盈利下修扩大、贸易与地缘摩擦压制风险偏好</td>
+<td>目标点位的盈利/估值拆解及横向对比</td>
+</tr>
+<tr>
+<td>高质量兑现型企业</td>
+<td>偏积极关注</td>
+<td>K型经济下稳定兑现预期最易获估值支撑</td>
+<td>连续季报符预期或超预期、现金流与出海稳定</td>
+<td>降本见顶、关税拖累出海、业绩突然失速</td>
+<td>预期差履历统计与自由现金流质量</td>
+</tr>
+<tr>
+<td>新质生产力（医疗、高精尖材料、AI芯片）</td>
+<td>持续偏积极跟踪</td>
+<td>连续数季高增超预期，具备扎实基本面</td>
+<td>业绩延续超预期、技术与商业化订单落地</td>
+<td>资本开支放缓、算力受限、拥挤度引发回调</td>
+<td>细分板块超预期比例、估值与拥挤度</td>
+</tr>
+<tr>
+<td>消费板块（含电商关联云业务）</td>
+<td>谨慎，暂不博弈轮动</td>
+<td>连续数季低于已下调预期，缺乏基本面支撑</td>
+<td>季报连续超预期、终端需求与预期同步上修</td>
+<td>下跌伴随盈利继续下修、竞争压制利润率</td>
+<td>子行业下修幅度、消费信心与GMV数据</td>
+</tr>
+<tr>
+<td>A股 vs 港股/中概</td>
+<td>长期偏A股；港/中概审慎观察</td>
+<td>A股更映射新质转型；港/中概偏电商与云</td>
+<td>A股科技盈利扩张；港股南下流入与溢价维持</td>
+<td>消费反转或算力松绑令港/中概阶段领涨</td>
+<td>沪深300权重口径与两地溢价样本</td>
+</tr>
+<tr>
+<td>2026年12月—2027年4月窗口</td>
+<td>4月前观察、4月后关注明朗</td>
+<td>盈利下修与地缘排期密集，4月后或现低基数</td>
+<td>事件释放温和信号、下修收窄、同比改善</td>
+<td>地缘升级、下修延续至2027年中</td>
+<td>地缘日程表与年报/一季报预告节奏</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+<article id="note-nYeebUMU64U" class="article">
+  <div class="article-head">
+    <div>
+      <h3><a href="https://www.youtube.com/watch?v=nYeebUMU64U" target="_blank" rel="noreferrer">华创团队六路拆解：信用债情绪底已现、估值底还要等！红利不必择时，美联储加息或低于预期，开门红略超预期，新预售制拖累房企回款</a></h3>
+      <div class="meta">20261228 · nYeebUMU64U · <a href="https://www.youtube.com/watch?v=nYeebUMU64U" target="_blank" rel="noreferrer">观看 YouTube 原片 ↗</a></div>
+    </div>
+  </div>
+  <div class="content"><h1 id="_1">结构化笔记｜华创团队六路拆解：信用债情绪底已现、估值底还要等！红利不必择时，美联储加息或低于预期，开门红略超预期，新预售制拖累房企回款</h1>
+<h2 id="1">1. 核心结论</h2>
+<ul>
+<li>固收称区域政府发声后信用债情绪底或现，但受出库与理财破净制约，估值底仍待消化，中高等级或先修复。</li>
+<li>策略称估值承压与盈利放缓下红利仍具底仓价值，回报重在分红再投资而不必择时；需警惕缩量或年初买盘转弱引发补跌。</li>
+<li>大类资产配置称实际工资转负、油价升水回落及领先指标下行，2027年美联储加息或低于预期，不宜线性跟随紧缩定价。</li>
+<li>金工判断A股与港股短期均中性震荡；金融称保险开门红略好于低预期，但增量资金仍取决于存款与含权代销走势。</li>
+<li>地产称新预售制延后按揭回款，或拖累回款、拿地及估值修复时点；开发端宜优中选优，并关注非开发回报型公司。</li>
+</ul>
+<h2 id="2">2. 专家观点与逻辑链</h2>
+<h3 id="1_1">观点 1：信用债情绪底已现，估值底仍需等待</h3>
+<ul>
+<li><strong>观点归属：</strong> 华创固收 周冠南（嘉宾观点）。</li>
+<li><strong>结论：</strong> 谨慎偏中性；情绪底或现但估值底未稳，中高等级接近配置区间，低评级仍需等。</li>
+<li><strong>前提事实：</strong> 华发舆情引发调整；12月中旬广东省金融办发文强调守住兑付底线，珠海华发开恳谈会；理财破净率高点近17%、现测算13%–15%（均待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>区域托底发声 → 机构出库与破净约束犹存 → 抛压二次释放、资金回流慢 → AA级以上企稳或需1–2个月、城投AA(2)约3个月；中高等级达谨慎情景，AA-仍贵</code></li>
+<li><strong>隐含假设：</strong> 区域表态阻断系统性风险；2020年永煤、2022年赎回潮节奏仍可参考。</li>
+<li><strong>反例 / 证伪条件：</strong> 月底资金回表推高破净率触发负反馈，或化债接续不及预期致利差走阔。</li>
+</ul>
+<h3 id="2_1">观点 2：红利不必择时，警惕被动拥挤</h3>
+<ul>
+<li><strong>观点归属：</strong> 华创策略（嘉宾观点，转录作“佩”）。</li>
+<li><strong>结论：</strong> 中长期看多红利防御价值，提示2027年1–2月潜在补跌。</li>
+<li><strong>前提事实：</strong> 2026年下半年红利占优、盈利预期下修；险资由FVTPL转OCI并锁筹6个月；全A成交额约1.3万亿元（均待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>加息与PPI趋缓压制估值盈利 → 企业降开支提现金流且险资锁筹 → 近70%收益来自现金分红再投资（整理推导：波动敏感低） → 不必择时，OCI或扩至消费制造龙头</code></li>
+<li><strong>隐含假设：</strong> 企业分红意愿延续，险资增配OCI趋势不变。</li>
+<li><strong>反例 / 证伪条件：</strong> 全A成交额跌破1万亿元触发缩量补跌，或年初保费买盘转弱。</li>
+</ul>
+<h3 id="3">观点 3：美联储加息力度或低于预期</h3>
+<ul>
+<li><strong>观点归属：</strong> 华创大类资产配置 郭仲良（嘉宾观点）。</li>
+<li><strong>结论：</strong> 对2027年再加息2–3次预期偏逆向，预计实际加息或低于预期。</li>
+<li><strong>前提事实：</strong> 联邦基金利率下限升至4%；CPI同比3.7%、实际工资同比-0.8%；布伦特原油从近120美元回落至90美元以上，升水降至16.2美元；一年期通胀掉期（转录作“被片掉期”）降至2.1%；美国经济咨商局领先指标11月同比-0.8%（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>实际工资为负抑消费+油价退潮+领先指标下行 → 2027年上半年通胀或回落、一季度失业率或升 → 加息基础动摇 → 紧缩或低于预期</code></li>
+<li><strong>隐含假设：</strong> 关税与地缘不现二次通胀脉冲，领先指标历史关系有效。</li>
+<li><strong>反例 / 证伪条件：</strong> 油价反弹、核心通胀黏性超预期或就业持续强劲。</li>
+</ul>
+<h3 id="4a">观点 4：A股与港股短期中性震荡</h3>
+<ul>
+<li><strong>观点归属：</strong> 华创金工 王小川（嘉宾观点）。</li>
+<li><strong>结论：</strong> A股短期中性震荡，港股由偏多转中性；一周持有银行、非银、交运、纺服、电公。</li>
+<li><strong>前提事实：</strong> 上证跌1.7%、创业板跌6.37%；偏债混合相对抗跌（-0.42%）；新发基金299亿中债基占239亿；股混仓位上升（模型名转录有误，待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>短期量化信号多空交织+资金偏债 → 港股模型转弱 → 虽A股中长期偏多但短期分歧大 → 双市场短期中性震荡</code></li>
+<li><strong>隐含假设：</strong> 价量与收益差量化信号在当前结构下有效。</li>
+<li><strong>反例 / 证伪条件：</strong> 短期模型共振翻多且权益基金与主力资金显著回流。</li>
+</ul>
+<h3 id="5">观点 5：保险开门红略超预期，观察银保分化</h3>
+<ul>
+<li><strong>观点归属：</strong> 华创金融 徐康（嘉宾观点）。</li>
+<li><strong>结论：</strong> 保险开门红略好于此前低预期，对居民风偏持中性观察。</li>
+<li><strong>前提事实：</strong> 取消预收后缴费集中于元旦后；2026年高基数致预期偏低；调研称储蓄与分红险为主打，银保报行合一趋严（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>低预期遇上分红险韧性 → 监管引导新单配权益 → 或成压舱石；但理财回撤或促资金转存 → 增量看保险、存款与代销共振</code></li>
+<li><strong>隐含假设：</strong> 实际签单延续预沟通热度，权益配置引导政策稳定。</li>
+<li><strong>反例 / 证伪条件：</strong> 元旦后销售不及预期，或理财续跌引发大规模转定存。</li>
+</ul>
+<h3 id="6">观点 6：新预售制拖累房企回款与估值修复</h3>
+<ul>
+<li><strong>观点归属：</strong> 华创地产及多资产首席（嘉宾观点，转录作“善哥”）。</li>
+<li><strong>结论：</strong> 谨慎看开发端现金流与修复节奏，偏好轻包袱房企及非开发回报标的。</li>
+<li><strong>前提事实：</strong> “828新政”（待核验）后难推现房销售，多选新预售制，要求封顶预售、竣备后按揭回款（待核验）。</li>
+<li><strong>推导逻辑：</strong> <code>按揭延后至竣备 → 测算2027年回款降约25%、拿地降约50%、远期销售增速承压25%（整理推导：无对冲则缩表） → 远期利润中枢降约20%且填补历史亏损放缓 → 修复延后</code></li>
+<li><strong>隐含假设：</strong> 外部融资与净利率提升难完全对冲回款及拿地收缩。</li>
+<li><strong>反例 / 证伪条件：</strong> 融资支持超预期、预售政策放松或核心城房价利润率显著回升。</li>
+</ul>
+<h2 id="3_1">3. 投资研究指引</h2>
+<blockquote>
+<p>记录视频所表达的研究方向，不构成买卖建议；没有明确投资含义时如实写“未给出可执行指引”。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>主题 / 对象</th>
+<th>视频隐含或明确的方向</th>
+<th>为什么</th>
+<th>正向验证信号</th>
+<th>风险 / 失效信号</th>
+<th>需补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信用债</td>
+<td>中高等级关注窗口，低评级及AA-观察</td>
+<td>情绪底现但估值底未稳，高等级先达谨慎情景</td>
+<td>破净率回落、申购恢复、AA+及以上企稳</td>
+<td>资金回表致破净再升、化债接续生变</td>
+<td>利差分位口径、理财周度数据</td>
+</tr>
+<tr>
+<td>红利资产</td>
+<td>维持底仓防御，看OCI扩至消费制造</td>
+<td>估值盈利双弱下分红主导，锁筹降抛压</td>
+<td>OCI超额延续、消费品去库现金流拐头</td>
+<td>成交跌破1万亿元、年初买盘减弱</td>
+<td>OCI股票池标准与分红覆盖率</td>
+</tr>
+<tr>
+<td>利率与大类资产</td>
+<td>不线性按加息2–3次定价</td>
+<td>实际工资负增、油价回落与领先指标走弱</td>
+<td>通胀扩散回落、失业率一季度上行</td>
+<td>油价反弹或核心通胀、就业强韧</td>
+<td>掉期隐含定价与原油供需数据</td>
+</tr>
+<tr>
+<td>A/H短线与行业</td>
+<td>短期中性；一周关注银行、非银、交运、纺服、电公</td>
+<td>短期模型分歧、港股转弱、资金偏防御</td>
+<td>权益新发回暖、短期模型共振转多</td>
+<td>创业板放量破位拖累风险偏好</td>
+<td>模型样本外胜率与行业打分</td>
+</tr>
+<tr>
+<td>保险与银行</td>
+<td>跟踪开门红韧性及银保资金流</td>
+<td>预沟通略超低预期，分红险具保底吸引</td>
+<td>元旦后新单超预期、含权代销稳定</td>
+<td>实绩低于预期、资金大幅转定存</td>
+<td>首月新单实绩与存款结构数据</td>
+</tr>
+<tr>
+<td>地产板块</td>
+<td>开发端选建发国际、华润置地，非开发看港股贝壳</td>
+<td>新预售制拖累回款，轻包袱与回报占优</td>
+<td>融资对冲落地、核心土储毛利改善</td>
+<td>拿地回款降幅超预期、减值吞利润</td>
+<td>房企新旧货值比与竣备节奏</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+
+      <div class="day-card">
+        <p>归档路径 <code>daily/20261228/</code> · <a href="../../index.html">返回历史总览</a> · <a href="./index.html">本日目录</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
